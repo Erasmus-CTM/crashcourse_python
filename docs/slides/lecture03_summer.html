@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Computational Programming with Python – Python Crashcourse</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -67,15 +73,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5b4ad623e5705c0698d39aec6f10cf02.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -241,6 +247,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   max-height: 400px;
   overflow: scroll;
 }
+
+.qpyodide-run-status {
+    align-self: center;
+    margin-left: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.qpyodide-run-status.is-success {
+    color: #15803d;
+}
+
+.qpyodide-run-status.is-error {
+    color: #b91c1c;
+}
 </style>
 <script type="module">
 // Document level settings ----
@@ -265,7 +286,7 @@ globalThis.qpyodideCustomizedPyodideOptions = {
 }
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"str1 = \"I'm a {somethingelse}.\".format(somethingelse = \"string\")\nstr2 = \"I'm a {something}.\".format(something = 10)\nsomething = 10\nstr3 = f\"I'm a {something}.\"\nprint(str2)\nprint(str3)","id":1,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"print(\"Two strings, {} and {}.\".format(\"a\", \"b\"))","id":2,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"quantity = 33.45\nother_quantity = 2\ntext = f\"\"\"\nWe use {quantity} g sugar and {other_quantity} g salt.\nIn total {quantity + other_quantity} g.\"\"\"\nprint(text)","id":3,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"course_code = \"NUMA01\"\nprint(\"This course’s code is %s\" % course_code)","id":4,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"nb_students = 16\nprint(\"There are %i students\" % nb_students)","id":5,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"average_grade = 3.4\nprint(\"Average grade: %f\" % average_grade)","id":6,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"print(\"number      square\")\nprint(\"------------------\")\nfor i in range(-2, 3):\n    print(f\"{i:6} {i*i:10}\")\n    #print(f\"{i} {i*i}\")","id":7,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from numpy import arange\nprint(\"number      square\")\nprint(\"------------------\")\nfor i in arange(0.2, 0.5, 0.1):\n    print(f\"{i:6.2f} {i*i:10.2f}\")","id":8,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"quantity = 33.45\nprint(f\"five decimals: {quantity:0.5f}\")\nprint(f\"scientific notation with two decimals: {quantity:0.2e}\")","id":9,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"homework = {'Alice': True, 'Bob': False}\nhomework['Alice']","id":10,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"homework['Bob'] = True\nhomework['Bob']","id":11,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"homework = {'Alice': True, 'Bob': False, 'Alice': False}\nhomework['Caesar'] = True\nprint(homework)\n\ndel homework['Bob']\nprint(homework)","id":12,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"my_dict = {1: \"alpha\", 2: \"beta\", 3: \"gamma\", \"lang\": \"Greek\", 5: [1,2,3]}\nprint(my_dict[1])\nprint(my_dict[5])\nprint(my_dict[\"lang\"])\naa = 10 \nmy_dict[ aa ] = True \nprint(my_dict)","id":13,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"for key in homework:  # or homework.keys()\n    print(f\"The key {key} has the value {homework[key]}.\")","id":14,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"for key, value in homework.items():  # using the items method\n    print(f\"{key}: {value}\")","id":15,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"for value in homework.values():  # using the value method\n    print(value)","id":16,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"fruits = set(['apple', 'pear', 'banana', 'banana'])\nprint(fruits)","id":17,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"'plum' in fruits","id":18,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"'pear' in fruits","id":19,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"fruitbasket = set(['apple', 'pear', 'banana', 'banana'])\nprint(fruitbasket)\nrotten = set(['pear', 'orange'])\nexotic = set(['banana', 'mango', 'kiwi'])\nemptyset = set([])\n\nprint(emptyset == fruitbasket.intersection(rotten)) # are all edible\n\nextendedbasket = fruitbasket.union(exotic)\ngoodfruits = fruitbasket - rotten\n\nprint(\"extendedbasket =\", extendedbasket)\nprint(\"goodfruits =\", goodfruits)","id":20,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"s = {'apple', 'apple', 'pear'}\nprint(s)\nset(['apple', 'apple', 'pear']) == set(['apple', 'pear'])","id":21,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"my_tuple = (1, 2, 3) # our first tuple\nmy_tuple = 1, 2, 3   # parentheses not required\nprint(\"The length of my_tuple is\", len(my_tuple))  # same as for lists\n\n# my_tuple[0] = 'a'    # error! tuples are immutable\nmy_tuple = ('a', 2, 3)\n\nsingleton = 1,    # note the comma\nsingleton = (1,)  # preferred for readability\nprint(singleton[0])\nprint(type(singleton))","id":22,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"t1 = a, b = [0, 1]\nprint(type(t1))\n\nvalue1 = 1, 2 == 3, 4       # a tuple\nvalue2 = (1, 2) == (3, 4)   # a bool\nprint(\"value1 =\", value1)\nprint(\"value2 =\", value2)","id":23,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from numpy import *\n\ne = exp(1)\nprint(f\"{e:2.16f}\")\n\nn = 100000000\ne = (1 + 1/n)**n\nprint(f\"{e:2.16f}\")","id":24,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"n = 100000000000000000\ne = (1 + 1/n)**n\nprint(f\"{e:2.16f}\")","id":25,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 3.012\nb = 30.12e-1\nc = 0.3012e+1\nd = 3e-1\nprint(a)\nprint(b)\nprint(c)\nprint(d)","id":26,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"n = 2       # This is an integer\na = n/n     # This is a float\nm = int(n/n)\nprint(n)\nprint(a)\nprint(m)","id":27,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 0.4 - 0.3\nprint(f\"{a:2.18f}\")","id":28,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"(0.4 - 0.3) == 0.1","id":29,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"abs((0.4 - 0.3) - 0.1) < 1e-13","id":30,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from numpy import exp, inf, nan # not a number\n#print(exp(1000.))\na = inf\nprint(3 - a)\nprint(3 + a)\nprint(a + a)\nprint(a - a)\nprint(a / a)","id":31,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import sys\nsys.float_info.epsilon","id":32,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"prec = (4-2) * 2**-52\nprint(f\"prec for 3.5 is {prec}\")","id":33,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"","id":34,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"prec = (2**14 - 2**13)* 2**-52\nprint(f\"prec for 13689 is {prec}\")\n\nlargest = 2**1023\nprint(f\"Largest floating point number: {largest:2.4e}\")\n\nsmallest = 2**-1023\nprint(f\"Distance between 0 and next number: {smallest:2.4e}\")","id":35,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x = nan\nprint(x < 0)\nprint(x > 0)\nprint(x == x)","id":36,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"print(0 < inf)\nprint(inf <= inf)\nprint(inf == inf)\nprint(-inf < inf)\nprint(inf - inf)\nprint(exp(-inf))\nprint(exp(1/inf))","id":37,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"str1 = \"I'm a {somethingelse}.\".format(somethingelse = \"string\")\nstr2 = \"I'm a {something}.\".format(something = 10)\nsomething = 10\nstr3 = f\"I'm a {something}.\"\nprint(str2)\nprint(str3)","id":1,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-001","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"print(\"Two strings, {} and {}.\".format(\"a\", \"b\"))","id":2,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-002","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"quantity = 33.45\nother_quantity = 2\ntext = f\"\"\"\nWe use {quantity} g sugar and {other_quantity} g salt.\nIn total {quantity + other_quantity} g.\"\"\"\nprint(text)","id":3,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-003","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"course_code = \"NUMA01\"\nprint(\"This course’s code is %s\" % course_code)","id":4,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-004","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"nb_students = 16\nprint(\"There are %i students\" % nb_students)","id":5,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-005","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"average_grade = 3.4\nprint(\"Average grade: %f\" % average_grade)","id":6,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-006","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"print(\"number      square\")\nprint(\"------------------\")\nfor i in range(-2, 3):\n    print(f\"{i:6} {i*i:10}\")\n    #print(f\"{i} {i*i}\")","id":7,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-007","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from numpy import arange\nprint(\"number      square\")\nprint(\"------------------\")\nfor i in arange(0.2, 0.5, 0.1):\n    print(f\"{i:6.2f} {i*i:10.2f}\")","id":8,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-008","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"quantity = 33.45\nprint(f\"five decimals: {quantity:0.5f}\")\nprint(f\"scientific notation with two decimals: {quantity:0.2e}\")","id":9,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-009","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"homework = {'Alice': True, 'Bob': False}\nhomework['Alice']","id":10,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-010","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"homework['Bob'] = True\nhomework['Bob']","id":11,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-011","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"homework = {'Alice': True, 'Bob': False, 'Alice': False}\nhomework['Caesar'] = True\nprint(homework)\n\ndel homework['Bob']\nprint(homework)","id":12,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-012","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"my_dict = {1: \"alpha\", 2: \"beta\", 3: \"gamma\", \"lang\": \"Greek\", 5: [1,2,3]}\nprint(my_dict[1])\nprint(my_dict[5])\nprint(my_dict[\"lang\"])\naa = 10 \nmy_dict[ aa ] = True \nprint(my_dict)","id":13,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-013","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"for key in homework:  # or homework.keys()\n    print(f\"The key {key} has the value {homework[key]}.\")","id":14,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-014","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"for key, value in homework.items():  # using the items method\n    print(f\"{key}: {value}\")","id":15,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-015","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"for value in homework.values():  # using the value method\n    print(value)","id":16,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-016","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"fruits = set(['apple', 'pear', 'banana', 'banana'])\nprint(fruits)","id":17,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-017","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"'plum' in fruits","id":18,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-018","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"'pear' in fruits","id":19,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-019","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"fruitbasket = set(['apple', 'pear', 'banana', 'banana'])\nprint(fruitbasket)\nrotten = set(['pear', 'orange'])\nexotic = set(['banana', 'mango', 'kiwi'])\nemptyset = set([])\n\nprint(emptyset == fruitbasket.intersection(rotten)) # are all edible\n\nextendedbasket = fruitbasket.union(exotic)\ngoodfruits = fruitbasket - rotten\n\nprint(\"extendedbasket =\", extendedbasket)\nprint(\"goodfruits =\", goodfruits)","id":20,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-020","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"s = {'apple', 'apple', 'pear'}\nprint(s)\nset(['apple', 'apple', 'pear']) == set(['apple', 'pear'])","id":21,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-021","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"my_tuple = (1, 2, 3) # our first tuple\nmy_tuple = 1, 2, 3   # parentheses not required\nprint(\"The length of my_tuple is\", len(my_tuple))  # same as for lists\n\n# my_tuple[0] = 'a'    # error! tuples are immutable\nmy_tuple = ('a', 2, 3)\n\nsingleton = 1,    # note the comma\nsingleton = (1,)  # preferred for readability\nprint(singleton[0])\nprint(type(singleton))","id":22,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-022","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a, b = 0, 1     # a gets value 0 and b gets value 1\nprint(a, b)\na, b = [0, 1]   # exactly the same\nprint(a, b)\n(a, b) = 0, 1   # same\nprint(a, b)\n[a, b] = [0, 1] # same\nprint(a, b)","id":23,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-023","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a, b = 0, 1\nprint(\"Before:\", a, b)\na, b = b, a\nprint(\"After:\", a, b)","id":24,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-024","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"t1 = a, b = [0, 1]\nprint(type(t1))\n\nvalue1 = 1, 2 == 3, 4       # a tuple\nvalue2 = (1, 2) == (3, 4)   # a bool\nprint(\"value1 =\", value1)\nprint(\"value2 =\", value2)","id":25,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-025","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from numpy import *\n\ne = exp(1)\nprint(f\"{e:2.16f}\")\n\nn = 100000000\ne = (1 + 1/n)**n\nprint(f\"{e:2.16f}\")","id":26,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-026","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"n = 100000000000000000\ne = (1 + 1/n)**n\nprint(f\"{e:2.16f}\")","id":27,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-027","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 3.012\nb = 30.12e-1\nc = 0.3012e+1\nd = 3e-1\nprint(a)\nprint(b)\nprint(c)\nprint(d)","id":28,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-028","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"n = 2       # This is an integer\na = n/n     # This is a float\nm = int(n/n)\nprint(n)\nprint(a)\nprint(m)","id":29,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-029","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 0.4 - 0.3\nprint(f\"{a:2.18f}\")","id":30,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-030","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"(0.4 - 0.3) == 0.1","id":31,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-031","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"abs((0.4 - 0.3) - 0.1) < 1e-13","id":32,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-032","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from numpy import exp, inf, nan # not a number\n#print(exp(1000.))\na = inf\nprint(3 - a)\nprint(3 + a)\nprint(a + a)\nprint(a - a)\nprint(a / a)","id":33,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-033","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import sys\nsys.float_info.epsilon","id":34,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-034","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"prec = (4-2) * 2**-52\nprint(f\"prec for 3.5 is {prec}\")","id":35,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-035","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# Write your code here","id":36,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-036","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"prec = (2**14 - 2**13)* 2**-52\nprint(f\"prec for 13689 is {prec}\")\n\nlargest = 2**1023\nprint(f\"Largest floating point number: {largest:2.4e}\")\n\nsmallest = 2**-1023\nprint(f\"Distance between 0 and next number: {smallest:2.4e}\")","id":37,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-037","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x = nan\nprint(x < 0)\nprint(x > 0)\nprint(x == x)","id":38,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-038","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"print(0 < inf)\nprint(inf <= inf)\nprint(inf == inf)\nprint(-inf < inf)\nprint(inf - inf)\nprint(exp(-inf))\nprint(exp(1/inf))","id":39,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-03-cell-039","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
 
 
 </script>
@@ -457,7 +478,7 @@ globalThis._qpyodideGetInstance = function() {
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -487,21 +508,21 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/student-work.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Python Crashcourse</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -667,6 +688,7 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -675,7 +697,7 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -735,7 +757,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js"></script>
 <script type="module" id="qpyodide-monaco-editor-init">
 
@@ -766,6 +788,20 @@ window.Quarto = {
 </header>
 
 
+<script>
+globalThis.ctmWorkConfig = {"projectId":"python-crashcourse","pageId":"lecture-03","title":"Python Crash Course","pageName":"Lecture 3","cells":[{"label":"ctm-lecture-03-cell-001","title":"Basic string formatting — Code 1"},{"label":"ctm-lecture-03-cell-002","title":"Basic string formatting — Code 2"},{"label":"ctm-lecture-03-cell-003","title":"f-strings — Code 1"},{"label":"ctm-lecture-03-cell-004","title":"Old string formatting — Code 1"},{"label":"ctm-lecture-03-cell-005","title":"Old string formatting — Code 2"},{"label":"ctm-lecture-03-cell-006","title":"Old string formatting — Code 3"},{"label":"ctm-lecture-03-cell-007","title":"Formatting numbers using f-strings — Code 1"},{"label":"ctm-lecture-03-cell-008","title":"Alignment and decimals — Code 1"},{"label":"ctm-lecture-03-cell-009","title":"Decimals and scientific notation — Code 1"},{"label":"ctm-lecture-03-cell-010","title":"Dictionaries — Code 1"},{"label":"ctm-lecture-03-cell-011","title":"Dictionaries — Code 2"},{"label":"ctm-lecture-03-cell-012","title":"Adding and deleting — Code 1"},{"label":"ctm-lecture-03-cell-013","title":"Datatypes of keys — Code 1"},{"label":"ctm-lecture-03-cell-014","title":"Looping through dictionaries — Code 1"},{"label":"ctm-lecture-03-cell-015","title":"Looping through dictionaries — Code 2"},{"label":"ctm-lecture-03-cell-016","title":"Looping through dictionaries — Code 3"},{"label":"ctm-lecture-03-cell-017","title":"Definition: — Code 1"},{"label":"ctm-lecture-03-cell-018","title":"Definition: — Code 2"},{"label":"ctm-lecture-03-cell-019","title":"Definition: — Code 3"},{"label":"ctm-lecture-03-cell-020","title":"Operations on Sets — Code 1"},{"label":"ctm-lecture-03-cell-021","title":"No duplicate elements — Code 1"},{"label":"ctm-lecture-03-cell-022","title":"Example — Code 1"},{"label":"ctm-lecture-03-cell-023","title":"Packing and unpacking — Code 1"},{"label":"ctm-lecture-03-cell-024","title":"The swapping trick! — Code 1"},{"label":"ctm-lecture-03-cell-025","title":"but: — Code 1"},{"label":"ctm-lecture-03-cell-026","title":"Floating point numbers -- The number e — Code 1"},{"label":"ctm-lecture-03-cell-027","title":"Floating point numbers -- The number e — Code 2"},{"label":"ctm-lecture-03-cell-028","title":"How to create a Floating Point Number? — Code 1"},{"label":"ctm-lecture-03-cell-029","title":"How to create a Floating Point Number? — Code 2"},{"label":"ctm-lecture-03-cell-030","title":"Comparing floating point numbers — Code 1"},{"label":"ctm-lecture-03-cell-031","title":"Comparing floating point numbers — Code 2"},{"label":"ctm-lecture-03-cell-032","title":"Comparing floating point numbers — Code 3"},{"label":"ctm-lecture-03-cell-033","title":"Comparing floating point numbers — Code 4"},{"label":"ctm-lecture-03-cell-034","title":"Definition (Maching epsilon): — Code 1"},{"label":"ctm-lecture-03-cell-035","title":"What precision do I have at what number — Code 1"},{"label":"ctm-lecture-03-cell-036","title":"What precision do I have at what number — Code 2"},{"label":"ctm-lecture-03-cell-037","title":"What precision do I have at what number — Code 3"},{"label":"ctm-lecture-03-cell-038","title":"Infinite and Not a Number — Code 1"},{"label":"ctm-lecture-03-cell-039","title":"Infinite and Not a Number — Code 2"}]};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for the submission">
+  <div class="ctm-submission-actions">
+    <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+    <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+    <span id="ctm-work-notice" role="status" aria-live="polite">Code and answers are saved in this browser.</span>
+  </div>
+  <p class="ctm-submission-help">Edits are saved on this browser and device. After returning, rerun any code you need. For a PDF submission choose <strong>Save as PDF</strong> in the print dialog. Download the Markdown file for an editable backup.</p>
+</div>
+<script src="../assets/student-work.js" defer=""></script>
 <section id="lecture-3-string-formatting-other-container-types-and-floating-point-numbers" class="level2">
 <h2 class="anchored" data-anchor-id="lecture-3-string-formatting-other-container-types-and-floating-point-numbers">Lecture 3: String Formatting, other Container Types and Floating Point Numbers</h2>
 <section id="center-for-mathematical-sciences-lund-university" class="level3">
@@ -932,15 +968,12 @@ window.Quarto = {
 <section id="packing-and-unpacking" class="level2">
 <h2 class="anchored" data-anchor-id="packing-and-unpacking">Packing and unpacking</h2>
 <p>One may assign several variables at once by <strong>unpacking</strong> a list or a tuple:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> <span class="dv">0</span>, <span class="dv">1</span>     <span class="co"># a gets value 0 and b gets value 1</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">1</span>]   <span class="co"># exactly the same</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>(a, b) <span class="op">=</span> <span class="dv">0</span>, <span class="dv">1</span>   <span class="co"># same</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>[a, b] <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">1</span>] <span class="co"># same</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="qpyodide-insertion-location-23"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <section id="the-swapping-trick" class="level3">
 <h3 class="anchored" data-anchor-id="the-swapping-trick">The swapping trick!</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> b, a</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="qpyodide-insertion-location-24"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 </section>
 <section id="a-final-word-on-tuples" class="level2">
@@ -950,11 +983,11 @@ window.Quarto = {
 <li>In most cases lists may be used instead of tuples</li>
 <li>The parentheses free notation is nice but <strong>dangerous</strong>, you should <strong>use parenthesis when you’re not sure</strong>:</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> b, a    <span class="co"># the swap trick, equivalent to</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>(a, b) <span class="op">=</span> (b, a)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># but:</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="qpyodide-insertion-location-23"></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> b, a    <span class="co"># the swap trick, equivalent to</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>(a, b) <span class="op">=</span> (b, a)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># but:</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="qpyodide-insertion-location-25"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="container-conversions" class="level2">
@@ -1052,35 +1085,35 @@ window.Quarto = {
 <h1>Floating point numbers – The number e</h1>
 <p>The number <span class="math inline">\(e\)</span> can be defined as</p>
 <p><span class="math display">\[e = e^1 = \exp(1) = \lim_{n\to\infty} \Big ( 1 + \frac{1}{n} \Big )^n.\]</span></p>
-<div id="qpyodide-insertion-location-24"></div>
+<div id="qpyodide-insertion-location-26"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div id="qpyodide-insertion-location-25"></div>
+<div id="qpyodide-insertion-location-27"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <section id="how-to-create-a-floating-point-number" class="level2">
 <h2 class="anchored" data-anchor-id="how-to-create-a-floating-point-number">How to create a Floating Point Number?</h2>
 <ul>
 <li>By typing it:</li>
 </ul>
-<div id="qpyodide-insertion-location-26"></div>
+<div id="qpyodide-insertion-location-28"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <ul>
 <li>As a result from a computation</li>
 </ul>
-<div id="qpyodide-insertion-location-27"></div>
+<div id="qpyodide-insertion-location-29"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="comparing-floating-point-numbers" class="level2">
 <h2 class="anchored" data-anchor-id="comparing-floating-point-numbers">Comparing floating point numbers</h2>
 <p>Operations on floating point numbers rarely return the exact result:</p>
-<div id="qpyodide-insertion-location-28"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>This fact matters when <strong>comparing</strong> floating point numbers:</p>
-<div id="qpyodide-insertion-location-29"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>Never compare floats using <code>==</code>. Ask instead if they are <code>near</code>:</p>
 <div id="qpyodide-insertion-location-30"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>This fact matters when <strong>comparing</strong> floating point numbers:</p>
 <div id="qpyodide-insertion-location-31"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>Never compare floats using <code>==</code>. Ask instead if they are <code>near</code>:</p>
+<div id="qpyodide-insertion-location-32"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<div id="qpyodide-insertion-location-33"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 </section>
@@ -1128,7 +1161,7 @@ window.Quarto = {
 \]</span></p>
 <p><strong>Challenge</strong>: Write a program which finds this number (or a good estimate for it).</p>
 <p>See also</p>
-<div id="qpyodide-insertion-location-32"></div>
+<div id="qpyodide-insertion-location-34"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 </section>
@@ -1139,7 +1172,7 @@ window.Quarto = {
 <p>Example: <span class="math inline">\(3.5 \in [2,4)\)</span>. A float in Python has 52 bits of <code>significand</code>, so the precision we have at 3.5 is:</p>
 <p><span class="math display">\[(4-2) 2^{-52} = \frac{2}{4503599627370496} \approx 0.00000000000000044408921\]</span></p>
 <p><span class="math inline">\(3.5\)</span> itself is actually exactly representable by a float, but the amount of precision numbers we have at that scale is that value. The smallest number you can add or subtract to a value between <span class="math inline">\(2\)</span> and <span class="math inline">\(4\)</span> is that value. That is the resolution of the values you are working with when working between <span class="math inline">\(2\)</span> and <span class="math inline">\(4\)</span> using a float.</p>
-<div id="qpyodide-insertion-location-33"></div>
+<div id="qpyodide-insertion-location-35"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <ol type="1">
 <li>What decimal precision do I have at <span class="math inline">\(13689.0\)</span>?</li>
@@ -1147,9 +1180,9 @@ window.Quarto = {
 <li>What is the smallest gap between floating point numbers around zero?</li>
 </ol>
 <p><strong>5min, let’s go!</strong></p>
-<div id="qpyodide-insertion-location-34"></div>
+<div id="qpyodide-insertion-location-36"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div id="qpyodide-insertion-location-35"></div>
+<div id="qpyodide-insertion-location-37"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="internal-representation-cont.-1" class="level2">
@@ -1175,11 +1208,22 @@ window.Quarto = {
 <p>There are in total <span class="math inline">\(2(\beta-1)\beta^{t-1}(2k_{max} + 1) + 1\)</span> floating point numbers, in short floating point numbers are limited.</p>
 <p>Numbers bigger than the maximal floating point number <span class="math inline">\(\mathrm{fl_{max}}\)</span> generate in numpy an <code>inf</code> or an overflow exception.</p>
 <p>Numbers smaller than the minimal floating point number <span class="math inline">\(\mathrm{fl_{min}}\)</span> generate subnormalized numbers or <code>not a number</code>, short <code>nan</code>. This leads to unexpected behavior.</p>
-<div id="qpyodide-insertion-location-36"></div>
+<div id="qpyodide-insertion-location-38"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>The float <code>inf</code> behaves much more as expected:</p>
-<div id="qpyodide-insertion-location-37"></div>
+<div id="qpyodide-insertion-location-39"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<div class="ctm-note">
+  <label for="ctm-written-answers">My written answers / notes (optional)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="6" placeholder="Include the task or exercise number when answering in writing."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Save or download my work</strong>
+  <div class="ctm-submission-actions">
+    <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+    <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+  </div>
+</div>
 <nav class="bottom-page-nav" aria-label="Page navigation">
 <a class="page-nav-link prev" href="lecture02_summer.html">Previous: Lecture 2</a> <a class="page-nav-link next" href="lecture04.html">Next: Lecture 4</a>
 </nav>
@@ -1267,7 +1311,8 @@ window.Quarto = {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1276,8 +1321,69 @@ window.Quarto = {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1291,6 +1397,7 @@ window.Quarto = {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1453,44 +1560,54 @@ window.Quarto = {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1589,6 +1706,9 @@ window.Quarto = {
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
 <script type="module">
 /**
@@ -1596,6 +1716,9 @@ window.Quarto = {
  * @param {Object} cellData - JSON object containing code, id, and options.
  * @returns {BaseCell} Instance of the appropriate cell class.
  */
+// All editable cells on the current page; used for saving and exporting work.
+globalThis.ctmInteractiveCells = globalThis.ctmInteractiveCells || [];
+
 globalThis.qpyodideCreateCell = function(cellData) {
     switch (cellData.options.context) {
         case 'interactive':
@@ -1702,6 +1825,7 @@ class InteractiveCell extends BaseCell {
     constructor(cellData) {
         super(cellData);
         this.editor = null;
+        globalThis.ctmInteractiveCells.push(this);
         this.setupElement();
         this.setupMonacoEditor();
     }
@@ -1748,6 +1872,20 @@ class InteractiveCell extends BaseCell {
 
         // Append buttons to the leftButtonsDiv
         leftButtonsDiv.appendChild(runCodeButton);
+        const runStatus = document.createElement("span");
+        runStatus.id = `qpyodide-run-status-${this.id}`;
+        runStatus.className = "qpyodide-run-status";
+        runStatus.setAttribute("role", "status");
+        runStatus.setAttribute("aria-live", "polite");
+        leftButtonsDiv.appendChild(runStatus);
+
+        // Saving feedback is distinct from the existing execution-status marker.
+        const saveStatus = document.createElement('span');
+        saveStatus.id = `qpyodide-save-status-${this.id}`;
+        saveStatus.className = 'qpyodide-save-status';
+        saveStatus.setAttribute('role', 'status');
+        saveStatus.setAttribute('aria-live', 'polite');
+        leftButtonsDiv.appendChild(saveStatus);
 
         // Create Reset button
         var resetButton = document.createElement('button');
@@ -1817,6 +1955,10 @@ class InteractiveCell extends BaseCell {
 
         // Retrieve the previously created document elements
         this.runButton = document.getElementById(`qpyodide-button-run-${this.id}`);
+        this.runStatus = document.getElementById(
+            `qpyodide-run-status-${this.id}`
+        );
+        this.saveStatus = document.getElementById(`qpyodide-save-status-${this.id}`);
         this.resetButton = document.getElementById(`qpyodide-button-reset-${this.id}`);
         this.copyButton = document.getElementById(`qpyodide-button-copy-${this.id}`);
         this.editorDiv = document.getElementById(`qpyodide-editor-${this.id}`);
@@ -1844,6 +1986,16 @@ class InteractiveCell extends BaseCell {
                     readOnly: thiz.options['read-only'] ?? false
                 }
             );
+
+            thiz.editor.onDidChangeModelContent(() => {
+                thiz.runStatus.textContent = "";
+                thiz.runStatus.className = "qpyodide-run-status";
+                if (!thiz.ctmWorkKey || !thiz.ctmFlushSave) return;
+                thiz.saveStatus.textContent = 'Saving…';
+                thiz.saveStatus.className = 'qpyodide-save-status';
+                if (thiz.ctmAutosaveTimer !== null) clearTimeout(thiz.ctmAutosaveTimer);
+                thiz.ctmAutosaveTimer = setTimeout(() => thiz.ctmFlushSave(), 300);
+            });
         
             // Store the official counter ID to be used in keyboard shortcuts
             thiz.editor.__qpyodideCounter = thiz.id;
@@ -1864,8 +2016,48 @@ class InteractiveCell extends BaseCell {
             // Retrieve the underlying model
             const model = thiz.editor.getModel();
             // Set EOL for the model
-            model.setEOL(monaco.editor.EndOfLineSequence.LF);
-        
+            model.setEOL(monaco.editor.EndOfLineSequence.LF);            
+            // Save and restore only on pages that offer the CTM work controls.
+            if (globalThis.ctmWorkConfig?.projectId) {
+                const project = globalThis.ctmWorkConfig?.projectId || 'python-crashcourse';
+                const page = globalThis.ctmWorkConfig?.pageId || location.pathname.split('/').pop();
+                const label = thiz.options.label || `cell-${thiz.id}`;
+                thiz.ctmWorkLabel = label;
+                thiz.ctmWorkKey = `ctm-work-v1:${project}:code:${page}:${label}`;
+                thiz.ctmAutosaveTimer = null;
+                thiz.ctmFlushSave = () => {
+                    if (!thiz.editor) return;
+                    if (thiz.ctmAutosaveTimer !== null) {
+                        clearTimeout(thiz.ctmAutosaveTimer);
+                        thiz.ctmAutosaveTimer = null;
+                    }
+                    try {
+                        localStorage.setItem(thiz.ctmWorkKey, thiz.editor.getValue());
+                        thiz.saveStatus.textContent = '✓ Saved locally';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-saved';
+                    } catch (_err) {
+                        thiz.saveStatus.textContent = 'Not saved: download your work';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-error';
+                    }
+                };
+                try {
+                    const saved = localStorage.getItem(thiz.ctmWorkKey);
+                    if (saved !== null) {
+                        thiz.editor.setValue(saved);
+                        thiz.saveStatus.textContent = '✓ Restored locally';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-saved';
+                    } else {
+                        thiz.ctmFlushSave();
+                    }
+                } catch (_err) {
+                    thiz.saveStatus.textContent = 'Not saved: download your work';
+                    thiz.saveStatus.className = 'qpyodide-save-status is-error';
+                }
+                window.addEventListener('pagehide', () => thiz.ctmFlushSave());
+            } else {
+                thiz.saveStatus.hidden = true;
+            }
+
             // Dynamically modify the height of the editor window if new lines are added.
             let ignoreEvent = false;
             const updateHeight = () => {
@@ -1967,7 +2159,13 @@ class InteractiveCell extends BaseCell {
         
         // Add a click event listener to the copy button
         thiz.resetButton.onclick = function () {
+            if (!thiz.editor) return;
+            if (thiz.ctmWorkKey && thiz.editor.getValue() !== thiz.editor.__qpyodideinitialCode &&
+                !window.confirm('Reset this code cell to its original example? Locally saved edits to this cell will be replaced.')) {
+                return;
+            }
             thiz.editor.setValue(thiz.editor.__qpyodideinitialCode);
+            thiz.ctmFlushSave?.();
         };
     }
 
@@ -1997,9 +2195,12 @@ class InteractiveCell extends BaseCell {
     async runCode(code) {
         
         // Check if we have an execution lock
-        if (this.executeLock) return; 
+        if (this.executionLock) return; 
         
         this.disableInteractiveCells();
+
+        this.runStatus.textContent = "⏳ Running...";
+        this.runStatus.className = "qpyodide-run-status";
 
         // Force wait procedure
         await mainPyodide;
@@ -2013,18 +2214,26 @@ class InteractiveCell extends BaseCell {
 
         console.log("Running code!");
         // Obtain results from the base class
+        let succeeded = true;
         try {
             // Always check to see if the user adds new packages
-            await mainPyodide.loadPackagesFromImports(code);
+        await mainPyodide.loadPackagesFromImports(code);
 
-            // Process result
-            const output = await mainPyodide.runPythonAsync(code);
+        // Start each execution without an earlier Matplotlib figure
+        await mainPyodide.runPythonAsync(`
+        import matplotlib.pyplot as plt
+        plt.close("all")
+        `);
+
+        // Process result
+        const output = await mainPyodide.runPythonAsync(code);
 
             // Add output
             qpyodideAddToOutputArray(output, "stdout");
         } catch (err) {
             // Add error message
             qpyodideAddToOutputArray(err, "stderr");
+            succeeded = false;
             // TODO: There has to be a way to remove the Pyodide portion of the errors... 
         }
 
@@ -2039,7 +2248,7 @@ class InteractiveCell extends BaseCell {
         if (/\S/.test(result)) {
             // Display results as HTML elements to retain output styling
             const div = document.createElement("div");
-            div.innerHTML = result;
+            div.textContent = result;
             pre.appendChild(div);
         } else {
             // If nothing is present, hide the element.
@@ -2062,7 +2271,11 @@ class InteractiveCell extends BaseCell {
 
             this.outputGraphDiv.appendChild(graphFigure);
         }
+        this.runStatus.textContent = succeeded ? "✓ Executed" : "✕ Error";
 
+        this.runStatus.className = succeeded
+            ? "qpyodide-run-status is-success"
+            : "qpyodide-run-status is-error";
         // Re-enable execution
         this.enableInteractiveCells();
     }

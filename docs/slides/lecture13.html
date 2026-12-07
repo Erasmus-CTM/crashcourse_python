@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Computational Programming with Python – Python Crashcourse</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -67,15 +73,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5b4ad623e5705c0698d39aec6f10cf02.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -241,6 +247,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   max-height: 400px;
   overflow: scroll;
 }
+
+.qpyodide-run-status {
+    align-self: center;
+    margin-left: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.qpyodide-run-status.is-success {
+    color: #15803d;
+}
+
+.qpyodide-run-status.is-error {
+    color: #b91c1c;
+}
 </style>
 <script type="module">
 // Document level settings ----
@@ -265,7 +286,7 @@ globalThis.qpyodideCustomizedPyodideOptions = {
 }
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"def bisect(f, a, b, tol=1.e-8):\n    if f(a) * f(b) > 0:\n        raise ValueError(\"Incorrect initial [a , b ]\")\n    for i in range(1000):\n        c = (a + b) / 2.\n        if f(a) * f(c) <= 0:\n            b = c\n        else:\n            a = c\n        if abs(a - b) < tol:\n            return (a + b) / 2\n    raise Exception(\"No root found\")","id":1,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import unittest\n# from bisection import bisect\n\nclass TestIdentity(unittest.TestCase):\n    def test_identity(self):\n        tol = 1e-4\n        result = bisect(lambda x: x, -1., 1., tol=tol)\n        #print(result)\n        assert isinstance(result, float)\n        expected = 0.\n        self.assertAlmostEqual(result , expected, delta=tol)\n\nif __name__ == '__main__':\n    #unittest.main()\n    unittest.main(argv=[''], verbosity=2, exit=False)","id":2,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import unittest\nclass TestIdentity(unittest.TestCase):\n    expected = 0. # solution\n    def identity_fcn(self, x):\n        return x\n    def test_functionality(self):\n        result = bisect(self.identity_fcn, -1.2, 1., tol=1.e-8)\n        self.assertAlmostEqual(result, self.expected)\n    def test_reverse_boundaries(self):\n        result = bisect(self.identity_fcn, 1., -1.)\n        self.assertAlmostEqual(result, self.expected)\n    def test_exceeded_tolerance(self):\n        tol = 1.e-4\n        self.assertRaises(\n            Exception, bisect, self.identity_fcn,\n            -1.2, 1., tol\n        )\n        \nif __name__ == '__main__':\n    #unittest.main()\n    unittest.main(argv=[''], verbosity=2, exit=False)","id":3,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import pytest # import the pytest module use with the below tests\nimport numpy as np # modules that need to be installed should be listed in requirements.txt\nfrom bisection import bisect\n\ndef test_root():\n    tol = 1.e-8\n    interval, root = bisect(lambda x: x, -1.2, 1.,tol=tol)\n    assert abs(root) <= tol\ndef root_param(a, b, maxit):\n    interval, root = bisect(lambda x: x, a, b,tol=1e-8, maxit=maxit)\n    return root\n# use parameterize decorators to test different parameter sets\n@pytest.mark.parametrize(\"inpt, exptd\", [((-1.2, 1, 100), 0),\n                                          ((-1.2, 1, 10),  0),\n                                          ((-2, -1, 100), np.inf)])\ndef test(inpt, exptd):\n    root = root_param(*inpt)\n    assert abs(root - exptd) < 1e-8","id":4,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from matplotlib.pyplot import * # c1.1\nimport time              # c1.2\nfrom numpy import sqrt   # c1.3\ndef func(x, n):      \n    y = x + 10           # c2\n    y = 2.5 * y          # c3\n    for i in range(n):\n        y = sqrt(y + 1)  # c4\n    return y\ndef timed_func(x, n):\n    start = time.time()\n    res = func(x, n)\n    return time.time() - start\nx = range(0,150)\ny = [timed_func(3.5, n) for n in x]\n\nplot(x,y, label='runtime')\nxlabel('n')\nlegend(); show()","id":5,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"n = 10\nfor i in range(n): # vector operation\n    ...\n    # characteristic operation performed n times\n    \nfor i in range(n): # matrix-vector multiplcation\n    for j in range(n):\n        ...\n        # characteristic operation performed n^2 times\n        \nfor i in range(n): # matrix-matrix muliplication\n    for j in range(n):\n        for k in range(n):\n            ...\n            # characteristic operation performed n^3 times","id":6,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def matmul(A, b):\n    ''' Computes the square matrix multiplication `Ab=c` '''\n    rows = len(A)\n    c = np.zeros(rows)\n    for i in range(rows):\n        for j in range(rows):\n            c[i] += A[i, j] * b[j]\n    return c","id":7,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from matplotlib.pyplot import *\nimport time\ndef fibonacci(n):\n    if n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n - 1) + fibonacci(n - 2)\n    \ndef f_time(n):\n    start = time.time()\n    f_n = fibonacci(n)\n    return time.time() - start \n\nns = list(range(0,40))\ntimes = [f_time(n) for n in ns]\nplot(ns, times)","id":8,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from matplotlib.pyplot import *\ndef fibonacci(n):\n    if n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n - 1) + fibonacci(n - 2)\ndef timed_fibonacci(n):\n    start = time.time()\n    fib = fibonacci(n)\n    return time.time()-start\n\nx = range(0,35) # 35 to showcase\ny = [timed_fibonacci(n) for n in x]\n\nplot(x,y, label='runtime')\nxlabel('n')\nlegend(); show()","id":9,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from matplotlib.pyplot import *\n\ndef fibonacci(n):\n    fib = [0, 1] + [0]*(n-1)\n    for i in range(2,n+1):\n        fib[i] = fib[i-1] + fib[i-2]\n    return fib\n\ndef timed_fibonacci(n):\n    start = time.time()\n    fib = fibonacci(n)\n    return time.time()-start\n    \ny_fast = [timed_fibonacci(n) for n in x]\n\n#plot(x,y, label='runtime')\nplot(x,y_fast, label='runtime')\nxlabel('n')\nlegend(); show()","id":10,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import this","id":11,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import time\n\nstart = time.time()\n\n# Do some work\nimport numpy as np\n\ns = np.sum(np.arange(1000_000))\nprint(\"The sum is \", s)\n\nend = time.time()\nprint(f\"Calculating the sum took {end - start:.4f} seconds\")","id":12,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import numpy as np\nimport timeit\n\nrepetitions = 1000\n\ntotal_execution_time = timeit.timeit(\n    \"sum(arange(1_000_000))\",\n    number=repetitions,\n    setup=\"from numpy import sum, arange\"\n)\n\nprint(f\"Calculating the sum took {total_execution_time / repetitions:.6f} seconds on average\")","id":13,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"%timeit np.sum(np.arange(1000_000))","id":14,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def moving_average(a):\n    N = len(a)\n    m = np.zeros(N-2)\n    for j in range(len(m)):\n        m[j] = (a[j] + a[j+1] + a[j+2]) / 3\n    return m\n\na = [1, 0, 0, 1, 0]\nmoving_average(a)","id":15,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# Use a big array when timing.\na = np.random.randn(10000)\n%timeit moving_average(a)","id":16,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def moving_average_comp(a):\n    N = len(a)\n    return np.array([(a[j] + a[j+1] + a[j+2]) / 3\n                     for j in range(N-2)])\n\n%timeit moving_average_comp(a)\nprint(a)","id":17,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def moving_average_vec(a):\n    return (a[:-2] + a[1:-1] + a[2:]) / 3\n\n%timeit moving_average_vec(a)\nprint(a)","id":18,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = np.random.rand(10000)\n%timeit a * a\n%timeit a**2\n%timeit a**2.0\n%timeit a**2.1","id":19,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# from numpy import *\nimport numpy as np\nb = np.random.randn(10000)\n%timeit np.sum(b)\n%timeit sum(b)","id":20,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"!pip install line_profiler\n%load_ext line_profiler","id":21,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import numpy as np\ndef bisect(f, a, b, tol=1.e-8):\n    if f(a) * f(b) > 0:\n        raise ValueError(\"Incorrect initial [a , b ]\")\n    for i in range(100):\n        c = (a + b) / 2.\n        if f(a) * f(c) <= 0:\n            b = c\n        else:\n            a = c\n        if abs(a - b) < tol:\n            return (a + b) / 2\n    raise Exception(\"No root found\")\n    \ndef main():\n    bisect(lambda x: (x + 1) * x, -1, 1)\n    bisect(lambda x: np.exp(x) - 1, -1, 1)\n    bisect(lambda x: 4 - x, 2, 6)","id":22,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"%load_ext line_profiler\n%lprun -f bisect main()","id":23,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def say_hi_before_running_the_function(func, *args, **kwargs):\n    print(\"Hi!\")\n    # The argument `func` is a function,\n    # we can run it and return its return value.\n    return func(*args, **kwargs)\n\nsay_hi_before_running_the_function(sum, range(10))","id":24,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def decorator(func):\n    def wrapper(*args, **kwargs):\n        print(\"Before calling function.\")\n        val = func(*args, **kwargs)\n        print(\"After calling function.\")\n        return val\n    return wrapper\n\ndef f(x):\n    print(\"Greetings from f(x)!\")\n    return x + 3\n\n# Overwrite f with new function\nf = decorator(f)\nprint(f)\n\na = f(1)\nprint(a)","id":25,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def decorator(func):\n    def wrapper(*args, **kwargs):\n        print(\"Before calling function.\")\n        val = func(*args, **kwargs)\n        print(\"After calling function.\")\n        return val\n    return wrapper\n\n@decorator           # the same as: f = decorator(f)\ndef f(x):\n    print(\"Greetings from f(x)!\")\n    return x + 3\n\na = f(1)\nprint(a)","id":26,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def f(x, y, z):\n    '''Docstring of f(x, y, z)'''\n    pass\n\nf.message = 'Hello!'  # adding an attribute\n\nprint(f.message)\nprint(f.__name__)\nprint(f.__doc__)\nprint(45 * '-')\nhelp(f)","id":27,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"@decorator\ndef f(x):\n    '''The docstring of f(x)'''\n    pass\n\ndef g(x):\n    '''The docstring of g(x)'''\n    pass\n\n# we lost the __name__ and __doc__ of the decorated function\nprint(f.__name__)\nprint(f.__doc__)\nprint(45 * '-')\nprint(g.__name__)\nprint(g.__doc__)","id":28,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from functools import wraps\n\ndef decorator(func):\n    @wraps(func)  # Transfers important information from func to wrapper\n    def wrapper(*args, **kwargs):\n        print(\"Before calling function.\")\n        val = func(*args, **kwargs)\n        print(\"After calling function.\")\n        return val\n    return wrapper\n\n@decorator\ndef f(x):\n    '''The docstring of f(x)'''\n    pass\n\nprint(f.__name__)\nprint(f.__doc__)","id":29,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import time\nfrom numpy import *\n\ndef showtime(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        start = time.time()\n        val = func(*args, **kwargs)\n        end = time.time()\n        print(f\"{func.__name__} took {end - start:.2E} seconds.\")\n        return val\n    return wrapper","id":30,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from numpy import array \ndef shift_using_loop(vec):\n    V = vec.copy()  # make a copy to keep vec intact\n    n = len(V)\n    for i in range(n-1, 0, -1):  # we must do this in reverse order\n        V[i] = V[i-1]\n    return V\n\ndef shift_using_slices(vec):\n    V = vec.copy()\n    V[1:] = V[:-1]\n    return V\n\nn = 10\n\nL = list(range(n))\nL1 = shift_using_loop(L)\nL2 = shift_using_slices(L)\n\nA = array(list(range(n)))\nA1 = shift_using_loop(A)\nA2 = shift_using_slices(A)\n\nprint(L)\nprint(L1)","id":31,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"@showtime\ndef shift_using_loop(vec):\n    V = vec.copy()             \n    n = len(V)\n    for i in range(n-1, 0, -1): \n        V[i] = V[i-1]\n    return V\n\n@showtime\ndef shift_using_slices(vec):\n    V = vec.copy()\n    V[1:] = V[:-1]\n    return V\n\nn = 1000000\n\nL = list(range(n))\nL1 = shift_using_loop(L)\nL2 = shift_using_slices(L)\n\nA = array(list(range(n)))\nA1 = shift_using_loop(A)\nA2 = shift_using_slices(A)","id":32,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from functools import wraps\ndef gettime(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        start = time.time()\n        val = func(*args, **kwargs)\n        end = time.time()\n        wrapper.time = end - start\n        return val\n    return wrapper\n\n@gettime\ndef using_loop(vec):\n    V = vec.copy()             \n    n = len(V)\n    for i in range(n-1, 0, -1): \n        V[i] = V[i-1]\n    return V\n\n@gettime\ndef using_slices(vec):\n    V = vec.copy()\n    V[1:] = V[:-1]\n    return V\n\nusing_slices(list(range(10)))\nprint(using_slices.time)       # the attribute is used on the function, not the function call","id":33,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from matplotlib.pyplot import *\n\nn = 1000\nx = list(range(1, n))\ny1 = []\ny2 = []\n\nfor i in range(1, n):\n    L = list(range(i))\n    using_loop(L)\n    y1.append(using_loop.time)\n    using_slices(L)\n    y2.append(using_slices.time)\n    \nplot(x, y1, label=\"loop\")\nplot(x, y2, label=\"slicing\")\nlegend()","id":34,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"L = np.arange(100)\n%timeit using_loop(L)\n%timeit using_slices(L)","id":35,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"def bisect(f, a, b, tol=1.e-8):\n    if f(a) * f(b) > 0:\n        raise ValueError(\"Incorrect initial [a , b ]\")\n    for i in range(1000):\n        c = (a + b) / 2.\n        if f(a) * f(c) <= 0:\n            b = c\n        else:\n            a = c\n        if abs(a - b) < tol:\n            return (a + b) / 2\n    raise Exception(\"No root found\")","id":1,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-001","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import unittest\n# from bisection import bisect\n\nclass TestIdentity(unittest.TestCase):\n    def test_identity(self):\n        tol = 1e-4\n        result = bisect(lambda x: x, -1., 1., tol=tol)\n        #print(result)\n        assert isinstance(result, float)\n        expected = 0.\n        self.assertAlmostEqual(result , expected, delta=tol)\n\nif __name__ == '__main__':\n    #unittest.main()\n    unittest.main(argv=[''], verbosity=2, exit=False)","id":2,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-002","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import unittest\nclass TestIdentity(unittest.TestCase):\n    expected = 0. # solution\n    def identity_fcn(self, x):\n        return x\n    def test_functionality(self):\n        result = bisect(self.identity_fcn, -1.2, 1., tol=1.e-8)\n        self.assertAlmostEqual(result, self.expected)\n    def test_reverse_boundaries(self):\n        result = bisect(self.identity_fcn, 1., -1.)\n        self.assertAlmostEqual(result, self.expected)\n    def test_exceeded_tolerance(self):\n        tol = 0.0  # An unattainable tolerance exercises the iteration limit.\n        self.assertRaises(\n            Exception, bisect, self.identity_fcn,\n            -1.2, 1., tol\n        )\n        \nif __name__ == '__main__':\n    #unittest.main()\n    unittest.main(argv=[''], verbosity=2, exit=False)","id":3,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-003","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from matplotlib.pyplot import * # c1.1\nimport time              # c1.2\nfrom numpy import sqrt   # c1.3\ndef func(x, n):      \n    y = x + 10           # c2\n    y = 2.5 * y          # c3\n    for i in range(n):\n        y = sqrt(y + 1)  # c4\n    return y\ndef timed_func(x, n):\n    start = time.time()\n    res = func(x, n)\n    return time.time() - start\nx = range(0,150)\ny = [timed_func(3.5, n) for n in x]\n\nplot(x,y, label='runtime')\nxlabel('n')\nlegend(); show()","id":4,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-004","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import numpy as np\n\ndef matmul(A, b):\n    ''' Computes the square matrix multiplication `Ab=c` '''\n    rows = len(A)\n    c = np.zeros(rows)\n    for i in range(rows):\n        for j in range(rows):\n            c[i] += A[i, j] * b[j]\n    return c","id":5,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-005","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from matplotlib.pyplot import *\nimport time\ndef fibonacci(n):\n    if n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n - 1) + fibonacci(n - 2)\n    \ndef f_time(n):\n    start = time.time()\n    f_n = fibonacci(n)\n    return time.time() - start \n\nns = list(range(0,16))\ntimes = [f_time(n) for n in ns]\nplot(ns, times)","id":6,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-006","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from matplotlib.pyplot import *\ndef fibonacci(n):\n    if n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n - 1) + fibonacci(n - 2)\ndef timed_fibonacci(n):\n    start = time.time()\n    fib = fibonacci(n)\n    return time.time()-start\n\nx = range(0,25) # 25 to showcase\ny = [timed_fibonacci(n) for n in x]\n\nplot(x,y, label='runtime')\nxlabel('n')\nlegend(); show()","id":7,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-007","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from matplotlib.pyplot import *\n\ndef fibonacci(n):\n    fib = [0, 1] + [0]*(n-1)\n    for i in range(2,n+1):\n        fib[i] = fib[i-1] + fib[i-2]\n    return fib\n\ndef timed_fibonacci(n):\n    start = time.time()\n    fib = fibonacci(n)\n    return time.time()-start\n    \ny_fast = [timed_fibonacci(n) for n in x]\n\n#plot(x,y, label='runtime')\nplot(x,y_fast, label='runtime')\nxlabel('n')\nlegend(); show()","id":8,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-008","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import this","id":9,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-009","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import time\n\nstart = time.time()\n\n# Do some work\nimport numpy as np\n\ns = np.sum(np.arange(1000_000))\nprint(\"The sum is \", s)\n\nend = time.time()\nprint(f\"Calculating the sum took {end - start:.4f} seconds\")","id":10,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-010","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import numpy as np\nimport timeit\n\nrepetitions = 10\n\ntotal_execution_time = timeit.timeit(\n    \"sum(arange(1_000_000))\",\n    number=repetitions,\n    setup=\"from numpy import sum, arange\"\n)\n\nprint(f\"Calculating the sum took {total_execution_time / repetitions:.6f} seconds on average\")","id":11,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-011","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import timeit\nimport numpy as np\n\nrepetitions = 10\ntimings = timeit.repeat(\n    \"np.sum(np.arange(1000_000))\",\n    globals=globals(), number=repetitions, repeat=3\n)\nprint(f\"{min(timings) / repetitions:.6g} seconds per run (best of 3)\")","id":12,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-012","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def moving_average(a):\n    N = len(a)\n    m = np.zeros(N-2)\n    for j in range(len(m)):\n        m[j] = (a[j] + a[j+1] + a[j+2]) / 3\n    return m\n\na = [1, 0, 0, 1, 0]\nmoving_average(a)","id":13,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-013","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# Use a big array when timing.\na = np.random.randn(10000)\nrepetitions = 10\ntimings = timeit.repeat(\n    \"moving_average(a)\", globals=globals(), number=repetitions, repeat=3\n)\nprint(f\"{min(timings) / repetitions:.6g} seconds per run (best of 3)\")","id":14,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-014","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def moving_average_comp(a):\n    N = len(a)\n    return np.array([(a[j] + a[j+1] + a[j+2]) / 3\n                     for j in range(N-2)])\n\nrepetitions = 10\ntimings = timeit.repeat(\n    \"moving_average_comp(a)\", globals=globals(), number=repetitions, repeat=3\n)\nprint(f\"{min(timings) / repetitions:.6g} seconds per run (best of 3)\")\nprint(a)","id":15,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-015","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def moving_average_vec(a):\n    return (a[:-2] + a[1:-1] + a[2:]) / 3\n\nrepetitions = 10\ntimings = timeit.repeat(\n    \"moving_average_vec(a)\", globals=globals(), number=repetitions, repeat=3\n)\nprint(f\"{min(timings) / repetitions:.6g} seconds per run (best of 3)\")\nprint(a)","id":16,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-016","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = np.random.rand(10000)\nrepetitions = 100\nfor statement in (\"a * a\", \"a**2\", \"a**2.0\", \"a**2.1\"):\n    timings = timeit.repeat(\n        statement, globals=globals(), number=repetitions, repeat=3\n    )\n    print(f\"{statement}: {min(timings) / repetitions:.6g} seconds per run\")","id":17,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-017","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# from numpy import *\nimport numpy as np\nimport builtins\nb = np.random.randn(10000)\nrepetitions = 100\nfor statement in (\"np.sum(b)\", \"builtins.sum(b)\"):\n    timings = timeit.repeat(\n        statement, globals=globals(), number=repetitions, repeat=3\n    )\n    print(f\"{statement}: {min(timings) / repetitions:.6g} seconds per run\")","id":18,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-018","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import numpy as np\ndef bisect(f, a, b, tol=1.e-8):\n    if f(a) * f(b) > 0:\n        raise ValueError(\"Incorrect initial [a , b ]\")\n    for i in range(100):\n        c = (a + b) / 2.\n        if f(a) * f(c) <= 0:\n            b = c\n        else:\n            a = c\n        if abs(a - b) < tol:\n            return (a + b) / 2\n    raise Exception(\"No root found\")\n    \ndef main():\n    bisect(lambda x: (x + 1) * x, -1, 1)\n    bisect(lambda x: np.exp(x) - 1, -1, 1)\n    bisect(lambda x: 4 - x, 2, 6)","id":19,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-019","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def say_hi_before_running_the_function(func, *args, **kwargs):\n    print(\"Hi!\")\n    # The argument `func` is a function,\n    # we can run it and return its return value.\n    return func(*args, **kwargs)\n\nsay_hi_before_running_the_function(sum, range(10))","id":20,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-020","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def decorator(func):\n    def wrapper(*args, **kwargs):\n        print(\"Before calling function.\")\n        val = func(*args, **kwargs)\n        print(\"After calling function.\")\n        return val\n    return wrapper\n\ndef f(x):\n    print(\"Greetings from f(x)!\")\n    return x + 3\n\n# Overwrite f with new function\nf = decorator(f)\nprint(f)\n\na = f(1)\nprint(a)","id":21,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-021","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def decorator(func):\n    def wrapper(*args, **kwargs):\n        print(\"Before calling function.\")\n        val = func(*args, **kwargs)\n        print(\"After calling function.\")\n        return val\n    return wrapper\n\n@decorator           # the same as: f = decorator(f)\ndef f(x):\n    print(\"Greetings from f(x)!\")\n    return x + 3\n\na = f(1)\nprint(a)","id":22,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-022","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def f(x, y, z):\n    '''Docstring of f(x, y, z)'''\n    pass\n\nf.message = 'Hello!'  # adding an attribute\n\nprint(f.message)\nprint(f.__name__)\nprint(f.__doc__)\nprint(45 * '-')\nhelp(f)","id":23,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-023","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"@decorator\ndef f(x):\n    '''The docstring of f(x)'''\n    pass\n\ndef g(x):\n    '''The docstring of g(x)'''\n    pass\n\n# we lost the __name__ and __doc__ of the decorated function\nprint(f.__name__)\nprint(f.__doc__)\nprint(45 * '-')\nprint(g.__name__)\nprint(g.__doc__)","id":24,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-024","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from functools import wraps\n\ndef decorator(func):\n    @wraps(func)  # Transfers important information from func to wrapper\n    def wrapper(*args, **kwargs):\n        print(\"Before calling function.\")\n        val = func(*args, **kwargs)\n        print(\"After calling function.\")\n        return val\n    return wrapper\n\n@decorator\ndef f(x):\n    '''The docstring of f(x)'''\n    pass\n\nprint(f.__name__)\nprint(f.__doc__)","id":25,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-025","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import time\nfrom numpy import *\n\ndef showtime(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        start = time.time()\n        val = func(*args, **kwargs)\n        end = time.time()\n        print(f\"{func.__name__} took {end - start:.2E} seconds.\")\n        return val\n    return wrapper","id":26,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-026","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from numpy import array \ndef shift_using_loop(vec):\n    V = vec.copy()  # make a copy to keep vec intact\n    n = len(V)\n    for i in range(n-1, 0, -1):  # we must do this in reverse order\n        V[i] = V[i-1]\n    return V\n\ndef shift_using_slices(vec):\n    V = vec.copy()\n    V[1:] = V[:-1]\n    return V\n\nn = 10\n\nL = list(range(n))\nL1 = shift_using_loop(L)\nL2 = shift_using_slices(L)\n\nA = array(list(range(n)))\nA1 = shift_using_loop(A)\nA2 = shift_using_slices(A)\n\nprint(L)\nprint(L1)","id":27,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-027","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"@showtime\ndef shift_using_loop(vec):\n    V = vec.copy()             \n    n = len(V)\n    for i in range(n-1, 0, -1): \n        V[i] = V[i-1]\n    return V\n\n@showtime\ndef shift_using_slices(vec):\n    V = vec.copy()\n    V[1:] = V[:-1]\n    return V\n\nn = 1000000\n\nL = list(range(n))\nL1 = shift_using_loop(L)\nL2 = shift_using_slices(L)\n\nA = array(list(range(n)))\nA1 = shift_using_loop(A)\nA2 = shift_using_slices(A)","id":28,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-028","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from functools import wraps\ndef gettime(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        start = time.time()\n        val = func(*args, **kwargs)\n        end = time.time()\n        wrapper.time = end - start\n        return val\n    return wrapper\n\n@gettime\ndef using_loop(vec):\n    V = vec.copy()             \n    n = len(V)\n    for i in range(n-1, 0, -1): \n        V[i] = V[i-1]\n    return V\n\n@gettime\ndef using_slices(vec):\n    V = vec.copy()\n    V[1:] = V[:-1]\n    return V\n\nusing_slices(list(range(10)))\nprint(using_slices.time)       # the attribute is used on the function, not the function call","id":29,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-029","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from matplotlib.pyplot import *\n\nn = 1000\nx = list(range(1, n))\ny1 = []\ny2 = []\n\nfor i in range(1, n):\n    L = list(range(i))\n    using_loop(L)\n    y1.append(using_loop.time)\n    using_slices(L)\n    y2.append(using_slices.time)\n    \nplot(x, y1, label=\"loop\")\nplot(x, y2, label=\"slicing\")\nlegend()","id":30,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-030","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"L = np.arange(100)\nrepetitions = 100\nfor statement in (\"using_loop(L)\", \"using_slices(L)\"):\n    timings = timeit.repeat(\n        statement, globals=globals(), number=repetitions, repeat=3\n    )\n    print(f\"{statement}: {min(timings) / repetitions:.6g} seconds per run\")","id":31,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-13-cell-031","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
 
 
 </script>
@@ -457,7 +478,7 @@ globalThis._qpyodideGetInstance = function() {
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -487,21 +508,21 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/student-work.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Python Crashcourse</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -667,6 +688,7 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -675,7 +697,7 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -752,7 +774,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js"></script>
 <script type="module" id="qpyodide-monaco-editor-init">
 
@@ -783,6 +805,20 @@ window.Quarto = {
 </header>
 
 
+<script>
+globalThis.ctmWorkConfig = {"projectId":"python-crashcourse","pageId":"lecture-13","title":"Python Crash Course","pageName":"Lecture 13","cells":[{"label":"ctm-lecture-13-cell-001","title":"Example — Code 1"},{"label":"ctm-lecture-13-cell-002","title":"Unittest test cases — Code 1"},{"label":"ctm-lecture-13-cell-003","title":"Unittest: Grouping tests together — Code 1"},{"label":"ctm-lecture-13-cell-004","title":"Example: estimating the time — Code 1"},{"label":"ctm-lecture-13-cell-005","title":"Example: square matrix multiplication — Code 1"},{"label":"ctm-lecture-13-cell-006","title":"A bad implementation of the Fibonacci sequence — Code 1"},{"label":"ctm-lecture-13-cell-007","title":"A bad implementation of the Fibonacci sequence — Code 2"},{"label":"ctm-lecture-13-cell-008","title":"A good implementation of the Fibonacci sequence — Code 1"},{"label":"ctm-lecture-13-cell-009","title":"The Zen of Python — Code 1"},{"label":"ctm-lecture-13-cell-010","title":"Measuring execution time — Code 1"},{"label":"ctm-lecture-13-cell-011","title":"For other timeit methods, consult the course book. — Code 1"},{"label":"ctm-lecture-13-cell-012","title":"Even better - use the %timeit IPython magic — Code 1"},{"label":"ctm-lecture-13-cell-013","title":"Example - moving average — Code 1"},{"label":"ctm-lecture-13-cell-014","title":"Example - moving average — Code 2"},{"label":"ctm-lecture-13-cell-015","title":"Example - moving average — Code 3"},{"label":"ctm-lecture-13-cell-016","title":"Example - moving average — Code 4"},{"label":"ctm-lecture-13-cell-017","title":"Example - pow vs. mul — Code 1"},{"label":"ctm-lecture-13-cell-018","title":"Example - common mistake! — Code 1"},{"label":"ctm-lecture-13-cell-019","title":"Using %lprun — Code 1"},{"label":"ctm-lecture-13-cell-020","title":"Decorators — Code 1"},{"label":"ctm-lecture-13-cell-021","title":"Decorators — Code 2"},{"label":"ctm-lecture-13-cell-022","title":"Use the decorator function as a \"decorator\" — Code 1"},{"label":"ctm-lecture-13-cell-023","title":"Functions are objects — Code 1"},{"label":"ctm-lecture-13-cell-024","title":"The name and docstring using a decorator — Code 1"},{"label":"ctm-lecture-13-cell-025","title":"The name and docstring using a decorator (cont) — Code 1"},{"label":"ctm-lecture-13-cell-026","title":"Example — Code 2"},{"label":"ctm-lecture-13-cell-027","title":"Example (cont) — Code 1"},{"label":"ctm-lecture-13-cell-028","title":"Example (cont) — Code 2"},{"label":"ctm-lecture-13-cell-029","title":"Example (cont) — Code 3"},{"label":"ctm-lecture-13-cell-030","title":"Example (cont) — Code 4"},{"label":"ctm-lecture-13-cell-031","title":"Example (cont) — Code 5"}]};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for the submission">
+  <div class="ctm-submission-actions">
+    <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+    <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+    <span id="ctm-work-notice" role="status" aria-live="polite">Code and answers are saved in this browser.</span>
+  </div>
+  <p class="ctm-submission-help">Edits are saved on this browser and device. After returning, rerun any code you need. For a PDF submission choose <strong>Save as PDF</strong> in the print dialog. Download the Markdown file for an editable backup.</p>
+</div>
+<script src="../assets/student-work.js" defer=""></script>
 <section id="lecture-13-time-complexity-testing-and-decorators" class="level2">
 <h2 class="anchored" data-anchor-id="lecture-13-time-complexity-testing-and-decorators">Lecture 13: Time complexity, testing and decorators</h2>
 <section id="center-for-mathematical-sciences-lund-university" class="level3">
@@ -917,8 +953,28 @@ FAILED (failures=1)</code></pre>
 <li>All functions executing tests should start with <code>test</code>.</li>
 </ul>
 <p>Run with <code>pytest</code> in the folder where the test files are located.</p>
-<div id="qpyodide-insertion-location-4"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pytest <span class="co"># import the pytest module use with the below tests</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np <span class="co"># modules that need to be installed should be listed in requirements.txt</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> bisection <span class="im">import</span> bisect</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> test_root():</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    tol <span class="op">=</span> <span class="fl">1.e-8</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    root <span class="op">=</span> bisect(<span class="kw">lambda</span> x: x, <span class="op">-</span><span class="fl">1.2</span>, <span class="fl">1.</span>, tol<span class="op">=</span>tol)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="bu">abs</span>(root) <span class="op">&lt;=</span> tol</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> root_param(a, b):</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    root <span class="op">=</span> bisect(<span class="kw">lambda</span> x: x, a, b, tol<span class="op">=</span><span class="fl">1e-8</span>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> root</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co"># use parameterize decorators to test different parameter sets</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="at">@pytest.mark.parametrize</span>(<span class="st">"inpt, exptd"</span>, [((<span class="op">-</span><span class="fl">1.2</span>, <span class="dv">1</span>), <span class="dv">0</span>),</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>                                          ((<span class="dv">1</span>, <span class="op">-</span><span class="fl">1.2</span>), <span class="dv">0</span>),</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>                                          ((<span class="op">-</span><span class="dv">1</span>, <span class="dv">2</span>), <span class="dv">0</span>)])</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> test(inpt, exptd):</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    root <span class="op">=</span> root_param(<span class="op">*</span>inpt)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="bu">abs</span>(root <span class="op">-</span> exptd) <span class="op">&lt;</span> <span class="fl">1e-8</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> test_badinput():</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> pytest.raises(<span class="pp">ValueError</span>):</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>        bisect(<span class="kw">lambda</span> x: x, <span class="op">-</span><span class="dv">2</span>, <span class="op">-</span><span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="time-complexity" class="level1">
@@ -931,20 +987,20 @@ FAILED (failures=1)</code></pre>
 <section id="example-estimating-the-time" class="level2">
 <h2 class="anchored" data-anchor-id="example-estimating-the-time">Example: estimating the time</h2>
 <p>Consider this program:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> numpy <span class="im">import</span> sqrt   <span class="co"># c1</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> func(x, n):      </span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> x <span class="op">+</span> <span class="dv">10</span>           <span class="co"># c2</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> <span class="fl">2.5</span> <span class="op">*</span> y          <span class="co"># c3</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n):</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        y <span class="op">=</span> sqrt(y <span class="op">+</span> <span class="dv">1</span>)  <span class="co"># c4</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> y</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> func(<span class="fl">3.5</span>, <span class="dv">100</span>)       <span class="co"># c5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> numpy <span class="im">import</span> sqrt   <span class="co"># c1</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> func(x, n):      </span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> x <span class="op">+</span> <span class="dv">10</span>           <span class="co"># c2</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> <span class="fl">2.5</span> <span class="op">*</span> y          <span class="co"># c3</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        y <span class="op">=</span> sqrt(y <span class="op">+</span> <span class="dv">1</span>)  <span class="co"># c4</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> y</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> func(<span class="fl">3.5</span>, <span class="dv">100</span>)       <span class="co"># c5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Assume that all single operations take constant time <span class="math inline">\(c_i\)</span>, then the total runtime</p>
 <p><span class="math display">\[T(n) = c_1 + c_5 + c_2 + c_3 + n\cdot c_4 = a + b\cdot n \]</span></p>
 <p>is a function depending on <span class="math inline">\(n\)</span>.</p>
-<div id="qpyodide-insertion-location-5"></div>
+<div id="qpyodide-insertion-location-4"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="asymptotic-notation" class="level2">
@@ -981,16 +1037,16 @@ FAILED (failures=1)</code></pre>
 <section id="using-asymptotic-notation-cont" class="level2">
 <h2 class="anchored" data-anchor-id="using-asymptotic-notation-cont">Using asymptotic notation (cont)</h2>
 <p>In the function <code>func</code></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> numpy <span class="im">import</span> sqrt     </span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> func(x, n):      </span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> x <span class="op">+</span> <span class="dv">10</span>           </span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> <span class="fl">2.5</span> <span class="op">*</span> y            </span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n):</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        y <span class="op">=</span>  sqrt(y <span class="op">+</span> <span class="dv">1</span>)   </span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> y</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> func(<span class="fl">3.5</span>, <span class="dv">100</span>)       </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> numpy <span class="im">import</span> sqrt     </span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> func(x, n):      </span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> x <span class="op">+</span> <span class="dv">10</span>           </span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> <span class="fl">2.5</span> <span class="op">*</span> y            </span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>        y <span class="op">=</span>  sqrt(y <span class="op">+</span> <span class="dv">1</span>)   </span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> y</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> func(<span class="fl">3.5</span>, <span class="dv">100</span>)       </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>y = sqrt(y + 1)</code> is the characteristic operation, let <span class="math inline">\(T(n)\)</span> be the number of times this operation is performed, then <span class="math inline">\(T(n) = n\)</span> and the time complexity of the program is <span class="math inline">\(O(n)\)</span>.</p>
 <p><span class="math display">\[ \begin{cases}
 y_0 &amp;= \bar{y}_0 \\
@@ -1000,8 +1056,21 @@ y_i &amp;= \sqrt{y_{i-1}+1}, \quad i = 1, 2, \ldots n
 <section id="nested-loops" class="level2">
 <h2 class="anchored" data-anchor-id="nested-loops">Nested loops</h2>
 <p>The three loops</p>
-<div id="qpyodide-insertion-location-6"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n): <span class="co"># vector operation</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    ...</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="co"># characteristic operation performed n times</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n): <span class="co"># matrix-vector multiplcation</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>        ...</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>        <span class="co"># characteristic operation performed n^2 times</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n): <span class="co"># matrix-matrix muliplication</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>            ...</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>            <span class="co"># characteristic operation performed n^3 times</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>have time complexities <span class="math inline">\(O(n), O(n^2)\)</span>, and <span class="math inline">\(O(n^3)\)</span> respectively.</p>
 </section>
 <section id="example-square-matrix-multiplication" class="level2">
@@ -1012,7 +1081,7 @@ y_i &amp;= \sqrt{y_{i-1}+1}, \quad i = 1, 2, \ldots n
 <li>What is the charateristic operation?</li>
 <li>What is the time complexity of this algorithm?</li>
 </ul>
-<div id="qpyodide-insertion-location-7"></div>
+<div id="qpyodide-insertion-location-5"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p><strong>2min discussion! Let’s go</strong></p>
 </section>
@@ -1021,9 +1090,9 @@ y_i &amp;= \sqrt{y_{i-1}+1}, \quad i = 1, 2, \ldots n
 <p>Divide and conquer algorithms, such as the bisection method, has a logarithmic time complexity, e.g.&nbsp;<span class="math inline">\(O(\log n)\)</span> or <span class="math inline">\(O(n\log n)\)</span>.</p>
 <section id="example-1-1" class="level4">
 <h4 class="anchored" data-anchor-id="example-1-1">Example 1</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> solve_problem(....)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    divide the problem into two parts,</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    then solve only one of them.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> solve_problem(....)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    divide the problem into two parts,</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    then solve only one of them.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>If the input is a problem of size <span class="math inline">\(n\)</span>, the worst case scenario is that we have to divide <span class="math inline">\(n\)</span> by <span class="math inline">\(2\)</span> until we get some singleton. We can do that <span class="math inline">\(O(\log_2 n)\)</span> times.</p>
 </section>
 <section id="example-2-1" class="level4">
@@ -1058,9 +1127,9 @@ F_n = F_{n-1}+F_{n-2}
 <li>Plot execution time vs.&nbsp;n (number of sequence members) for <span class="math inline">\(n=0,...15\)</span>.</li>
 </ul>
 <p><strong>5min, let’s go!</strong></p>
-<div id="qpyodide-insertion-location-8"></div>
+<div id="qpyodide-insertion-location-6"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div id="qpyodide-insertion-location-9"></div>
+<div id="qpyodide-insertion-location-7"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>Let <span class="math inline">\(T(0)=T(1)=1\in \mathcal{O}(1)\)</span>. We have that</p>
 <p><span class="math display">\[
@@ -1074,7 +1143,7 @@ T(n) \approx T(n - 1) + T(n - 2) &gt; 2 T(n - 2) \ge 2^k T(n - 2k), \quad 1 \le 
 </section>
 <section id="a-good-implementation-of-the-fibonacci-sequence" class="level2">
 <h2 class="anchored" data-anchor-id="a-good-implementation-of-the-fibonacci-sequence">A good implementation of the Fibonacci sequence</h2>
-<div id="qpyodide-insertion-location-10"></div>
+<div id="qpyodide-insertion-location-8"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="complexity-of-container-access" class="level2">
@@ -1096,7 +1165,7 @@ T(n) \approx T(n - 1) + T(n - 2) &gt; 2 T(n - 2) \ge 2^k T(n - 2k), \quad 1 \le 
 </section>
 <section id="the-zen-of-python" class="level2">
 <h2 class="anchored" data-anchor-id="the-zen-of-python">The Zen of Python</h2>
-<div id="qpyodide-insertion-location-11"></div>
+<div id="qpyodide-insertion-location-9"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="finding-the-slow-parts" class="level2">
@@ -1108,7 +1177,7 @@ T(n) \approx T(n - 1) + T(n - 2) &gt; 2 T(n - 2) \ge 2^k T(n - 2k), \quad 1 \le 
 <section id="measuring-execution-time" class="level3">
 <h3 class="anchored" data-anchor-id="measuring-execution-time">Measuring execution time</h3>
 <p>Simplest way - using the <code>time</code> module</p>
-<div id="qpyodide-insertion-location-12"></div>
+<div id="qpyodide-insertion-location-10"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="problems" class="level3">
@@ -1122,14 +1191,14 @@ T(n) \approx T(n - 1) + T(n - 2) &gt; 2 T(n - 2) \ge 2^k T(n - 2k), \quad 1 \le 
 <h3 class="anchored" data-anchor-id="better---use-the-timeit-module">Better - use the <code>timeit</code> module</h3>
 <p>The <code>timeit.timeit</code> method gives you more reliable measurements.</p>
 <p>It has several keyword arguments.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>timeit.timeit(stmt<span class="op">=</span><span class="st">'pass'</span>, setup<span class="op">=</span><span class="st">'pass'</span>, number<span class="op">=</span><span class="dv">1000000</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>timeit.timeit(stmt<span class="op">=</span><span class="st">'pass'</span>, setup<span class="op">=</span><span class="st">'pass'</span>, number<span class="op">=</span><span class="dv">1000000</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>setup</code> is executed before the <code>stmt</code> that is timed,</li>
 <li><code>number</code> is the number of repetitions.</li>
 </ul>
 <section id="for-other-timeit-methods-consult-the-course-book." class="level6">
 <h6 class="anchored" data-anchor-id="for-other-timeit-methods-consult-the-course-book.">For other <code>timeit</code> methods, consult the course book.</h6>
-<div id="qpyodide-insertion-location-13"></div>
+<div id="qpyodide-insertion-location-11"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 </section>
@@ -1141,11 +1210,12 @@ T(n) \approx T(n - 1) + T(n - 2) &gt; 2 T(n - 2) \ge 2^k T(n - 2k), \quad 1 \le 
 <li>Only avaliable in the IPython console!</li>
 </ul>
 <p>From the IPython console</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>In [<span class="dv">1</span>]: <span class="op">%</span>timeit np.<span class="bu">sum</span>(np.arange(<span class="dv">1000_000</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>In [<span class="dv">1</span>]: <span class="op">%</span>timeit np.<span class="bu">sum</span>(np.arange(<span class="dv">1000_000</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><em>Or</em> from the terminal</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> python <span class="at">-m</span> timeit <span class="at">--setup</span> <span class="st">"import numpy as np"</span> <span class="st">"np.sum(np.arange(1000_000))"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> python <span class="at">-m</span> timeit <span class="at">--setup</span> <span class="st">"import numpy as np"</span> <span class="st">"np.sum(np.arange(1000_000))"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Note that in the above a <code>--setup</code> argument is passed to import <code>numpy</code> before running the measurement.</p>
-<div id="qpyodide-insertion-location-14"></div>
+<p>On this page, the runnable examples use <code>timeit.repeat</code> with a bounded number of repetitions.</p>
+<div id="qpyodide-insertion-location-12"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>Note that this last measurement is lower than the two previous… why is that?</p>
 </section>
@@ -1153,17 +1223,17 @@ T(n) \approx T(n - 1) + T(n - 2) &gt; 2 T(n - 2) \ge 2^k T(n - 2k), \quad 1 \le 
 <h3 class="anchored" data-anchor-id="example---moving-average">Example - moving average</h3>
 <p>Consider a sequence <span class="math inline">\(a_i\)</span> for <span class="math inline">\(i=0..N-1\)</span>.</p>
 <p>The moving average of the last 3 values is <span class="math inline">\(m_j(a) = \frac{1}{3}\sum_{i=j}^{j+2} a_i\)</span>, for <span class="math inline">\(j=1..N-2\)</span>.</p>
-<div id="qpyodide-insertion-location-15"></div>
+<div id="qpyodide-insertion-location-13"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div id="qpyodide-insertion-location-16"></div>
+<div id="qpyodide-insertion-location-14"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>Can we do better?</p>
 <p>Try using a list comprehension:</p>
-<div id="qpyodide-insertion-location-17"></div>
+<div id="qpyodide-insertion-location-15"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>Can we do better?</p>
 <p>Remember that <strong>vectorized operations</strong> on Numpy arrays are fast!</p>
-<div id="qpyodide-insertion-location-18"></div>
+<div id="qpyodide-insertion-location-16"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="takeaway-numpy-vector-operations-vs.-for-loop" class="level3">
@@ -1181,13 +1251,13 @@ T(n) \approx T(n - 1) + T(n - 2) &gt; 2 T(n - 2) \ge 2^k T(n - 2k), \quad 1 \le 
 <section id="example---pow-vs.-mul" class="level3">
 <h3 class="anchored" data-anchor-id="example---pow-vs.-mul">Example - pow vs.&nbsp;mul</h3>
 <p>Is there a difference in performance between multiplication and squaring?</p>
-<div id="qpyodide-insertion-location-19"></div>
+<div id="qpyodide-insertion-location-17"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="example---common-mistake" class="level3">
 <h3 class="anchored" data-anchor-id="example---common-mistake">Example - common mistake!</h3>
 <p>The built-in Python <code>sum</code> function is <strong>not aware</strong> of the difference between Python iterables (list, tuple, etc.) and Numpy arrays.</p>
-<div id="qpyodide-insertion-location-20"></div>
+<div id="qpyodide-insertion-location-18"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 </section>
@@ -1203,12 +1273,12 @@ T(n) \approx T(n - 1) + T(n - 2) &gt; 2 T(n - 2) \ge 2^k T(n - 2k), \quad 1 \le 
 <section id="setup" class="level3">
 <h3 class="anchored" data-anchor-id="setup">Setup</h3>
 <p>Run in the IPython console</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>pip install line_profiler</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>load_ext line_profiler</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>pip install line_profiler</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>load_ext line_profiler</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="see-here-for-more-great-profiling-tools-httpsjakevdp.github.iopythondatasciencehandbook01.07-timing-and-profiling.html" class="level6">
 <h6 class="anchored" data-anchor-id="see-here-for-more-great-profiling-tools-httpsjakevdp.github.iopythondatasciencehandbook01.07-timing-and-profiling.html">See here for more great profiling tools https://jakevdp.github.io/PythonDataScienceHandbook/01.07-timing-and-profiling.html</h6>
-<div id="qpyodide-insertion-location-21"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>pip install line_profiler</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>load_ext line_profiler</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="using-lprun" class="level3">
@@ -1219,101 +1289,112 @@ T(n) \approx T(n - 1) + T(n - 2) &gt; 2 T(n - 2) \ge 2^k T(n - 2k), \quad 1 \le 
 <li>The <code>-f</code> argument selects which function to investigate</li>
 <li>The last argument is the statement to be executed</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>In [<span class="dv">1</span>]: <span class="op">%</span>lprun <span class="op">-</span>f name_of_function run_program()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="qpyodide-insertion-location-22"></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>In [<span class="dv">1</span>]: <span class="op">%</span>lprun <span class="op">-</span>f name_of_function run_program()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="qpyodide-insertion-location-19"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div id="qpyodide-insertion-location-23"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>load_ext line_profiler</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>lprun <span class="op">-</span>f bisect main()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 </section>
 <section id="decorators" class="level1">
 <h1>Decorators</h1>
 <p>In Python, functions are objects. They can be passed to other functions as arguments.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> say_hi_before_running_the_function(func, <span class="op">*</span>args, <span class="op">**</span>kwargs):</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Hi!"</span>)</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># The argument is a function</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="co"># we can run it and return its return value.</span></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> func(<span class="op">*</span>args, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> say_hi_before_running_the_function(func, <span class="op">*</span>args, <span class="op">**</span>kwargs):</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Hi!"</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># The argument is a function</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="co"># we can run it and return its return value.</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> func(<span class="op">*</span>args, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>*args, **kwargs</code> is Python syntax for forward arguments (and <em>keyword arguments</em>) to another function call.</p>
-<div id="qpyodide-insertion-location-24"></div>
+<div id="qpyodide-insertion-location-20"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <section id="decorators-1" class="level2">
 <h2 class="anchored" data-anchor-id="decorators-1">Decorators</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> decorator(func):</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> wrapper(<span class="op">*</span>args, <span class="op">**</span>kwargs):</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"Before calling function."</span>)</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>        val <span class="op">=</span> func(<span class="op">*</span>args, <span class="op">**</span>kwargs)</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"After calling function."</span>)</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> val</span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Return a new function with extended functionality.</span></span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> wrapper</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> decorator(func):</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> wrapper(<span class="op">*</span>args, <span class="op">**</span>kwargs):</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"Before calling function."</span>)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>        val <span class="op">=</span> func(<span class="op">*</span>args, <span class="op">**</span>kwargs)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"After calling function."</span>)</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> val</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Return a new function with extended functionality.</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> wrapper</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>A <strong>decorator</strong> is a function that extends the functionality of another function.</p>
-<div id="qpyodide-insertion-location-25"></div>
+<div id="qpyodide-insertion-location-21"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="use-the-decorator-function-as-a-decorator" class="level2">
 <h2 class="anchored" data-anchor-id="use-the-decorator-function-as-a-decorator">Use the decorator function as a “decorator”</h2>
 <p>Instead of making the assignment:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> decorator(f)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> decorator(f)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>we can use a <em>decoration</em> above the definition of <code>f</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="at">@decorator</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f(x):</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="at">@decorator</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f(x):</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>these two ways are <strong>equivalent</strong>.</p>
 <p>But the <em>intent</em> is clearer using the dedicated decoration syntax.</p>
-<div id="qpyodide-insertion-location-26"></div>
+<div id="qpyodide-insertion-location-22"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="functions-are-objects" class="level2">
 <h2 class="anchored" data-anchor-id="functions-are-objects">Functions are objects</h2>
 <p>Given a function <code>f</code>, you can use <code>dir(f)</code> to see the attributes.</p>
 <p>You can add attributes to a function.</p>
-<div id="qpyodide-insertion-location-27"></div>
+<div id="qpyodide-insertion-location-23"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="the-name-and-docstring-using-a-decorator" class="level2">
 <h2 class="anchored" data-anchor-id="the-name-and-docstring-using-a-decorator">The name and docstring using a decorator</h2>
-<div id="qpyodide-insertion-location-28"></div>
+<div id="qpyodide-insertion-location-24"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="the-name-and-docstring-using-a-decorator-cont" class="level2">
 <h2 class="anchored" data-anchor-id="the-name-and-docstring-using-a-decorator-cont">The name and docstring using a decorator (cont)</h2>
-<div id="qpyodide-insertion-location-29"></div>
+<div id="qpyodide-insertion-location-25"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="example-3" class="level2">
 <h2 class="anchored" data-anchor-id="example-3">Example</h2>
 <p>We can make a decorator that measures the execution time:</p>
-<div id="qpyodide-insertion-location-30"></div>
+<div id="qpyodide-insertion-location-26"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="example-cont" class="level2">
 <h2 class="anchored" data-anchor-id="example-cont">Example (cont)</h2>
 <p>Consider the two functions:</p>
-<div id="qpyodide-insertion-location-31"></div>
+<div id="qpyodide-insertion-location-27"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>Given a list or a vector, the elements are shifted one step to the right. (Compare with shift-operators <code>&gt;&gt;</code> and <code>&lt;&lt;</code> on integers)</p>
 </section>
 <section id="example-cont-1" class="level2">
 <h2 class="anchored" data-anchor-id="example-cont-1">Example (cont)</h2>
 <p>We can decorate the two functions.</p>
-<div id="qpyodide-insertion-location-32"></div>
+<div id="qpyodide-insertion-location-28"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="example-cont-2" class="level2">
 <h2 class="anchored" data-anchor-id="example-cont-2">Example (cont)</h2>
 <p>Instead of printing the time, we can return the value of the time as an attribute to the function.</p>
-<div id="qpyodide-insertion-location-33"></div>
+<div id="qpyodide-insertion-location-29"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="example-cont-3" class="level2">
 <h2 class="anchored" data-anchor-id="example-cont-3">Example (cont)</h2>
 <p>Using the attribute <code>time</code>, we can make a plot for comparison.</p>
-<div id="qpyodide-insertion-location-34"></div>
+<div id="qpyodide-insertion-location-30"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div id="qpyodide-insertion-location-35"></div>
+<div id="qpyodide-insertion-location-31"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<div class="ctm-note">
+  <label for="ctm-written-answers">My written answers / notes (optional)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="6" placeholder="Include the task or exercise number when answering in writing."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Save or download my work</strong>
+  <div class="ctm-submission-actions">
+    <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+    <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+  </div>
+</div>
 <nav class="bottom-page-nav" aria-label="Page navigation">
 <a class="page-nav-link prev" href="lecture12.html">Previous: Lecture 12</a> <a class="page-nav-link next" href="lecture14.html">Next: Lecture 14</a>
 </nav>
@@ -1401,7 +1482,8 @@ T(n) \approx T(n - 1) + T(n - 2) &gt; 2 T(n - 2) \ge 2^k T(n - 2k), \quad 1 \le 
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1410,8 +1492,69 @@ T(n) \approx T(n - 1) + T(n - 2) &gt; 2 T(n - 2) \ge 2^k T(n - 2k), \quad 1 \le 
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1425,6 +1568,7 @@ T(n) \approx T(n - 1) + T(n - 2) &gt; 2 T(n - 2) \ge 2^k T(n - 2k), \quad 1 \le 
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1587,44 +1731,54 @@ T(n) \approx T(n - 1) + T(n - 2) &gt; 2 T(n - 2) \ge 2^k T(n - 2k), \quad 1 \le 
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1723,6 +1877,9 @@ T(n) \approx T(n - 1) + T(n - 2) &gt; 2 T(n - 2) \ge 2^k T(n - 2k), \quad 1 \le 
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
 <script type="module">
 /**
@@ -1730,6 +1887,9 @@ T(n) \approx T(n - 1) + T(n - 2) &gt; 2 T(n - 2) \ge 2^k T(n - 2k), \quad 1 \le 
  * @param {Object} cellData - JSON object containing code, id, and options.
  * @returns {BaseCell} Instance of the appropriate cell class.
  */
+// All editable cells on the current page; used for saving and exporting work.
+globalThis.ctmInteractiveCells = globalThis.ctmInteractiveCells || [];
+
 globalThis.qpyodideCreateCell = function(cellData) {
     switch (cellData.options.context) {
         case 'interactive':
@@ -1836,6 +1996,7 @@ class InteractiveCell extends BaseCell {
     constructor(cellData) {
         super(cellData);
         this.editor = null;
+        globalThis.ctmInteractiveCells.push(this);
         this.setupElement();
         this.setupMonacoEditor();
     }
@@ -1882,6 +2043,20 @@ class InteractiveCell extends BaseCell {
 
         // Append buttons to the leftButtonsDiv
         leftButtonsDiv.appendChild(runCodeButton);
+        const runStatus = document.createElement("span");
+        runStatus.id = `qpyodide-run-status-${this.id}`;
+        runStatus.className = "qpyodide-run-status";
+        runStatus.setAttribute("role", "status");
+        runStatus.setAttribute("aria-live", "polite");
+        leftButtonsDiv.appendChild(runStatus);
+
+        // Saving feedback is distinct from the existing execution-status marker.
+        const saveStatus = document.createElement('span');
+        saveStatus.id = `qpyodide-save-status-${this.id}`;
+        saveStatus.className = 'qpyodide-save-status';
+        saveStatus.setAttribute('role', 'status');
+        saveStatus.setAttribute('aria-live', 'polite');
+        leftButtonsDiv.appendChild(saveStatus);
 
         // Create Reset button
         var resetButton = document.createElement('button');
@@ -1951,6 +2126,10 @@ class InteractiveCell extends BaseCell {
 
         // Retrieve the previously created document elements
         this.runButton = document.getElementById(`qpyodide-button-run-${this.id}`);
+        this.runStatus = document.getElementById(
+            `qpyodide-run-status-${this.id}`
+        );
+        this.saveStatus = document.getElementById(`qpyodide-save-status-${this.id}`);
         this.resetButton = document.getElementById(`qpyodide-button-reset-${this.id}`);
         this.copyButton = document.getElementById(`qpyodide-button-copy-${this.id}`);
         this.editorDiv = document.getElementById(`qpyodide-editor-${this.id}`);
@@ -1978,6 +2157,16 @@ class InteractiveCell extends BaseCell {
                     readOnly: thiz.options['read-only'] ?? false
                 }
             );
+
+            thiz.editor.onDidChangeModelContent(() => {
+                thiz.runStatus.textContent = "";
+                thiz.runStatus.className = "qpyodide-run-status";
+                if (!thiz.ctmWorkKey || !thiz.ctmFlushSave) return;
+                thiz.saveStatus.textContent = 'Saving…';
+                thiz.saveStatus.className = 'qpyodide-save-status';
+                if (thiz.ctmAutosaveTimer !== null) clearTimeout(thiz.ctmAutosaveTimer);
+                thiz.ctmAutosaveTimer = setTimeout(() => thiz.ctmFlushSave(), 300);
+            });
         
             // Store the official counter ID to be used in keyboard shortcuts
             thiz.editor.__qpyodideCounter = thiz.id;
@@ -1998,8 +2187,48 @@ class InteractiveCell extends BaseCell {
             // Retrieve the underlying model
             const model = thiz.editor.getModel();
             // Set EOL for the model
-            model.setEOL(monaco.editor.EndOfLineSequence.LF);
-        
+            model.setEOL(monaco.editor.EndOfLineSequence.LF);            
+            // Save and restore only on pages that offer the CTM work controls.
+            if (globalThis.ctmWorkConfig?.projectId) {
+                const project = globalThis.ctmWorkConfig?.projectId || 'python-crashcourse';
+                const page = globalThis.ctmWorkConfig?.pageId || location.pathname.split('/').pop();
+                const label = thiz.options.label || `cell-${thiz.id}`;
+                thiz.ctmWorkLabel = label;
+                thiz.ctmWorkKey = `ctm-work-v1:${project}:code:${page}:${label}`;
+                thiz.ctmAutosaveTimer = null;
+                thiz.ctmFlushSave = () => {
+                    if (!thiz.editor) return;
+                    if (thiz.ctmAutosaveTimer !== null) {
+                        clearTimeout(thiz.ctmAutosaveTimer);
+                        thiz.ctmAutosaveTimer = null;
+                    }
+                    try {
+                        localStorage.setItem(thiz.ctmWorkKey, thiz.editor.getValue());
+                        thiz.saveStatus.textContent = '✓ Saved locally';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-saved';
+                    } catch (_err) {
+                        thiz.saveStatus.textContent = 'Not saved: download your work';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-error';
+                    }
+                };
+                try {
+                    const saved = localStorage.getItem(thiz.ctmWorkKey);
+                    if (saved !== null) {
+                        thiz.editor.setValue(saved);
+                        thiz.saveStatus.textContent = '✓ Restored locally';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-saved';
+                    } else {
+                        thiz.ctmFlushSave();
+                    }
+                } catch (_err) {
+                    thiz.saveStatus.textContent = 'Not saved: download your work';
+                    thiz.saveStatus.className = 'qpyodide-save-status is-error';
+                }
+                window.addEventListener('pagehide', () => thiz.ctmFlushSave());
+            } else {
+                thiz.saveStatus.hidden = true;
+            }
+
             // Dynamically modify the height of the editor window if new lines are added.
             let ignoreEvent = false;
             const updateHeight = () => {
@@ -2101,7 +2330,13 @@ class InteractiveCell extends BaseCell {
         
         // Add a click event listener to the copy button
         thiz.resetButton.onclick = function () {
+            if (!thiz.editor) return;
+            if (thiz.ctmWorkKey && thiz.editor.getValue() !== thiz.editor.__qpyodideinitialCode &&
+                !window.confirm('Reset this code cell to its original example? Locally saved edits to this cell will be replaced.')) {
+                return;
+            }
             thiz.editor.setValue(thiz.editor.__qpyodideinitialCode);
+            thiz.ctmFlushSave?.();
         };
     }
 
@@ -2131,9 +2366,12 @@ class InteractiveCell extends BaseCell {
     async runCode(code) {
         
         // Check if we have an execution lock
-        if (this.executeLock) return; 
+        if (this.executionLock) return; 
         
         this.disableInteractiveCells();
+
+        this.runStatus.textContent = "⏳ Running...";
+        this.runStatus.className = "qpyodide-run-status";
 
         // Force wait procedure
         await mainPyodide;
@@ -2147,18 +2385,26 @@ class InteractiveCell extends BaseCell {
 
         console.log("Running code!");
         // Obtain results from the base class
+        let succeeded = true;
         try {
             // Always check to see if the user adds new packages
-            await mainPyodide.loadPackagesFromImports(code);
+        await mainPyodide.loadPackagesFromImports(code);
 
-            // Process result
-            const output = await mainPyodide.runPythonAsync(code);
+        // Start each execution without an earlier Matplotlib figure
+        await mainPyodide.runPythonAsync(`
+        import matplotlib.pyplot as plt
+        plt.close("all")
+        `);
+
+        // Process result
+        const output = await mainPyodide.runPythonAsync(code);
 
             // Add output
             qpyodideAddToOutputArray(output, "stdout");
         } catch (err) {
             // Add error message
             qpyodideAddToOutputArray(err, "stderr");
+            succeeded = false;
             // TODO: There has to be a way to remove the Pyodide portion of the errors... 
         }
 
@@ -2173,7 +2419,7 @@ class InteractiveCell extends BaseCell {
         if (/\S/.test(result)) {
             // Display results as HTML elements to retain output styling
             const div = document.createElement("div");
-            div.innerHTML = result;
+            div.textContent = result;
             pre.appendChild(div);
         } else {
             // If nothing is present, hide the element.
@@ -2196,7 +2442,11 @@ class InteractiveCell extends BaseCell {
 
             this.outputGraphDiv.appendChild(graphFigure);
         }
+        this.runStatus.textContent = succeeded ? "✓ Executed" : "✕ Error";
 
+        this.runStatus.className = succeeded
+            ? "qpyodide-run-status is-success"
+            : "qpyodide-run-status is-error";
         // Re-enable execution
         this.enableInteractiveCells();
     }

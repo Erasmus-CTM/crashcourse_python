@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Computational Programming with Python – Python Crashcourse</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -67,15 +73,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5b4ad623e5705c0698d39aec6f10cf02.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -241,6 +247,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   max-height: 400px;
   overflow: scroll;
 }
+
+.qpyodide-run-status {
+    align-self: center;
+    margin-left: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.qpyodide-run-status.is-success {
+    color: #15803d;
+}
+
+.qpyodide-run-status.is-error {
+    color: #b91c1c;
+}
 </style>
 <script type="module">
 // Document level settings ----
@@ -265,7 +286,7 @@ globalThis.qpyodideCustomizedPyodideOptions = {
 }
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"from numpy import*\nfrom matplotlib.pyplot import *\n%matplotlib inline","id":1,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def subtract(x1, x2):  \n    return x1 - x2","id":2,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"subtract(2, 1) \nsubtract(1, 2)","id":3,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"subtract(x2=2, x1=1)","id":4,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def add(x1, x2, x3, x4):\n    return sum([x1, x2, x3, x4])\n\na1 = add(1, 2, x4=4, x3=3)  # this works\nprint(\"a1 =\", a1)","id":5,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a2 = add(1, 2, x3=3, 4)  # this doesn't work","id":6,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"c = 3 \ndef mult2(x):\n    # global c\n    # c = 2.   # a local variable\n    #print(c)\n    # c = 2.0\n    # print(c)\n    return c*x\n\nprint(mult2(20)) \nprint(f\"final result for c = {c}\") # doesn't work, still has value 3","id":7,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def myfunc(a, interval):\n    a = 0\n    print(a)\n    interval1 = interval.copy()\n    interval1[0] = 0\n    \n    \nmy_a = 10\nmy_interval = [-5, 7]\na = myfunc(my_a, my_interval)\n\nprint(f\"my_a = {my_a}, my_interval = {my_interval}\")","id":8,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 3\ndef multiply(x):\n    a = 4\n    # a += 1 \n    x = 4 \n    return a*x\n\nprint(f\"result = {multiply(5)} a = {a}\")","id":9,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def F(m, g = 9.81):\n    return m*g\n\nF1 = F(50)\nF2 = F(50, 1.625)\nprint(f\"On earth, the force is {F1:0.1f} Newton.\")\nprint(f\"On the mooon, the force is {F2:0.1f} Newton.\")","id":10,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def show_message():\n    print(\"Hello World!\")\n    \na = show_message()\nprint(type(a))\n\nprint(a is None)","id":11,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def argmin(L):  # return the minimum and index\n    minimum = min(L)\n    minimum_index = L.index(minimum)\n    return minimum, minimum_index  # a tuple\n\nmin_info = argmin([1, 2, 0, 5])\nprint(type(min_info))\nprint(\"min_info =\", min_info)\nprint(f\"m = {min_info[0]} and i = {min_info[1]}\")\n\n# often unpacking is used directly\nm, i = argmin([1, 2, 0, 5])\nprint(f\"m = {m} and i = {i}\")","id":12,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def f(x):\n    return x**3 + x**2\n\n# TODO 1: Write a function that returns the derivative of f\ndef df(x):\n    return 3*x**2 + 2*x\n\ndef derivative1(x, h = 1e-8):\n    ...\n\ndef derivative2(x, h):\n    ...\n\n# TODO 2: write a function that uses the above approximations to \n#         compute the derivative, taking x, h as parameters\nprint(f\"Exact derivative   f'(1) = {df(1)}\")\nprint(f\"Using derivative1, f'(1) = {derivative1(1, 0.00001)}\")\nprint(f\"Using derivative2, f'(1) = {derivative2(1, 0.00001)}\")","id":13,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def f(x):\n    return x**3 + x**2\n\ndef df(x):\n    return 3*x**2 + 2*x\n\ndef derivative1(g, x, h = 1e-8):\n    return (g(x+h) - g(x))/h\n\ndef derivative2(g, x, h = 1e-8):\n    return (g(x+h)-g(x-h))/(2*h)\n\nprint(f\"Exact derivative1, f'(1) = {df(1)}\")\nprint(f\"Using derivative1, f'(1) = {derivative1(f, 1, 0.00001)}\")\nprint(f\"Using derivative2, f'(1) = {derivative2(f, 1, 0.00001)}\")","id":14,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"print(\"   h               f'(1)                 error\")\nprint(56*\"-\")\nfor i in range(8):\n    print(f\"{'*':6} {'*':23} {'*':25}\")","id":15,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"df_1 = 5.\nprint(\"   h                  f'(1)                 error\")\nprint(56*\"-\")\nh = 0.001\nfor i in range(12):\n    print(f\"{h:.6e} {derivative1(f,1,h):20.10f} {abs(df_1 - derivative1(f,1,h)):20.8f}\")\n    h *= 0.1","id":16,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def square(x):\n    return x**2\n\nprint(\"square(4) =\", square(4))\n\nsq = square  # now sq is the same as square\n\ndel square # square doesn't exist anymor\n\nprint(\"sq(4) =\", sq(4))","id":17,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def f(x, a, b, c, d): \n    return a*x**3 + b*x**2 + c*x + d\n\ndef derivative1(f, x, h = 1e-6): \n    return (f(x+h)-f(x))/h\n\ndef makeOneParameterFunc(f, a, b, c, d):\n    def newf(x):\n        return f(x, a, b, c, d)\n    return newf  # a function is returned\n\nnewf = makeOneParameterFunc(f, 1, 1, 0, 0)\n\nprint(newf)\nprint(\"newf(1) =\", newf(1))  \nder = derivative1(newf, 1)\nprint(\"der =\", der)","id":18,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def make_sin(omega):\n    def f(x):\n        return sin(omega*x)\n    return f\n\nfomega = make_sin(2)\nfigure(figsize = (4, 3))\nx = linspace(0, 2*pi, 100)\nxlabel('x')\nylabel('sin(omega *x)')\nplot(x, fomega(x))","id":19,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"f = lambda x: 3*x**2 + 2*x + 0.5\n\nprint(f(3))\n\ng = lambda x, y: 3*x - 2*y\n\nprint(g(1, 1))","id":20,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import scipy.integrate as si\nresult, error = si.quad(lambda x: x**2+5, 0, 1)\nprint(result)","id":21,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"omega = 3\nfomega = lambda x: sin(omega*x)\n\nresult, error = si.quad(fomega, 0, 2*pi)\nprint(result)\nx = linspace(0, 2*pi, 100)\nplot(x, fomega(x))","id":22,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def f(x, a, b, c, d): \n    return a*x**3+b*x**2+c*x+d\n\ndef derivative1(f, x, h = 1e-6): \n    return (f(x+h)-f(x))/h\n\n# fix parameters a,b,c,d to the given arguments\nnewf = lambda x: f(x,1,1,0,0)\n\nprint(newf)\nprint(\"newf(1) =\", newf(1))  \nder = derivative1(newf, 1)\nprint(\"der =\", der)","id":23,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"from numpy import*\nfrom matplotlib.pyplot import *","id":1,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-001","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def subtract(x1, x2):  \n    return x1 - x2","id":2,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-002","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"subtract(2, 1) \nsubtract(1, 2)","id":3,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-003","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"subtract(x2=2, x1=1)","id":4,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-004","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def add(x1, x2, x3, x4):\n    return sum([x1, x2, x3, x4])\n\na1 = add(1, 2, x4=4, x3=3)  # this works\nprint(\"a1 =\", a1)","id":5,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-005","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a2 = add(1, 2, x3=3, 4)  # this doesn't work","id":6,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-006","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"c = 3 \ndef mult2(x):\n    # global c\n    # c = 2.   # a local variable\n    #print(c)\n    # c = 2.0\n    # print(c)\n    return c*x\n\nprint(mult2(20)) \nprint(f\"final result for c = {c}\") # doesn't work, still has value 3","id":7,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-007","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def multiply(x, a):\n    return a*x\n\nprint(multiply(5, 3))\nprint(multiply(5, 4))","id":8,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-008","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 3\ndef multiply(x):\n    return a*x\n\nprint(multiply(5))\na = 4\nprint(multiply(5))","id":9,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-009","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def myfunc(a, interval):\n    a = 0\n    print(a)\n    interval1 = interval.copy()\n    interval1[0] = 0\n    \n    \nmy_a = 10\nmy_interval = [-5, 7]\na = myfunc(my_a, my_interval)\n\nprint(f\"my_a = {my_a}, my_interval = {my_interval}\")","id":10,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-010","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 3\ndef multiply(x):\n    a = 4\n    # a += 1 \n    x = 4 \n    return a*x\n\nprint(f\"result = {multiply(5)} a = {a}\")","id":11,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-011","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def F(m, g = 9.81):\n    return m*g\n\nF1 = F(50)\nF2 = F(50, 1.625)\nprint(f\"On earth, the force is {F1:0.1f} Newton.\")\nprint(f\"On the mooon, the force is {F2:0.1f} Newton.\")","id":12,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-012","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def myfunc(x):\n    return 1, 2, 3, 4, 5, 6\n\nresult = myfunc(0)\nprint(result)\nprint(type(result))","id":13,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-013","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def myfunc(x):\n    return 1, 2, 3\n    z = 25  # ignored\n\nprint(myfunc(0))","id":14,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-014","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def show_message():\n    print(\"Hello World!\")\n    \na = show_message()\nprint(type(a))\n\nprint(a is None)","id":15,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-015","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def argmin(L):  # return the minimum and index\n    minimum = min(L)\n    minimum_index = L.index(minimum)\n    return minimum, minimum_index  # a tuple\n\nmin_info = argmin([1, 2, 0, 5])\nprint(type(min_info))\nprint(\"min_info =\", min_info)\nprint(f\"m = {min_info[0]} and i = {min_info[1]}\")\n\n# often unpacking is used directly\nm, i = argmin([1, 2, 0, 5])\nprint(f\"m = {m} and i = {i}\")","id":16,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-016","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def f(x):\n    return x**3 + x**2\n\n# TODO 1: Write a function that returns the derivative of f\ndef df(x):\n    return 3*x**2 + 2*x\n\ndef derivative1(x, h = 1e-8):\n    ...\n\ndef derivative2(x, h):\n    ...\n\n# TODO 2: write a function that uses the above approximations to \n#         compute the derivative, taking x, h as parameters\nprint(f\"Exact derivative   f'(1) = {df(1)}\")\nprint(f\"Using derivative1, f'(1) = {derivative1(1, 0.00001)}\")\nprint(f\"Using derivative2, f'(1) = {derivative2(1, 0.00001)}\")","id":17,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-017","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def f(x):\n    return x**3 + x**2\n\ndef df(x):\n    return 3*x**2 + 2*x\n\ndef derivative1(g, x, h = 1e-8):\n    return (g(x+h) - g(x))/h\n\ndef derivative2(g, x, h = 1e-8):\n    return (g(x+h)-g(x-h))/(2*h)\n\nprint(f\"Exact derivative1, f'(1) = {df(1)}\")\nprint(f\"Using derivative1, f'(1) = {derivative1(f, 1, 0.00001)}\")\nprint(f\"Using derivative2, f'(1) = {derivative2(f, 1, 0.00001)}\")","id":18,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-018","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"print(\"   h               f'(1)                 error\")\nprint(56*\"-\")\nfor i in range(8):\n    print(f\"{'*':6} {'*':23} {'*':25}\")","id":19,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-019","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"df_1 = 5.\nprint(\"   h                  f'(1)                 error\")\nprint(56*\"-\")\nh = 0.001\nfor i in range(12):\n    print(f\"{h:.6e} {derivative1(f,1,h):20.10f} {abs(df_1 - derivative1(f,1,h)):20.8f}\")\n    h *= 0.1","id":20,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-020","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def square(x):\n    return x**2\n\nprint(\"square(4) =\", square(4))\n\nsq = square  # now sq is the same as square\n\ndel square # square doesn't exist anymor\n\nprint(\"sq(4) =\", sq(4))","id":21,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-021","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def f(x, a, b, c, d): \n    return a*x**3 + b*x**2 + c*x + d\n\ndef derivative1(f, x, h = 1e-6): \n    return (f(x+h)-f(x))/h\n\ndef makeOneParameterFunc(f, a, b, c, d):\n    def newf(x):\n        return f(x, a, b, c, d)\n    return newf  # a function is returned\n\nnewf = makeOneParameterFunc(f, 1, 1, 0, 0)\n\nprint(newf)\nprint(\"newf(1) =\", newf(1))  \nder = derivative1(newf, 1)\nprint(\"der =\", der)","id":22,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-022","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def make_sin(omega):\n    def f(x):\n        return sin(omega*x)\n    return f\n\nfomega = make_sin(2)\nfigure(figsize = (4, 3))\nx = linspace(0, 2*pi, 100)\nxlabel('x')\nylabel('sin(omega *x)')\nplot(x, fomega(x))","id":23,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-023","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"f = lambda x: 3*x**2 + 2*x + 0.5\n\nprint(f(3))\n\ng = lambda x, y: 3*x - 2*y\n\nprint(g(1, 1))","id":24,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-024","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import scipy.integrate as si\nresult, error = si.quad(lambda x: x**2+5, 0, 1)\nprint(result)","id":25,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-025","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"omega = 3\nfomega = lambda x: sin(omega*x)\n\nresult, error = si.quad(fomega, 0, 2*pi)\nprint(result)\nx = linspace(0, 2*pi, 100)\nplot(x, fomega(x))","id":26,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-026","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def f(x, a, b, c, d): \n    return a*x**3+b*x**2+c*x+d\n\ndef derivative1(f, x, h = 1e-6): \n    return (f(x+h)-f(x))/h\n\n# fix parameters a,b,c,d to the given arguments\nnewf = lambda x: f(x,1,1,0,0)\n\nprint(newf)\nprint(\"newf(1) =\", newf(1))  \nder = derivative1(newf, 1)\nprint(\"der =\", der)","id":27,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-lecture-04-cell-027","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
 
 
 </script>
@@ -457,7 +478,7 @@ globalThis._qpyodideGetInstance = function() {
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -487,21 +508,21 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/student-work.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Python Crashcourse</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -551,11 +572,11 @@ window.Quarto = {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-lecture-slides">    
         <li>
-    <a class="dropdown-item" href="../slides/lecture01.html">
+    <a class="dropdown-item" href="../slides/lecture01.qmd">
  <span class="dropdown-text">Lecture 1</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../slides/lecture02_summer.html">
+    <a class="dropdown-item" href="../slides/lecture02_summer.qmd">
  <span class="dropdown-text">Lecture 2</span></a>
   </li>  
         <li>
@@ -567,11 +588,11 @@ window.Quarto = {
  <span class="dropdown-text">Lecture 4</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../slides/lecture05.html">
+    <a class="dropdown-item" href="../slides/lecture05.qmd">
  <span class="dropdown-text">Lecture 5</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../slides/lecture06.html">
+    <a class="dropdown-item" href="../slides/lecture06.qmd">
  <span class="dropdown-text">Lecture 6</span></a>
   </li>  
         <li>
@@ -579,23 +600,23 @@ window.Quarto = {
  <span class="dropdown-text">Lecture 7</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../slides/lecture08.html">
+    <a class="dropdown-item" href="../slides/lecture08.qmd">
  <span class="dropdown-text">Lecture 8</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../slides/lecture09.html">
+    <a class="dropdown-item" href="../slides/lecture09.qmd">
  <span class="dropdown-text">Lecture 9</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../slides/lecture10.html">
+    <a class="dropdown-item" href="../slides/lecture10.qmd">
  <span class="dropdown-text">Lecture 10</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../slides/lecture11.html">
+    <a class="dropdown-item" href="../slides/lecture11.qmd">
  <span class="dropdown-text">Lecture 11</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../slides/lecture12.html">
+    <a class="dropdown-item" href="../slides/lecture12.qmd">
  <span class="dropdown-text">Lecture 12</span></a>
   </li>  
         <li>
@@ -667,6 +688,7 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -675,7 +697,7 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -719,7 +741,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js"></script>
 <script type="module" id="qpyodide-monaco-editor-init">
 
@@ -750,6 +772,20 @@ window.Quarto = {
 </header>
 
 
+<script>
+globalThis.ctmWorkConfig = {"projectId":"python-crashcourse","pageId":"lecture-04","title":"Python Crash Course","pageName":"Lecture 4","cells":[{"label":"ctm-lecture-04-cell-001","title":"Basic features — Code 1"},{"label":"ctm-lecture-04-cell-002","title":"Passing arguments — Code 1"},{"label":"ctm-lecture-04-cell-003","title":"Passing arguments — Code 2"},{"label":"ctm-lecture-04-cell-004","title":"Passing arguments — Code 3"},{"label":"ctm-lecture-04-cell-005","title":"Passing arguments (cont) — Code 1"},{"label":"ctm-lecture-04-cell-006","title":"Passing arguments (cont) — Code 2"},{"label":"ctm-lecture-04-cell-007","title":"Scope of variables — Code 1"},{"label":"ctm-lecture-04-cell-008","title":"Parameters and global variables — Code 1"},{"label":"ctm-lecture-04-cell-009","title":"Parameters and global variables — Code 2"},{"label":"ctm-lecture-04-cell-010","title":"Changing argument values inside a function — Code 1"},{"label":"ctm-lecture-04-cell-011","title":"Global variables — Code 1"},{"label":"ctm-lecture-04-cell-012","title":"Example &hyphen; Free fall due to gravity — Code 1"},{"label":"ctm-lecture-04-cell-013","title":"Return — Code 1"},{"label":"ctm-lecture-04-cell-014","title":"Return — Code 2"},{"label":"ctm-lecture-04-cell-015","title":"No return — Code 1"},{"label":"ctm-lecture-04-cell-016","title":"Returning multiple values — Code 1"},{"label":"ctm-lecture-04-cell-017","title":"Part 1 — Code 1"},{"label":"ctm-lecture-04-cell-018","title":"Part 1 — Code 2"},{"label":"ctm-lecture-04-cell-019","title":"Part 2 — Code 1"},{"label":"ctm-lecture-04-cell-020","title":"Part 2 — Code 2"},{"label":"ctm-lecture-04-cell-021","title":"Functions are objects — Code 1"},{"label":"ctm-lecture-04-cell-022","title":"A functions that returns a function — Code 1"},{"label":"ctm-lecture-04-cell-023","title":"Partial Application (or closures) — Code 1"},{"label":"ctm-lecture-04-cell-024","title":"Anonymous functions &hyphen; the lambda keyword — Code 1"},{"label":"ctm-lecture-04-cell-025","title":"Anonymous functions &hyphen; the lambda keyword — Code 2"},{"label":"ctm-lecture-04-cell-026","title":"Closures and $\\lambda$ — Code 1"},{"label":"ctm-lecture-04-cell-027","title":"A shorter version of the derivative example — Code 1"}]};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for the submission">
+  <div class="ctm-submission-actions">
+    <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+    <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+    <span id="ctm-work-notice" role="status" aria-live="polite">Code and answers are saved in this browser.</span>
+  </div>
+  <p class="ctm-submission-help">Edits are saved on this browser and device. After returning, rerun any code you need. For a PDF submission choose <strong>Save as PDF</strong> in the print dialog. Download the Markdown file for an editable backup.</p>
+</div>
+<script src="../assets/student-work.js" defer=""></script>
 <section id="lecture-4-functions" class="level2">
 <h2 class="anchored" data-anchor-id="lecture-4-functions">Lecture 4: Functions</h2>
 <section id="center-for-mathematical-sciences-lund-university" class="level3">
@@ -829,30 +865,29 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="parameters-and-global-variables">Parameters and global variables</h2>
 <p>Compare:</p>
 <p><code>a</code> is a parameter of the function:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> multiply(x, a):</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> a<span class="op">*</span>x</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="qpyodide-insertion-location-8"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p><code>a</code> is referenced from outside of the functions scope, a is a <strong>global</strong> variable:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">3</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> multiply(x):</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> a<span class="op">*</span>x</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="qpyodide-insertion-location-9"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="changing-argument-values-inside-a-function" class="level2">
 <h2 class="anchored" data-anchor-id="changing-argument-values-inside-a-function">Changing argument values inside a function</h2>
 <p>Example:</p>
-<div id="qpyodide-insertion-location-8"></div>
+<div id="qpyodide-insertion-location-10"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="global-variables" class="level2">
 <h2 class="anchored" data-anchor-id="global-variables">Global variables</h2>
 <p>Example 1:</p>
-<div id="qpyodide-insertion-location-9"></div>
+<div id="qpyodide-insertion-location-11"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>Inside the function, <code>a</code> is a local variable that is assigned a value.</p>
 <p>The following code doesn’t work:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">3</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> multiply(x):</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    a <span class="op">=</span> a <span class="op">+</span> <span class="dv">1</span>  <span class="co"># doesn't work</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> a<span class="op">*</span>x</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">3</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> multiply(x):</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    a <span class="op">=</span> a <span class="op">+</span> <span class="dv">1</span>  <span class="co"># doesn't work</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> a<span class="op">*</span>x</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="default-arguments" class="level2">
 <h2 class="anchored" data-anchor-id="default-arguments">Default arguments</h2>
@@ -860,7 +895,7 @@ window.Quarto = {
 <h4 class="anchored" data-anchor-id="example-free-fall-due-to-gravity">Example ‐ Free fall due to gravity</h4>
 <p>The force <span class="math inline">\(F\)</span> is proportional to the mass <span class="math inline">\(m\)</span>, <span class="math inline">\(F = mg\)</span>, where <span class="math inline">\(g\)</span> is the acceleration of gravity.</p>
 <p>On earth <span class="math inline">\(g \approx 9,81 \text{ m}/\text{s}^2\)</span>.</p>
-<div id="qpyodide-insertion-location-10"></div>
+<div id="qpyodide-insertion-location-12"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>In the definition of the function, mandatory parameters must precede optional parameters (those with default values). Why?</p>
 </section>
@@ -877,24 +912,23 @@ window.Quarto = {
 <section id="return" class="level2">
 <h2 class="anchored" data-anchor-id="return">Return</h2>
 <p>The <code>return</code> statement returns a <strong>single</strong> object!</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> myfunc(x):</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="qpyodide-insertion-location-13"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>What is the object returned here? Which type does it have?</p>
 <p>Statements after the <code>return</code> statement are ignored.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> myfunc(x):</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    z <span class="op">=</span> <span class="dv">25</span>  <span class="co"># ignored</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="qpyodide-insertion-location-14"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="no-return" class="level2">
 <h2 class="anchored" data-anchor-id="no-return">No return</h2>
 <p>A function without a return statement returns <code>None</code>.</p>
-<div id="qpyodide-insertion-location-11"></div>
+<div id="qpyodide-insertion-location-15"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="returning-multiple-values" class="level2">
 <h2 class="anchored" data-anchor-id="returning-multiple-values">Returning multiple values</h2>
 <p>A function may return several values:</p>
-<div id="qpyodide-insertion-location-12"></div>
+<div id="qpyodide-insertion-location-16"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="functions-as-arguments" class="level2">
@@ -922,18 +956,18 @@ window.Quarto = {
 <section id="part-1" class="level4">
 <h4 class="anchored" data-anchor-id="part-1">Part 1</h4>
 <p>Change the code so that the two derivative functions implement the approximations from last slide. Make it so that <span class="math inline">\(h\)</span> has a default value. Does a smaller value of <span class="math inline">\(h\)</span> make the approximation better?</p>
-<div id="qpyodide-insertion-location-13"></div>
+<div id="qpyodide-insertion-location-17"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>Discuss the result!</p>
-<div id="qpyodide-insertion-location-14"></div>
+<div id="qpyodide-insertion-location-18"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="part-2" class="level4">
 <h4 class="anchored" data-anchor-id="part-2">Part 2</h4>
 <p>Change the code so that <span class="math inline">\(h\)</span> takes on the values 0.001, 0.0001, 0.00001,…, 0.000000001. Replace the stars (’*’) in the f-strings with numerical values matching the top row, where <code>f'(1)</code> is the value obtained from <code>derivative1</code>.</p>
-<div id="qpyodide-insertion-location-15"></div>
+<div id="qpyodide-insertion-location-19"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div id="qpyodide-insertion-location-16"></div>
+<div id="qpyodide-insertion-location-20"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 </section>
@@ -941,57 +975,68 @@ window.Quarto = {
 <section id="functions-are-objects" class="level2">
 <h2 class="anchored" data-anchor-id="functions-are-objects">Functions are objects</h2>
 <p>Functions are objects, they can be deleted, reassigned, copied …</p>
-<div id="qpyodide-insertion-location-17"></div>
+<div id="qpyodide-insertion-location-21"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <section id="a-functions-that-returns-a-function" class="level3">
 <h3 class="anchored" data-anchor-id="a-functions-that-returns-a-function">A functions that returns a function</h3>
-<div id="qpyodide-insertion-location-18"></div>
+<div id="qpyodide-insertion-location-22"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<nav class="bottom-page-nav" aria-label="Page navigation">
-<a class="page-nav-link prev" href="lecture03_summer.html">Previous: Lecture 3</a> <a class="page-nav-link next" href="lecture05.html">Next: Lecture 5</a>
-</nav>
 </section>
 </section>
 <section id="docstring" class="level2">
 <h2 class="anchored" data-anchor-id="docstring">Docstring</h2>
 <p>All functions (and everything else) should be documented carefully.</p>
 <p>A docstring is the leading comment in a function (or class):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> newton(f, x0): </span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Newton’s method for computing a zero of a function on input:</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">    f (function) given function f(x)</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co">    x0 (float) initial guess </span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co">    on return:</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co">    y (float) the approximated zero of f </span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> newton(f, x0): </span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Newton’s method for computing a zero of a function on input:</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">    f (function) given function f(x)</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">    x0 (float) initial guess </span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">    on return:</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">    y (float) the approximated zero of f </span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>help(newton)</code> in Python or <code>newton?</code> in IPython displays the docstring as a help text.</p>
 </section>
 <section id="partial-application-or-closures" class="level2">
 <h2 class="anchored" data-anchor-id="partial-application-or-closures">Partial Application (or closures)</h2>
 <p>In mathematics we often “freeze” a parameter of a function: <span class="math inline">\(f_\omega(x) = f(x, \omega) = \sin(\omega x)\)</span></p>
 <p>In Python we can do this:</p>
-<div id="qpyodide-insertion-location-19"></div>
+<div id="qpyodide-insertion-location-23"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="anonymous-functions-the-lambda-keyword" class="level2">
 <h2 class="anchored" data-anchor-id="anonymous-functions-the-lambda-keyword">Anonymous functions ‐ the <code>lambda</code> keyword</h2>
 <p>With <span class="math inline">\(\lambda\)</span>-functions one has a handy tool making one-line function definitions:</p>
-<div id="qpyodide-insertion-location-20"></div>
+<div id="qpyodide-insertion-location-24"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>Example for a common application, compute <span class="math inline">\(\int_0^1 (x^2+5) \text{d}x\)</span>.</p>
-<div id="qpyodide-insertion-location-21"></div>
+<div id="qpyodide-insertion-location-25"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="closures-and-lambda" class="level2">
 <h2 class="anchored" data-anchor-id="closures-and-lambda">Closures and <span class="math inline">\(\lambda\)</span></h2>
 <p><span class="math display">\[f_\omega(x)=f(x, \omega) = \sin(\omega x)\]</span></p>
-<div id="qpyodide-insertion-location-22"></div>
+<div id="qpyodide-insertion-location-26"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <section id="a-shorter-version-of-the-derivative-example" class="level3">
 <h3 class="anchored" data-anchor-id="a-shorter-version-of-the-derivative-example">A shorter version of the derivative example</h3>
-<div id="qpyodide-insertion-location-23"></div>
+<div id="qpyodide-insertion-location-27"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<div class="ctm-note">
+  <label for="ctm-written-answers">My written answers / notes (optional)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="6" placeholder="Include the task or exercise number when answering in writing."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Save or download my work</strong>
+  <div class="ctm-submission-actions">
+    <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+    <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+  </div>
+</div>
+<nav class="bottom-page-nav" aria-label="Page navigation">
+<a class="page-nav-link prev" href="lecture03_summer.html">Previous: Lecture 3</a> <a class="page-nav-link next" href="lecture05.html">Next: Lecture 5</a>
+</nav>
 
 
 </section>
@@ -1076,7 +1121,8 @@ window.Quarto = {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1085,8 +1131,69 @@ window.Quarto = {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1100,6 +1207,7 @@ window.Quarto = {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1262,44 +1370,54 @@ window.Quarto = {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1398,6 +1516,9 @@ window.Quarto = {
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
 <script type="module">
 /**
@@ -1405,6 +1526,9 @@ window.Quarto = {
  * @param {Object} cellData - JSON object containing code, id, and options.
  * @returns {BaseCell} Instance of the appropriate cell class.
  */
+// All editable cells on the current page; used for saving and exporting work.
+globalThis.ctmInteractiveCells = globalThis.ctmInteractiveCells || [];
+
 globalThis.qpyodideCreateCell = function(cellData) {
     switch (cellData.options.context) {
         case 'interactive':
@@ -1511,6 +1635,7 @@ class InteractiveCell extends BaseCell {
     constructor(cellData) {
         super(cellData);
         this.editor = null;
+        globalThis.ctmInteractiveCells.push(this);
         this.setupElement();
         this.setupMonacoEditor();
     }
@@ -1557,6 +1682,20 @@ class InteractiveCell extends BaseCell {
 
         // Append buttons to the leftButtonsDiv
         leftButtonsDiv.appendChild(runCodeButton);
+        const runStatus = document.createElement("span");
+        runStatus.id = `qpyodide-run-status-${this.id}`;
+        runStatus.className = "qpyodide-run-status";
+        runStatus.setAttribute("role", "status");
+        runStatus.setAttribute("aria-live", "polite");
+        leftButtonsDiv.appendChild(runStatus);
+
+        // Saving feedback is distinct from the existing execution-status marker.
+        const saveStatus = document.createElement('span');
+        saveStatus.id = `qpyodide-save-status-${this.id}`;
+        saveStatus.className = 'qpyodide-save-status';
+        saveStatus.setAttribute('role', 'status');
+        saveStatus.setAttribute('aria-live', 'polite');
+        leftButtonsDiv.appendChild(saveStatus);
 
         // Create Reset button
         var resetButton = document.createElement('button');
@@ -1626,6 +1765,10 @@ class InteractiveCell extends BaseCell {
 
         // Retrieve the previously created document elements
         this.runButton = document.getElementById(`qpyodide-button-run-${this.id}`);
+        this.runStatus = document.getElementById(
+            `qpyodide-run-status-${this.id}`
+        );
+        this.saveStatus = document.getElementById(`qpyodide-save-status-${this.id}`);
         this.resetButton = document.getElementById(`qpyodide-button-reset-${this.id}`);
         this.copyButton = document.getElementById(`qpyodide-button-copy-${this.id}`);
         this.editorDiv = document.getElementById(`qpyodide-editor-${this.id}`);
@@ -1653,6 +1796,16 @@ class InteractiveCell extends BaseCell {
                     readOnly: thiz.options['read-only'] ?? false
                 }
             );
+
+            thiz.editor.onDidChangeModelContent(() => {
+                thiz.runStatus.textContent = "";
+                thiz.runStatus.className = "qpyodide-run-status";
+                if (!thiz.ctmWorkKey || !thiz.ctmFlushSave) return;
+                thiz.saveStatus.textContent = 'Saving…';
+                thiz.saveStatus.className = 'qpyodide-save-status';
+                if (thiz.ctmAutosaveTimer !== null) clearTimeout(thiz.ctmAutosaveTimer);
+                thiz.ctmAutosaveTimer = setTimeout(() => thiz.ctmFlushSave(), 300);
+            });
         
             // Store the official counter ID to be used in keyboard shortcuts
             thiz.editor.__qpyodideCounter = thiz.id;
@@ -1673,8 +1826,48 @@ class InteractiveCell extends BaseCell {
             // Retrieve the underlying model
             const model = thiz.editor.getModel();
             // Set EOL for the model
-            model.setEOL(monaco.editor.EndOfLineSequence.LF);
-        
+            model.setEOL(monaco.editor.EndOfLineSequence.LF);            
+            // Save and restore only on pages that offer the CTM work controls.
+            if (globalThis.ctmWorkConfig?.projectId) {
+                const project = globalThis.ctmWorkConfig?.projectId || 'python-crashcourse';
+                const page = globalThis.ctmWorkConfig?.pageId || location.pathname.split('/').pop();
+                const label = thiz.options.label || `cell-${thiz.id}`;
+                thiz.ctmWorkLabel = label;
+                thiz.ctmWorkKey = `ctm-work-v1:${project}:code:${page}:${label}`;
+                thiz.ctmAutosaveTimer = null;
+                thiz.ctmFlushSave = () => {
+                    if (!thiz.editor) return;
+                    if (thiz.ctmAutosaveTimer !== null) {
+                        clearTimeout(thiz.ctmAutosaveTimer);
+                        thiz.ctmAutosaveTimer = null;
+                    }
+                    try {
+                        localStorage.setItem(thiz.ctmWorkKey, thiz.editor.getValue());
+                        thiz.saveStatus.textContent = '✓ Saved locally';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-saved';
+                    } catch (_err) {
+                        thiz.saveStatus.textContent = 'Not saved: download your work';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-error';
+                    }
+                };
+                try {
+                    const saved = localStorage.getItem(thiz.ctmWorkKey);
+                    if (saved !== null) {
+                        thiz.editor.setValue(saved);
+                        thiz.saveStatus.textContent = '✓ Restored locally';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-saved';
+                    } else {
+                        thiz.ctmFlushSave();
+                    }
+                } catch (_err) {
+                    thiz.saveStatus.textContent = 'Not saved: download your work';
+                    thiz.saveStatus.className = 'qpyodide-save-status is-error';
+                }
+                window.addEventListener('pagehide', () => thiz.ctmFlushSave());
+            } else {
+                thiz.saveStatus.hidden = true;
+            }
+
             // Dynamically modify the height of the editor window if new lines are added.
             let ignoreEvent = false;
             const updateHeight = () => {
@@ -1776,7 +1969,13 @@ class InteractiveCell extends BaseCell {
         
         // Add a click event listener to the copy button
         thiz.resetButton.onclick = function () {
+            if (!thiz.editor) return;
+            if (thiz.ctmWorkKey && thiz.editor.getValue() !== thiz.editor.__qpyodideinitialCode &&
+                !window.confirm('Reset this code cell to its original example? Locally saved edits to this cell will be replaced.')) {
+                return;
+            }
             thiz.editor.setValue(thiz.editor.__qpyodideinitialCode);
+            thiz.ctmFlushSave?.();
         };
     }
 
@@ -1806,9 +2005,12 @@ class InteractiveCell extends BaseCell {
     async runCode(code) {
         
         // Check if we have an execution lock
-        if (this.executeLock) return; 
+        if (this.executionLock) return; 
         
         this.disableInteractiveCells();
+
+        this.runStatus.textContent = "⏳ Running...";
+        this.runStatus.className = "qpyodide-run-status";
 
         // Force wait procedure
         await mainPyodide;
@@ -1822,18 +2024,26 @@ class InteractiveCell extends BaseCell {
 
         console.log("Running code!");
         // Obtain results from the base class
+        let succeeded = true;
         try {
             // Always check to see if the user adds new packages
-            await mainPyodide.loadPackagesFromImports(code);
+        await mainPyodide.loadPackagesFromImports(code);
 
-            // Process result
-            const output = await mainPyodide.runPythonAsync(code);
+        // Start each execution without an earlier Matplotlib figure
+        await mainPyodide.runPythonAsync(`
+        import matplotlib.pyplot as plt
+        plt.close("all")
+        `);
+
+        // Process result
+        const output = await mainPyodide.runPythonAsync(code);
 
             // Add output
             qpyodideAddToOutputArray(output, "stdout");
         } catch (err) {
             // Add error message
             qpyodideAddToOutputArray(err, "stderr");
+            succeeded = false;
             // TODO: There has to be a way to remove the Pyodide portion of the errors... 
         }
 
@@ -1848,7 +2058,7 @@ class InteractiveCell extends BaseCell {
         if (/\S/.test(result)) {
             // Display results as HTML elements to retain output styling
             const div = document.createElement("div");
-            div.innerHTML = result;
+            div.textContent = result;
             pre.appendChild(div);
         } else {
             // If nothing is present, hide the element.
@@ -1871,7 +2081,11 @@ class InteractiveCell extends BaseCell {
 
             this.outputGraphDiv.appendChild(graphFigure);
         }
+        this.runStatus.textContent = succeeded ? "✓ Executed" : "✕ Error";
 
+        this.runStatus.className = succeeded
+            ? "qpyodide-run-status is-success"
+            : "qpyodide-run-status is-error";
         // Re-enable execution
         this.enableInteractiveCells();
     }

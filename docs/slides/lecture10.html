@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Computational Programming with Python – Python Crashcourse</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -67,15 +73,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5b4ad623e5705c0698d39aec6f10cf02.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -241,6 +247,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   max-height: 400px;
   overflow: scroll;
 }
+
+.qpyodide-run-status {
+    align-self: center;
+    margin-left: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.qpyodide-run-status.is-success {
+    color: #15803d;
+}
+
+.qpyodide-run-status.is-error {
+    color: #b91c1c;
+}
 </style>
 <script type="module">
 // Document level settings ----
@@ -265,7 +286,7 @@ globalThis.qpyodideCustomizedPyodideOptions = {
 }
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"def some_code():\n    pass\ntry:\n    some_code() # some code that may raise and exception\nexcept ValueError:\n    print(' Oops , a ValueError occurred ')\nexcept TypeError:\n    print(' We got a TypeError but not a ValueError ')\nexcept Exception:\n    print(' Some other kind of exception occurred . ')\nfinally:\n    print(' Everything good !')","id":1,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"class NoConvergenceException(Exception):\n    pass\n\ndef fixedPointIter(f, x0, maxit = 100, tol = 1e-6):\n    oldx = x0\n    for i in range(maxit):\n        x = f(oldx)\n        if abs(x - oldx) < tol:\n            break\n        oldx = x\n    else:\n        raise NoConvergenceException(f\"It didn't converge in {maxit} iterations.\")\n    return x, i\n\nfor it in [1, 5, 10, 20, 50]:\n    try:\n        x , numit = fixedPointIter(lambda x: 1/(1+x) , 1, maxit = it)\n    except NoConvergenceException:\n        print (f\"No convergence in { it } iterations!\")\n    else :\n        print(f\"Converged to { x } in { numit } iterations \")\n        break","id":2,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"town_list = [\"Stockholm\", \"Paris\", \"London\"]\ntowns1 = \",\".join(town_list)\ntowns2 = \"\\t\".join(town_list)  # tab\ntowns3 = '\"'.join(town_list) \nprint(towns1)\nprint(towns2)\nprint(towns3)","id":3,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"nr_list = [3, 7.4, 1e-4, 3+7j]\n#nr_list.sort()\nnumbers = \" and \".join(str(nr) for nr in nr_list)\nprint(numbers)","id":4,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"msg =\"Let no one ignorant of geometry enter!\"\nL1 = msg.split()\nprint(L1)\n\nL2 = msg.split(\"of geometry\")\nprint(L2)","id":5,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"filename = \"test.min.js\"\nL3 = filename.split(\".\")\nprint(\"The file extension is\", L3[-1])","id":6,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"answer = input(\"Enter numbers separated by comma: \")\nstrings = answer.split(',')\nprint(strings)\nfloats = [float(element) for element in strings]\nprint(\"The sum is\", sum(floats))","id":7,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"names = [\"Emma\", \"Hugo\", \"Erik\", \"Josefin\", \"Mia\", \"Lukas\", \"Tim\", \"Bo\"]\nmyfile = open('mynames.txt', \"w\")\nmyfile.write(', '.join(names))\nmyfile.close()","id":8,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"","id":9,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"names = [\"Emma\", \"Hugo\", \"Erik\", \"Josefin\", \"Mia\", \"Lukas\", \"Tim\", \"Bo\"]\n\nmyfile = open('names.txt', 'w')\nmyfile.write(\" \".join(names))\nmyfile.close()","id":10,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from random import shuffle\n# open the file names.txt\n\n# read all lines at once (file.readlines())\n\n# close the file \n\n# create a list where trailing white space and other characters are removed\n\n# shuffle the list by using the function `shuffle`","id":11,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from random import shuffle\n\nmyfile = open('mynames.txt', 'r')\nL = myfile.readlines()\nmyfile.close()\n\nprint(L)\nL = [element.strip() for element in L]\n\nshuffle(L)\nprint(L)","id":12,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import numpy\nfrom numpy import array\na = array ( [ 10 , 20 , 30 ] )\nwith open ( \"datafile.txt\" , \"w\" ) as myfile:\n    numpy.savetxt( myfile, a ) # Saves a in datafile.txt\n    \nwith open ( \"datafile\" , \"wb\" ) as myfile: # note \"wb\" for writing binary\n    numpy.save ( myfile, a ) # Saves a in outfile () binary","id":13,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# or simply create the file like this (but with statement is better)\n\na = array([10, 20, 30])\nnumpy.savetxt('datafile.txt', a) # numpy function for saving a to text file","id":14,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = array([10, 20, 30])\nnumpy.save('datafile', a) # saves b in datafile.npy","id":15,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"with open ( \"datafile.txt\" , \"r\" ) as myfile:\n    a = numpy.loadtxt( myfile )\n    print(f\"Read a: {a}\")\n        \nwith open( \"datafile.npy\" , \"rb\" ) as myfile:\n    a = numpy.load( myfile )\n    print(f\"Read a: {a}\")","id":16,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import pickle\narr = array([1, 2, 3])\nnumber = 367\nwith open('mydata.dat', 'wb') as myfile:\n    pickle.dump(arr, myfile)\n    pickle.dump(number, myfile)","id":17,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"with open('mydata.dat', 'rb') as myfile:\n    arr = pickle.load(myfile)\n    number = pickle.load(myfile)\nprint(f\"arr = {arr}, number = {number}\")","id":18,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"for i in range ( 10000000 ):\n    if i > 10:\n        print(f\"i = {i}\")\n        break","id":19,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"for i in range ( 10000000 ).__iter__():\n    if i > 10:\n        print(f\"i = {i}\")\n        break","id":20,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"rg = range( 3 ) # iterable object\nprint(type(rg))\nrgi = rg.__iter__() # an iterator\nrgi.__next__() # returns 0\nrgi.__next__() # returns 1\nrgi.__next__() # returns 2\nrgi.__next__() # returns StopIteration exception","id":21,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def odd_numbers( n ):\n    \" generator for odd numbers less than n \"\n    for k in range( n ):\n        if k % 2 == 1:\n            yield k","id":22,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"g = odd_numbers( 10 )\nprint(g)\n\nfor k in g:\n    print(k) # do something with k","id":23,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"A = [\"a\", \"b\", \"c\"]\n\nfor i,x in enumerate( A ):\n    print (i , x) # result : 0 a 1 b 2 c\n    \nfor i in range(len(A)):\n    print(i, A[i])","id":24,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"A = [0 , 1 , 2 ]\nfor elt in reversed( A ):\n    print( elt ) # result : 2 1 0\nprint(A)","id":25,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def odd_numbers():\n    \" generator for odd numbers \"\n    k=0\n    while True:\n        k+=1\n        if k % 2 == 1:\n            yield k\n            \n# Find the first odd_number greater than 68:\nodd = odd_numbers()\nfor no in odd:\n    if no > 68:\n        print( no )\n        break","id":26,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from numpy import sqrt, pi\ndef arithmetic_geometric_mean(a , b):\n    \"\"\"\n    Generator for the arithmetic and geometric mean\n    a , b initial values\n    \"\"\"\n    while True: # infinite loop\n        a,b = (a + b)/2, sqrt( a*b )\n        yield a,b","id":27,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# k is in (0,1)\ndef elliptic_integral(k, tolerance=1e-5 ):\n    \"\"\"\n    Compute an elliptic integral of the first kind .\n    \"\"\"\n    a_0 , b_0 = 1., sqrt(1 - k**2 )\n    for a,b in arithmetic_geometric_mean( a_0, b_0 ):\n        if abs( a - b ) < tolerance:\n            return pi/( 2*a )\n        \nprint(elliptic_integral(0.1))","id":28,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"g = (n for n in range(1000) if not n % 100)\n# a generator that generates 0 , 100 , 200 ,\n\nprint(g)\n\nfor i in g:\n    print(i)\n    \nprint(\"Try again\")    \nfor i in g:\n    print(i)","id":29,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"def some_code():\n    pass\ntry:\n    some_code() # some code that may raise and exception\nexcept ValueError:\n    print(' Oops , a ValueError occurred ')\nexcept TypeError:\n    print(' We got a TypeError but not a ValueError ')\nexcept Exception:\n    print(' Some other kind of exception occurred . ')\nfinally:\n    print(' Everything good !')","id":1,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"class NoConvergenceException(Exception):\n    pass\n\ndef fixedPointIter(f, x0, maxit = 100, tol = 1e-6):\n    oldx = x0\n    for i in range(maxit):\n        x = f(oldx)\n        if abs(x - oldx) < tol:\n            break\n        oldx = x\n    else:\n        raise NoConvergenceException(f\"It didn't converge in {maxit} iterations.\")\n    return x, i\n\nfor it in [1, 5, 10, 20, 50]:\n    try:\n        x , numit = fixedPointIter(lambda x: 1/(1+x) , 1, maxit = it)\n    except NoConvergenceException:\n        print (f\"No convergence in { it } iterations!\")\n    else :\n        print(f\"Converged to { x } in { numit } iterations \")\n        break","id":2,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"town_list = [\"Stockholm\", \"Paris\", \"London\"]\ntowns1 = \",\".join(town_list)\ntowns2 = \"\\t\".join(town_list)  # tab\ntowns3 = '\"'.join(town_list) \nprint(towns1)\nprint(towns2)\nprint(towns3)","id":3,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"nr_list = [3, 7.4, 1e-4, 3+7j]\n#nr_list.sort()\nnumbers = \" and \".join(str(nr) for nr in nr_list)\nprint(numbers)","id":4,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"msg =\"Let no one ignorant of geometry enter!\"\nL1 = msg.split()\nprint(L1)\n\nL2 = msg.split(\"of geometry\")\nprint(L2)","id":5,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"filename = \"test.min.js\"\nL3 = filename.split(\".\")\nprint(\"The file extension is\", L3[-1])","id":6,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"answer = input(\"Enter numbers separated by comma: \")\nstrings = answer.split(',')\nprint(strings)\nfloats = [float(element) for element in strings]\nprint(\"The sum is\", sum(floats))","id":7,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"names = [\"Emma\", \"Hugo\", \"Erik\", \"Josefin\", \"Mia\", \"Lukas\", \"Tim\", \"Bo\"]\nmyfile = open('names.txt', \"w\")\nmyfile.write(', '.join(names))\nmyfile.close()","id":8,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"","id":9,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"names = [\"Emma\", \"Hugo\", \"Erik\", \"Josefin\", \"Mia\", \"Lukas\", \"Tim\", \"Bo\"]\n\nmyfile = open('names.txt', 'w')\nmyfile.write(\"\\n\".join(names))\nmyfile.close()","id":10,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"myfile = open('mydata.txt', 'w')\nmyfile.write('some data\\nsome other data\\n')\nmyfile.close()\n\nmyfile = open('mydata.txt', 'r') # create a file for reading\nprint(myfile.read())\nmyfile.close()","id":11,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from random import shuffle\n# open the file names.txt\n\n# read all lines at once (file.readlines())\n\n# close the file \n\n# create a list where trailing white space and other characters are removed\n\n# shuffle the list by using the function `shuffle`","id":12,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from random import shuffle\n\nmyfile = open('names.txt', 'r')\nL = myfile.readlines()\nmyfile.close()\n\nprint(L)\nL = [element.strip() for element in L]\n\nshuffle(L)\nprint(L)","id":13,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def print_groups(filename, max_size):\n   ...          \nprint_groups(\"names.txt\", 3)","id":14,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import numpy\nfrom numpy import array\na = array ( [ 10 , 20 , 30 ] )\nwith open ( \"datafile.txt\" , \"w\" ) as myfile:\n    numpy.savetxt( myfile, a ) # Saves a in datafile.txt\n    \nwith open ( \"datafile\" , \"wb\" ) as myfile: # note \"wb\" for writing binary\n    numpy.save ( myfile, a ) # Saves a in outfile () binary","id":15,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# or simply create the file like this (but with statement is better)\n\na = array([10, 20, 30])\nnumpy.savetxt('datafile.txt', a) # numpy function for saving a to text file","id":16,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = array([10, 20, 30])\nnumpy.save('datafile', a) # saves b in datafile.npy","id":17,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"with open ( \"datafile.txt\" , \"r\" ) as myfile:\n    a = numpy.loadtxt( myfile )\n    print(f\"Read a: {a}\")\n        \nwith open( \"datafile.npy\" , \"rb\" ) as myfile:\n    a = numpy.load( myfile )\n    print(f\"Read a: {a}\")","id":18,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import pickle\narr = array([1, 2, 3])\nnumber = 367\nwith open('mydata.dat', 'wb') as myfile:\n    pickle.dump(arr, myfile)\n    pickle.dump(number, myfile)","id":19,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"with open('mydata.dat', 'rb') as myfile:\n    arr = pickle.load(myfile)\n    number = pickle.load(myfile)\nprint(f\"arr = {arr}, number = {number}\")","id":20,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"for i in range ( 10000000 ):\n    if i > 10:\n        print(f\"i = {i}\")\n        break","id":21,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"for i in range ( 10000000 ).__iter__():\n    if i > 10:\n        print(f\"i = {i}\")\n        break","id":22,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"rg = range( 3 ) # iterable object\nprint(type(rg))\nrgi = rg.__iter__() # an iterator\nrgi.__next__() # returns 0\nrgi.__next__() # returns 1\nrgi.__next__() # returns 2\nrgi.__next__() # returns StopIteration exception","id":23,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def odd_numbers( n ):\n    \" generator for odd numbers less than n \"\n    for k in range( n ):\n        if k % 2 == 1:\n            yield k","id":24,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"g = odd_numbers( 10 )\nprint(g)\n\nfor k in g:\n    print(k) # do something with k","id":25,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"A = [\"a\", \"b\", \"c\"]\n\nfor i,x in enumerate( A ):\n    print (i , x) # result : 0 a 1 b 2 c\n    \nfor i in range(len(A)):\n    print(i, A[i])","id":26,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"A = [0 , 1 , 2 ]\nfor elt in reversed( A ):\n    print( elt ) # result : 2 1 0\nprint(A)","id":27,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def odd_numbers():\n    \" generator for odd numbers \"\n    k=0\n    while True:\n        k+=1\n        if k % 2 == 1:\n            yield k\n            \n# Find the first odd_number greater than 68:\nodd = odd_numbers()\nfor no in odd:\n    if no > 68:\n        print( no )\n        break","id":28,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from numpy import sqrt, pi\ndef arithmetic_geometric_mean(a , b):\n    \"\"\"\n    Generator for the arithmetic and geometric mean\n    a , b initial values\n    \"\"\"\n    while True: # infinite loop\n        a,b = (a + b)/2, sqrt( a*b )\n        yield a,b","id":29,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# k is in (0,1)\ndef elliptic_integral(k, tolerance=1e-5 ):\n    \"\"\"\n    Compute an elliptic integral of the first kind .\n    \"\"\"\n    a_0 , b_0 = 1., sqrt(1 - k**2 )\n    for a,b in arithmetic_geometric_mean( a_0, b_0 ):\n        if abs( a - b ) < tolerance:\n            return pi/( 2*a )\n        \nprint(elliptic_integral(0.1))","id":30,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"g = (n for n in range(1000) if not n % 100)\n# a generator that generates 0 , 100 , 200 ,\n\nprint(g)\n\nfor i in g:\n    print(i)\n    \nprint(\"Try again\")    \nfor i in g:\n    print(i)","id":31,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
 
 
 </script>
@@ -457,7 +478,7 @@ globalThis._qpyodideGetInstance = function() {
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -487,21 +508,21 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/student-work.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Python Crashcourse</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -667,6 +688,7 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -675,7 +697,7 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -729,7 +751,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js"></script>
 <script type="module" id="qpyodide-monaco-editor-init">
 
@@ -869,41 +891,42 @@ window.Quarto = {
 <blockquote class="blockquote">
 <p>Note: The code below is only necessary in the browser/Pyodide environment, where the local file must already be available in the page filesystem. In a normal Python interpreter you can use the same code when the file exists locally.</p>
 </blockquote>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>myfile <span class="op">=</span> <span class="bu">open</span>(<span class="st">'mydata.txt'</span>, <span class="st">'r'</span>) <span class="co"># create a file for reading</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="qpyodide-insertion-location-11"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>Normal Python reference:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">'mydata.txt'</span>, <span class="st">'r'</span>) <span class="im">as</span> myfile:</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> myfile.read()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">'mydata.txt'</span>, <span class="st">'r'</span>) <span class="im">as</span> myfile:</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> myfile.read()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The file <code>mydata.txt</code> must exist (in the current working directory).</p>
 <p>The whole file can be read and stored in a string by</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> myfile.read()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> myfile.read()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>You can also read one line at a time by</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>myfile.readline()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>myfile.readline()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>You can read all lines and make a list by using:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> myfile.readlines()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> myfile.readlines()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>or use it like:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> line <span class="kw">in</span> myfile.readlines():</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(line)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> line <span class="kw">in</span> myfile.readlines():</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(line)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="files-as-generators" class="level2">
 <h2 class="anchored" data-anchor-id="files-as-generators">Files as generators</h2>
 <p>A file object is a <strong>generator</strong>. We will talk more about generators later.</p>
 <p>A generator is like a list, except the values need not exist until asked for.</p>
 <p>A main feature of generators is that they are disposable. When you read a line from a file, it is removed from the file object (not from the file itself). The following code will print three different things:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(myfile.readline()) <span class="co"># Line 1</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(myfile.readline()) <span class="co"># Line 2</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(myfile.readline()) <span class="co"># Line 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(myfile.readline()) <span class="co"># Line 1</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(myfile.readline()) <span class="co"># Line 2</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(myfile.readline()) <span class="co"># Line 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="file-close-method" class="level2">
 <h2 class="anchored" data-anchor-id="file-close-method">File close method</h2>
-<p>A file has to be closed before it can be reread.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>myfile.close() <span class="co"># closes the file object</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>It is automatically closed when - the program ends - the enclosing program unit (e.g.&nbsp;function) is left</p>
-<p>Before a file closes, you won’t see any changes in an external editor.</p>
+<p>A file can be reread by closing and reopening it, or by using <code>seek(0)</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>myfile.close() <span class="co"># closes the file object</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A file is automatically closed when its <code>with</code> block ends. Otherwise, close it explicitly.</p>
+<p>Writing can be buffered; <code>flush()</code> or <code>close()</code> makes buffered changes available.</p>
 </section>
 <section id="example-reading-from-a-file" class="level2">
 <h2 class="anchored" data-anchor-id="example-reading-from-a-file">Example ‐ Reading from a file</h2>
 <p>Assuming that the names in <code>names.txt</code> has been written as one name per row, we can make a list of names, and then <strong>shuffle</strong> them:</p>
-<div id="qpyodide-insertion-location-11"></div>
+<div id="qpyodide-insertion-location-12"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <ul>
 <li>The string method <code>strip()</code> removes leading and trailing blanks. See the result when not using <code>strip()</code>!</li>
@@ -914,15 +937,14 @@ window.Quarto = {
 <section id="example-reading-from-a-file-1" class="level2">
 <h2 class="anchored" data-anchor-id="example-reading-from-a-file-1">Example ‐ Reading from a file</h2>
 <p>Assuming that the names in names.txt has been written as one name per row, we can make a list of names, and then “shuffle” them:</p>
-<div id="qpyodide-insertion-location-12"></div>
+<div id="qpyodide-insertion-location-13"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="what-you-could-do---random-groups" class="level2">
 <h2 class="anchored" data-anchor-id="what-you-could-do---random-groups">What you could do - Random groups</h2>
 <p>Define a function that takes a filename and a maximum group size as arguments. The function can read the names from the file and then print random groups using the maximum group size.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> print_groups(filename, max_size):</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>   ...          </span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>print_groups(<span class="st">"names.txt"</span>, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="qpyodide-insertion-location-14"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>The output could look like this:</p>
 <pre><code>There are 8 names.
 Maximum group size is 3
@@ -946,7 +968,7 @@ Group 3
 <p>When using a spreadsheet (e.g.&nbsp;LibreOffice Calc), you can save the file as a CSV file. In a a CSV file, data on one row is separated by a comma or a semicolon.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="http://cmc.education/slides/notebookImages/csvFile.png" class="img-fluid figure-img"></p>
+<p><img src="https://cmc.education/slides/notebookImages/csvFile.png" class="img-fluid figure-img"></p>
 <figcaption>csvFile</figcaption>
 </figure>
 </div>
@@ -955,42 +977,42 @@ Group 3
 <section id="the-with-statement" class="level2">
 <h2 class="anchored" data-anchor-id="the-with-statement">The <code>with</code> statement</h2>
 <p>If you forget to close a file, problems can occur. Also, an error might prevent you from closing the file. Consider</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>myfile <span class="op">=</span> <span class="bu">open</span>(filename, <span class="st">'w'</span>)</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>myfile.write(<span class="st">'some data'</span>)</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">5</span><span class="op">/</span><span class="dv">0</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>myfile.write(<span class="st">'some other data'</span>)  </span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>myfile.close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>myfile <span class="op">=</span> <span class="bu">open</span>(filename, <span class="st">'w'</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>myfile.write(<span class="st">'some data'</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">5</span><span class="op">/</span><span class="dv">0</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>myfile.write(<span class="st">'some other data'</span>)  </span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>myfile.close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The <code>with</code> statement helps with this:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(filename, <span class="st">'w'</span>) <span class="im">as</span> myfile:</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    myfile.write(<span class="st">'some data'</span>)</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    a <span class="op">=</span> <span class="dv">5</span><span class="op">/</span><span class="dv">0</span> <span class="co"># sample code for creating an exception</span></span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    myfile.write(<span class="st">'some other data'</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(filename, <span class="st">'w'</span>) <span class="im">as</span> myfile:</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    myfile.write(<span class="st">'some data'</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    a <span class="op">=</span> <span class="dv">5</span><span class="op">/</span><span class="dv">0</span> <span class="co"># sample code for creating an exception</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    myfile.write(<span class="st">'some other data'</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>With this construction, the file is <strong>always closed</strong> even if an <strong>exception occurs</strong>. It is a shorthand for a clever <code>try-except</code> block.</p>
 </section>
 <section id="file-modes-read-write-etc." class="level2">
 <h2 class="anchored" data-anchor-id="file-modes-read-write-etc.">File modes (read, write, etc.)</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>file1 <span class="op">=</span> <span class="bu">open</span>(<span class="st">'file1.dat'</span>, <span class="st">'r'</span>)  <span class="co"># read only</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>file2 <span class="op">=</span> <span class="bu">open</span>(<span class="st">'file2.dat'</span>, <span class="st">'r+'</span>) <span class="co"># read/write</span></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>file3 <span class="op">=</span> <span class="bu">open</span>(<span class="st">'file3.dat'</span>, <span class="st">'a'</span>)  <span class="co"># append</span></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>file4 <span class="op">=</span> <span class="bu">open</span>(<span class="st">'file4.dat'</span>, <span class="st">'w'</span>)  <span class="co"># (over-) write</span></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>file5 <span class="op">=</span> <span class="bu">open</span>(<span class="st">'file5.dat'</span>, <span class="st">'wb'</span>) <span class="co"># writing to binary file</span></span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>file6 <span class="op">=</span> <span class="bu">open</span>(<span class="st">'file5.dat'</span>, <span class="st">'rb'</span>) <span class="co"># reading fron binary file</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The modes <code>'r'</code>, <code>'r+'</code>, <code>rb</code>, and <code>'a'</code> require that the file exists.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>file1 <span class="op">=</span> <span class="bu">open</span>(<span class="st">'file1.dat'</span>, <span class="st">'r'</span>)  <span class="co"># read only</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>file2 <span class="op">=</span> <span class="bu">open</span>(<span class="st">'file2.dat'</span>, <span class="st">'r+'</span>) <span class="co"># read/write</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>file3 <span class="op">=</span> <span class="bu">open</span>(<span class="st">'file3.dat'</span>, <span class="st">'a'</span>)  <span class="co"># append</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>file4 <span class="op">=</span> <span class="bu">open</span>(<span class="st">'file4.dat'</span>, <span class="st">'w'</span>)  <span class="co"># (over-) write</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>file5 <span class="op">=</span> <span class="bu">open</span>(<span class="st">'file5.dat'</span>, <span class="st">'wb'</span>) <span class="co"># writing to binary file</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>file6 <span class="op">=</span> <span class="bu">open</span>(<span class="st">'file5.dat'</span>, <span class="st">'rb'</span>) <span class="co"># reading fron binary file</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The modes <code>'r'</code>, <code>'r+'</code>, and <code>'rb'</code> require that the file exists. The mode <code>'a'</code> creates the file if it does not exist.</p>
 <section id="file-append-example" class="level4">
 <h4 class="anchored" data-anchor-id="file-append-example">File append example</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>file3 <span class="op">=</span> <span class="bu">open</span>(<span class="st">'file3.dat'</span>, <span class="st">'a'</span>)</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>file3.write(<span class="st">'something new</span><span class="ch">\n</span><span class="st">'</span>)  <span class="co"># note the '\n'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>file3 <span class="op">=</span> <span class="bu">open</span>(<span class="st">'file3.dat'</span>, <span class="st">'a'</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>file3.write(<span class="st">'something new</span><span class="ch">\n</span><span class="st">'</span>)  <span class="co"># note the '\n'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="saving-numpy-arrays" class="level2">
 <h2 class="anchored" data-anchor-id="saving-numpy-arrays">Saving numpy arrays</h2>
 <p>The <code>read</code> and write <code>methods</code> convert data to strings. Complex data types (like arrays) cannot be written this way. Numpy provides its own methods for storing arrays.</p>
-<div id="qpyodide-insertion-location-13"></div>
+<div id="qpyodide-insertion-location-15"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div id="qpyodide-insertion-location-14"></div>
+<div id="qpyodide-insertion-location-16"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>You can also just give the name of the file and store it as a binary file</p>
-<div id="qpyodide-insertion-location-15"></div>
+<div id="qpyodide-insertion-location-17"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>By using <code>numpy.savez</code>, one can save several arrays in one file.</p>
 </section>
@@ -1000,14 +1022,14 @@ Group 3
 <blockquote class="blockquote">
 <p>Note: The code below is only necessary in the browser/Pyodide environment, where the local data files must already be available in the page filesystem. In a normal Python interpreter you can use the same code when the file exists locally.</p>
 </blockquote>
-<div id="qpyodide-insertion-location-16"></div>
+<div id="qpyodide-insertion-location-18"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>Normal Python reference:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> numpy.loadtxt(<span class="st">'datafile.txt'</span>)</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Read a: </span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> numpy.load(<span class="st">'datafile.npy'</span>)</span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Read b: </span><span class="sc">{</span>b<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> numpy.loadtxt(<span class="st">'datafile.txt'</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Read a: </span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> numpy.load(<span class="st">'datafile.npy'</span>)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Read b: </span><span class="sc">{</span>b<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>There are several more options, see the documentation.</p>
 </section>
 <section id="the-module-pickle" class="level2">
@@ -1016,13 +1038,13 @@ Group 3
 <section id="pickle-dump-example" class="level4">
 <h4 class="anchored" data-anchor-id="pickle-dump-example">Pickle <code>dump</code> example</h4>
 <p>We open the file for writing, in binary mode, by using <code>'wb'</code>.</p>
-<div id="qpyodide-insertion-location-17"></div>
+<div id="qpyodide-insertion-location-19"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="pickle-load-example" class="level4">
 <h4 class="anchored" data-anchor-id="pickle-load-example">Pickle <code>load</code> example</h4>
 <p>We open the file for reading, in binary mode, by using <code>'rb'</code>.</p>
-<div id="qpyodide-insertion-location-18"></div>
+<div id="qpyodide-insertion-location-20"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>You must read (<code>load</code>) the data in the same order as you wrote (<code>dump</code>) it.</p>
 </section>
@@ -1032,42 +1054,42 @@ Group 3
 <h1>Iterable objects (advanced)</h1>
 <p><strong>Definition:</strong> An iterable object has a special method <code>__iter__</code> which is called in for loops.</p>
 <p>Example: A typical iterator is <code>range</code> in Python 3.x.</p>
-<div id="qpyodide-insertion-location-19"></div>
+<div id="qpyodide-insertion-location-21"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>Is the same as</p>
-<div id="qpyodide-insertion-location-20"></div>
+<div id="qpyodide-insertion-location-22"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p><code>range(10000).__iter__()</code> creates an <strong>iterator</strong>.</p>
 <section id="iterators" class="level2">
 <h2 class="anchored" data-anchor-id="iterators">Iterators</h2>
 <p><strong>Definition:</strong> An iterator has a special method <code>__next__</code>.</p>
 <p>Example:</p>
-<div id="qpyodide-insertion-location-21"></div>
+<div id="qpyodide-insertion-location-23"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>Iterators can be <strong>exhausted</strong>. They exist as objects but are of no use any more in your program.</p>
 </section>
 <section id="create-your-own-iterators" class="level2">
 <h2 class="anchored" data-anchor-id="create-your-own-iterators">Create your own iterators</h2>
 <p>Creation of iterators is possible with the keyword <code>yield</code>:</p>
-<div id="qpyodide-insertion-location-22"></div>
+<div id="qpyodide-insertion-location-24"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>Then you call it as:</p>
-<div id="qpyodide-insertion-location-23"></div>
+<div id="qpyodide-insertion-location-25"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="iterator-tools" class="level2">
 <h2 class="anchored" data-anchor-id="iterator-tools">Iterator Tools</h2>
 <p><code>enumerate</code> is used to enumerate an iterable:</p>
-<div id="qpyodide-insertion-location-24"></div>
+<div id="qpyodide-insertion-location-26"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p><code>reversed</code> creates an iterator from a <code>list</code> by going backwards:</p>
-<div id="qpyodide-insertion-location-25"></div>
+<div id="qpyodide-insertion-location-27"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="infinite-iterators" class="level2">
 <h2 class="anchored" data-anchor-id="infinite-iterators">Infinite Iterators</h2>
 <p>Iterators can be infinite:</p>
-<div id="qpyodide-insertion-location-26"></div>
+<div id="qpyodide-insertion-location-28"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 <section id="arithmetic-geometric-mean" class="level2">
@@ -1078,16 +1100,16 @@ Group 3
 <p>converges to</p>
 <p><span class="math display">\[ F(k, \frac{\pi}{2}) = \frac{\pi}{2} \lim_{i \to \infty} a_i = \int_0^{\frac{\pi}{2}} \frac{1}{\sqrt{1 - k^2 \sin^2(\theta)}} d\theta\]</span></p>
 <p>This is called a <em>complete elliptic integral of first kind</em>. See also <em>Legendre form of elliptic integrals of first, second and third kinds</em>.</p>
-<div id="qpyodide-insertion-location-27"></div>
+<div id="qpyodide-insertion-location-29"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div id="qpyodide-insertion-location-28"></div>
+<div id="qpyodide-insertion-location-30"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
 </section>
 <section id="generator-expressions" class="level1">
 <h1>Generator expressions</h1>
 <p>Just as we had <code>list</code> comprehensions, there is also <code>generator</code> comprehension:</p>
-<div id="qpyodide-insertion-location-29"></div>
+<div id="qpyodide-insertion-location-31"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <nav class="bottom-page-nav" aria-label="Page navigation">
 <a class="page-nav-link prev" href="lecture09.html">Previous: Lecture 9</a> <a class="page-nav-link next" href="lecture11.html">Next: Lecture 11</a>
@@ -1175,7 +1197,8 @@ Group 3
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1184,8 +1207,69 @@ Group 3
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1199,6 +1283,7 @@ Group 3
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1361,44 +1446,54 @@ Group 3
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1497,6 +1592,9 @@ Group 3
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
 <script type="module">
 /**
@@ -1504,6 +1602,9 @@ Group 3
  * @param {Object} cellData - JSON object containing code, id, and options.
  * @returns {BaseCell} Instance of the appropriate cell class.
  */
+// All editable cells on the current page; used for saving and exporting work.
+globalThis.ctmInteractiveCells = globalThis.ctmInteractiveCells || [];
+
 globalThis.qpyodideCreateCell = function(cellData) {
     switch (cellData.options.context) {
         case 'interactive':
@@ -1610,6 +1711,7 @@ class InteractiveCell extends BaseCell {
     constructor(cellData) {
         super(cellData);
         this.editor = null;
+        globalThis.ctmInteractiveCells.push(this);
         this.setupElement();
         this.setupMonacoEditor();
     }
@@ -1656,6 +1758,20 @@ class InteractiveCell extends BaseCell {
 
         // Append buttons to the leftButtonsDiv
         leftButtonsDiv.appendChild(runCodeButton);
+        const runStatus = document.createElement("span");
+        runStatus.id = `qpyodide-run-status-${this.id}`;
+        runStatus.className = "qpyodide-run-status";
+        runStatus.setAttribute("role", "status");
+        runStatus.setAttribute("aria-live", "polite");
+        leftButtonsDiv.appendChild(runStatus);
+
+        // Saving feedback is distinct from the existing execution-status marker.
+        const saveStatus = document.createElement('span');
+        saveStatus.id = `qpyodide-save-status-${this.id}`;
+        saveStatus.className = 'qpyodide-save-status';
+        saveStatus.setAttribute('role', 'status');
+        saveStatus.setAttribute('aria-live', 'polite');
+        leftButtonsDiv.appendChild(saveStatus);
 
         // Create Reset button
         var resetButton = document.createElement('button');
@@ -1725,6 +1841,10 @@ class InteractiveCell extends BaseCell {
 
         // Retrieve the previously created document elements
         this.runButton = document.getElementById(`qpyodide-button-run-${this.id}`);
+        this.runStatus = document.getElementById(
+            `qpyodide-run-status-${this.id}`
+        );
+        this.saveStatus = document.getElementById(`qpyodide-save-status-${this.id}`);
         this.resetButton = document.getElementById(`qpyodide-button-reset-${this.id}`);
         this.copyButton = document.getElementById(`qpyodide-button-copy-${this.id}`);
         this.editorDiv = document.getElementById(`qpyodide-editor-${this.id}`);
@@ -1752,6 +1872,16 @@ class InteractiveCell extends BaseCell {
                     readOnly: thiz.options['read-only'] ?? false
                 }
             );
+
+            thiz.editor.onDidChangeModelContent(() => {
+                thiz.runStatus.textContent = "";
+                thiz.runStatus.className = "qpyodide-run-status";
+                if (!thiz.ctmWorkKey || !thiz.ctmFlushSave) return;
+                thiz.saveStatus.textContent = 'Saving…';
+                thiz.saveStatus.className = 'qpyodide-save-status';
+                if (thiz.ctmAutosaveTimer !== null) clearTimeout(thiz.ctmAutosaveTimer);
+                thiz.ctmAutosaveTimer = setTimeout(() => thiz.ctmFlushSave(), 300);
+            });
         
             // Store the official counter ID to be used in keyboard shortcuts
             thiz.editor.__qpyodideCounter = thiz.id;
@@ -1772,8 +1902,48 @@ class InteractiveCell extends BaseCell {
             // Retrieve the underlying model
             const model = thiz.editor.getModel();
             // Set EOL for the model
-            model.setEOL(monaco.editor.EndOfLineSequence.LF);
-        
+            model.setEOL(monaco.editor.EndOfLineSequence.LF);            
+            // Save and restore only on pages that offer the CTM work controls.
+            if (globalThis.ctmWorkConfig?.projectId) {
+                const project = globalThis.ctmWorkConfig?.projectId || 'python-crashcourse';
+                const page = globalThis.ctmWorkConfig?.pageId || location.pathname.split('/').pop();
+                const label = thiz.options.label || `cell-${thiz.id}`;
+                thiz.ctmWorkLabel = label;
+                thiz.ctmWorkKey = `ctm-work-v1:${project}:code:${page}:${label}`;
+                thiz.ctmAutosaveTimer = null;
+                thiz.ctmFlushSave = () => {
+                    if (!thiz.editor) return;
+                    if (thiz.ctmAutosaveTimer !== null) {
+                        clearTimeout(thiz.ctmAutosaveTimer);
+                        thiz.ctmAutosaveTimer = null;
+                    }
+                    try {
+                        localStorage.setItem(thiz.ctmWorkKey, thiz.editor.getValue());
+                        thiz.saveStatus.textContent = '✓ Saved locally';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-saved';
+                    } catch (_err) {
+                        thiz.saveStatus.textContent = 'Not saved: download your work';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-error';
+                    }
+                };
+                try {
+                    const saved = localStorage.getItem(thiz.ctmWorkKey);
+                    if (saved !== null) {
+                        thiz.editor.setValue(saved);
+                        thiz.saveStatus.textContent = '✓ Restored locally';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-saved';
+                    } else {
+                        thiz.ctmFlushSave();
+                    }
+                } catch (_err) {
+                    thiz.saveStatus.textContent = 'Not saved: download your work';
+                    thiz.saveStatus.className = 'qpyodide-save-status is-error';
+                }
+                window.addEventListener('pagehide', () => thiz.ctmFlushSave());
+            } else {
+                thiz.saveStatus.hidden = true;
+            }
+
             // Dynamically modify the height of the editor window if new lines are added.
             let ignoreEvent = false;
             const updateHeight = () => {
@@ -1875,7 +2045,13 @@ class InteractiveCell extends BaseCell {
         
         // Add a click event listener to the copy button
         thiz.resetButton.onclick = function () {
+            if (!thiz.editor) return;
+            if (thiz.ctmWorkKey && thiz.editor.getValue() !== thiz.editor.__qpyodideinitialCode &&
+                !window.confirm('Reset this code cell to its original example? Locally saved edits to this cell will be replaced.')) {
+                return;
+            }
             thiz.editor.setValue(thiz.editor.__qpyodideinitialCode);
+            thiz.ctmFlushSave?.();
         };
     }
 
@@ -1905,9 +2081,12 @@ class InteractiveCell extends BaseCell {
     async runCode(code) {
         
         // Check if we have an execution lock
-        if (this.executeLock) return; 
+        if (this.executionLock) return; 
         
         this.disableInteractiveCells();
+
+        this.runStatus.textContent = "⏳ Running...";
+        this.runStatus.className = "qpyodide-run-status";
 
         // Force wait procedure
         await mainPyodide;
@@ -1921,18 +2100,26 @@ class InteractiveCell extends BaseCell {
 
         console.log("Running code!");
         // Obtain results from the base class
+        let succeeded = true;
         try {
             // Always check to see if the user adds new packages
-            await mainPyodide.loadPackagesFromImports(code);
+        await mainPyodide.loadPackagesFromImports(code);
 
-            // Process result
-            const output = await mainPyodide.runPythonAsync(code);
+        // Start each execution without an earlier Matplotlib figure
+        await mainPyodide.runPythonAsync(`
+        import matplotlib.pyplot as plt
+        plt.close("all")
+        `);
+
+        // Process result
+        const output = await mainPyodide.runPythonAsync(code);
 
             // Add output
             qpyodideAddToOutputArray(output, "stdout");
         } catch (err) {
             // Add error message
             qpyodideAddToOutputArray(err, "stderr");
+            succeeded = false;
             // TODO: There has to be a way to remove the Pyodide portion of the errors... 
         }
 
@@ -1947,7 +2134,7 @@ class InteractiveCell extends BaseCell {
         if (/\S/.test(result)) {
             // Display results as HTML elements to retain output styling
             const div = document.createElement("div");
-            div.innerHTML = result;
+            div.textContent = result;
             pre.appendChild(div);
         } else {
             // If nothing is present, hide the element.
@@ -1970,7 +2157,11 @@ class InteractiveCell extends BaseCell {
 
             this.outputGraphDiv.appendChild(graphFigure);
         }
+        this.runStatus.textContent = succeeded ? "✓ Executed" : "✕ Error";
 
+        this.runStatus.className = succeeded
+            ? "qpyodide-run-status is-success"
+            : "qpyodide-run-status is-error";
         // Re-enable execution
         this.enableInteractiveCells();
     }

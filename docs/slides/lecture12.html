@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>GUI using matplotlib – Python Crashcourse</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -67,15 +73,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5b4ad623e5705c0698d39aec6f10cf02.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -241,6 +247,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   max-height: 400px;
   overflow: scroll;
 }
+
+.qpyodide-run-status {
+    align-self: center;
+    margin-left: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.qpyodide-run-status.is-success {
+    color: #15803d;
+}
+
+.qpyodide-run-status.is-error {
+    color: #b91c1c;
+}
 </style>
 <script type="module">
 // Document level settings ----
@@ -265,7 +286,7 @@ globalThis.qpyodideCustomizedPyodideOptions = {
 }
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"from numpy import *\nfrom matplotlib.pyplot import *\nfrom matplotlib.widgets import Slider, Button\n%matplotlib notebook","id":1,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"fig = figure(figsize = (8,3))\nax = axes([0.1, 0.15, 0.8, 0.7])     # axes for the plot\nax.set_ylim(-5.5, 5.5)\n\nsld_ax = axes([0.2, 0.9, 0.6, 0.05]) # axes for slider\nsld = Slider(sld_ax, 'amp', 0., 5.)\n\nx = linspace(-2*pi, 2*pi, 200)\nlines, = ax.plot(x, sld.val*sin(x))\n\ndef update_amplitude( A ):\n    lines.set_ydata(A*sin(x))\n    \nsld.on_changed(update_amplitude);  # ; to suppress Out[xx]","id":2,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"fig = figure(figsize = (8, 3))      \nsld_ax = axes([0.2, 0.9, 0.6, 0.05])  # axes for slider\nbtn_ax = axes([0.7, 0.8, 0.2, 0.07])  # axes for button\nax = axes([0.1, 0.15, 0.8, 0.6])      # axes for the plot\nsld = Slider(sld_ax, 'amp', 0., 5.)\nbtn = Button(btn_ax, 'Show curve')    \nx = linspace(-2*pi, 2*pi, 200)\nax.set_ylim(-5.5, 5.5)\nlines, = ax.plot(x, sld.val*sin(x))\n\ndef show_curve(event):\n    lines.set_ydata(sld.val*sin(x))  # the amplitude is given by the slider value\n    \nbtn.on_clicked(show_curve);\nshow()","id":3,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def make_sliders(labels, valmaxs):\n    sliders = []\n    for i in range(2):\n        sld_ax = axes([0.05, 0.4+0.1*i, 0.28, 0.03])\n        sld = Slider(sld_ax, labels[i], 0, valmaxs[i])\n        sliders.append(sld)\n    return sliders\n\n\ndef update_curve(val):\n    a, d = sld[0].val, sld[1].val\n    line.set_xdata(cos(a*t)*exp(-d*t))\n    line.set_ydata(sin(t)*exp(-d*t))","id":4,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"fig = figure(figsize=(8, 3))\nsld = make_sliders(['a', 'd'], [2, 0.1])\nfor s in sld: s.on_changed(update_curve)\nax = axes([0.48, 0.1, 0.5, 0.8])\nax.set_xlim([-1, 1])\nax.set_ylim([-1, 1])\nax.set_aspect(1.0)\nt = linspace(0, 14*pi, 500)\na, d = sld[0].val, sld[1].val\nline, = ax.plot(cos(a*t)*exp(-d*t), sin(t)*exp(-d*t))","id":5,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"fig, ax = subplots()\n\ndef my_callback(event):\n    if event.inaxes == ax:\n        x = event.xdata\n        y = event.ydata\n        print(f\"x={x:0.2f}, y={y:0.2f}\")\n\ncid = fig.canvas.mpl_connect('button_press_event', my_callback)","id":6,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"fig, ax = subplots(figsize=(8, 2))\npoints, = ax.plot([], [], 'or')  # line plot of red points\nlines, = ax.plot([], [], '-b')   # line plot for the blue spline\nxlist, ylist = [], []            # lists for storing coordinates\ndef onclick(event):\n    if event.inaxes == ax:\n        if event.button == 1:\n            xlist.append(event.xdata)\n            ylist.append(event.ydata)\n            points.set_xdata(xlist)\n            points.set_ydata(ylist)\n        else:\n            fig.canvas.mpl_disconnect(cid)\n        fig.canvas.draw_idle()\ncid = fig.canvas.mpl_connect('button_press_event', onclick)","id":7,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from scipy.interpolate import splprep, splev","id":8,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"fig, ax = subplots(figsize=(8, 2))\npoints, = ax.plot([], [], 'or')\nlines, = ax.plot([], [], '-b')\nxlist, ylist = [], []\ndef onclick(event):\n    if event.inaxes == ax:\n        if event.button == 1:\n            xlist.append(event.xdata)\n            ylist.append(event.ydata)\n            points.set_xdata(xlist)\n            points.set_ydata(ylist)\n        else:\n            tck, u = splprep([xlist, ylist], s=0)\n            xi, yi = splev(linspace(0, 1, 100), tck)\n            lines.set_xdata(xi)\n            lines.set_ydata(yi)\n            fig.canvas.mpl_disconnect(cid)\n        fig.canvas.draw_idle()\ncid = fig.canvas.mpl_connect('button_press_event', onclick)","id":9,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# you may need an empty line plot\nlines, = ax.plot([], [])  # can be formatted\n\ndef my_callback(event):\n    # you can use:\n    # event.inaxes\n    # event.button\n    # event.xdata , event.ydata\n    fig.canvas.draw_idle()\n    \ncid = fig.canvas.mpl_connect('button_press_event', my_callback)\n\n# to disconnect, use\nfig.canvas.mpl_disconnect(cid)","id":10,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"from numpy import *\nfrom matplotlib.pyplot import *\nfrom matplotlib.widgets import Slider, Button\n\n# Enable mouse events for the browser examples.\nimport sys\nif sys.platform == \"emscripten\":\n    from pyodide.http import pyfetch\n    response = await pyfetch(\"lecture12-browser-support.py\")\n    if not response.ok:\n        raise OSError(f\"Could not load browser support: HTTP {response.status}\")\n    _browser_support = {}\n    exec(await response.string(), _browser_support)\n    _browser_support[\"install_browser_mouse_events\"]()","id":1,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def one_slider():\n    fig = figure(figsize = (8,3))\n    ax = axes([0.1, 0.15, 0.8, 0.7])     # axes for the plot\n    ax.set_ylim(-5.5, 5.5)\n\n    sld_ax = axes([0.2, 0.9, 0.6, 0.05]) # axes for slider\n    sld = Slider(sld_ax, 'amp', 0., 5.)\n\n    x = linspace(-2*pi, 2*pi, 200)\n    lines, = ax.plot(x, sld.val*sin(x))\n\n    def update_amplitude( A ):\n        lines.set_ydata(A*sin(x))\n        fig.canvas.draw_idle()\n        \n    sld.on_changed(update_amplitude);  # ; to suppress Out[xx]\n    fig._ctm_widgets = (sld,)\n    show()\n    return fig\n\none_slider_figure = one_slider()","id":2,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def slider_and_button():\n    fig = figure(figsize = (8, 3))      \n    sld_ax = axes([0.2, 0.9, 0.6, 0.05])  # axes for slider\n    btn_ax = axes([0.7, 0.8, 0.2, 0.07])  # axes for button\n    ax = axes([0.1, 0.15, 0.8, 0.6])      # axes for the plot\n    sld = Slider(sld_ax, 'amp', 0., 5.)\n    btn = Button(btn_ax, 'Show curve')    \n    x = linspace(-2*pi, 2*pi, 200)\n    ax.set_ylim(-5.5, 5.5)\n    lines, = ax.plot(x, sld.val*sin(x))\n\n    def show_curve(event):\n        lines.set_ydata(sld.val*sin(x))  # the amplitude is given by the slider value\n        fig.canvas.draw_idle()\n        \n    btn.on_clicked(show_curve);\n    fig._ctm_widgets = (sld, btn,)\n    show()\n    return fig\n\nslider_and_button_figure = slider_and_button()","id":3,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def make_sliders(labels, valmaxs):\n    sliders = []\n    for i in range(2):\n        sld_ax = axes([0.05, 0.4+0.1*i, 0.28, 0.03])\n        sld = Slider(sld_ax, labels[i], 0, valmaxs[i])\n        sliders.append(sld)\n    return sliders","id":4,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def two_sliders():\n    fig = figure(figsize=(8, 3))\n    sld = make_sliders(['a', 'd'], [2, 0.1])\n    ax = axes([0.48, 0.1, 0.5, 0.8])\n    ax.set_xlim([-1, 1])\n    ax.set_ylim([-1, 1])\n    ax.set_aspect(1.0)\n    t = linspace(0, 14*pi, 500)\n    a, d = sld[0].val, sld[1].val\n    line, = ax.plot(cos(a*t)*exp(-d*t), sin(t)*exp(-d*t))\n\n    def update_curve(val):\n        a, d = sld[0].val, sld[1].val\n        line.set_xdata(cos(a*t)*exp(-d*t))\n        line.set_ydata(sin(t)*exp(-d*t))\n        fig.canvas.draw_idle()\n\n    for s in sld:\n        s.on_changed(update_curve)\n    fig._ctm_widgets = (sld,)\n    show()\n    return fig\n\ntwo_sliders_figure = two_sliders()","id":5,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def click_coordinates():\n    fig, ax = subplots()\n\n    def my_callback(event):\n        if event.inaxes == ax:\n            x = event.xdata\n            y = event.ydata\n            print(f\"x={x:0.2f}, y={y:0.2f}\")\n            ax.set_title(f\"x={x:0.2f}, y={y:0.2f}\")\n            fig.canvas.draw_idle()\n\n    cid = fig.canvas.mpl_connect('button_press_event', my_callback)\n    show()\n    return fig\n\nclick_coordinates_figure = click_coordinates()","id":6,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def click_points():\n    fig, ax = subplots(figsize=(8, 2))\n    points, = ax.plot([], [], 'or')  # line plot of red points\n    lines, = ax.plot([], [], '-b')   # line plot for the blue spline\n    xlist, ylist = [], []            # lists for storing coordinates\n    def onclick(event):\n        if event.inaxes == ax:\n            if event.button == 1:\n                xlist.append(event.xdata)\n                ylist.append(event.ydata)\n                points.set_xdata(xlist)\n                points.set_ydata(ylist)\n            else:\n                fig.canvas.mpl_disconnect(cid)\n            fig.canvas.draw_idle()\n    cid = fig.canvas.mpl_connect('button_press_event', onclick)\n    show()\n    return fig\n\nclick_points_figure = click_points()","id":7,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from scipy.interpolate import splprep, splev","id":8,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def click_spline():\n    fig, ax = subplots(figsize=(8, 2))\n    points, = ax.plot([], [], 'or')\n    lines, = ax.plot([], [], '-b')\n    xlist, ylist = [], []\n    def onclick(event):\n        if event.inaxes == ax:\n            if event.button == 1:\n                if xlist and (event.xdata, event.ydata) == (xlist[-1], ylist[-1]):\n                    return\n                xlist.append(event.xdata)\n                ylist.append(event.ydata)\n                points.set_xdata(xlist)\n                points.set_ydata(ylist)\n            else:\n                if len(xlist) < 4:\n                    ax.set_title(\"Add at least four points before finishing.\")\n                    fig.canvas.draw_idle()\n                    return\n                tck, u = splprep([xlist, ylist], s=0)\n                xi, yi = splev(linspace(0, 1, 100), tck)\n                lines.set_xdata(xi)\n                lines.set_ydata(yi)\n                ax.set_title(\"\")\n                fig.canvas.mpl_disconnect(cid)\n            fig.canvas.draw_idle()\n    cid = fig.canvas.mpl_connect('button_press_event', onclick)\n    show()\n    return fig\n\nclick_spline_figure = click_spline()","id":9,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
 
 
 </script>
@@ -457,7 +478,7 @@ globalThis._qpyodideGetInstance = function() {
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -487,21 +508,21 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/student-work.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Python Crashcourse</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -667,6 +688,7 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -675,7 +697,7 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -688,8 +710,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#revision-interactive-plots" id="toc-revision-interactive-plots" class="nav-link" data-scroll-target="#revision-interactive-plots">Revision: Interactive plots</a>
   <ul class="collapse">
-  <li><a href="#jupyter-notebook" id="toc-jupyter-notebook" class="nav-link" data-scroll-target="#jupyter-notebook">Jupyter Notebook</a></li>
-  <li><a href="#spyder" id="toc-spyder" class="nav-link" data-scroll-target="#spyder">Spyder</a></li>
+  <li><a href="#running-the-interactive-examples" id="toc-running-the-interactive-examples" class="nav-link" data-scroll-target="#running-the-interactive-examples">Running the interactive examples</a></li>
   </ul></li>
   <li><a href="#revision-references-to-figure-and-axes-objects" id="toc-revision-references-to-figure-and-axes-objects" class="nav-link" data-scroll-target="#revision-references-to-figure-and-axes-objects">Revision: References to figure and axes objects</a></li>
   <li><a href="#revision-references-to-line-plot-objects" id="toc-revision-references-to-line-plot-objects" class="nav-link" data-scroll-target="#revision-references-to-line-plot-objects">Revision: References to line plot objects</a></li>
@@ -732,7 +753,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js"></script>
 <script type="module" id="qpyodide-monaco-editor-init">
 
@@ -789,14 +810,10 @@ window.Quarto = {
 <h1>Last lecture</h1>
 <section id="revision-interactive-plots" class="level2">
 <h2 class="anchored" data-anchor-id="revision-interactive-plots">Revision: Interactive plots</h2>
-<section id="jupyter-notebook" class="level3">
-<h3 class="anchored" data-anchor-id="jupyter-notebook">Jupyter Notebook</h3>
-<p>Use</p>
-<p><code>%matplotlib notebook</code></p>
-</section>
-<section id="spyder" class="level3">
-<h3 class="anchored" data-anchor-id="spyder">Spyder</h3>
-<p>In <code>Tools</code> select <code>Preferences</code> and then in the <code>IPython console</code> section on the right side click on the <code>Graphics</code> tab select <code>Automatic</code> as backend.</p>
+<section id="running-the-interactive-examples" class="level3">
+<h3 class="anchored" data-anchor-id="running-the-interactive-examples">Running the interactive examples</h3>
+<p>Use <strong>Run Code</strong> in the Python boxes on this page. They run in the browser using Pyodide, without a local Python installation.</p>
+<p>For an optional local workflow, install Python 3 and Matplotlib and configure an interactive backend appropriate for your editor. The command <code>%matplotlib notebook</code> is specific to Jupyter notebooks; it is not needed on this page.</p>
 </section>
 </section>
 <section id="revision-references-to-figure-and-axes-objects" class="level2">
@@ -840,7 +857,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="making-an-axes-object-for-a-widget">Making an axes object for a widget</h2>
 <p>Use the <code>axes</code> function:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>widget_ax <span class="op">=</span> axes([left, bottom, width, height])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The rectangular region is specified using a relative coordinate system. <img src="http://cmc.education/slides/notebookImages/axesRectangle.svg" class="img-fluid" alt="axesRectangle"></p>
+<p>The rectangular region is specified using a relative coordinate system. <img src="https://cmc.education/slides/notebookImages/axesRectangle.svg" class="img-fluid" alt="axesRectangle"></p>
 </section>
 <section id="the-show-command" class="level2">
 <h2 class="anchored" data-anchor-id="the-show-command">The <code>show()</code> command</h2>
@@ -875,8 +892,9 @@ window.Quarto = {
 <p>Define a callback function and use it as argument for the event handler.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> update_amplitude(val):</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    lines.set_ydata(val<span class="op">*</span>sin(x))</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>sld.on_changed(update_amplitude)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    fig.canvas.draw_idle()</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>sld.on_changed(update_amplitude)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The parameter <code>val</code> holds the value of the slider. You could also use <code>sld.val</code> when setting the ydata.</p>
 <ol type="1">
 <li><p>Note that your callback function only can have one single parameter.</p></li>
@@ -886,6 +904,7 @@ window.Quarto = {
 <section id="example-1-the-full-program" class="level2">
 <h2 class="anchored" data-anchor-id="example-1-the-full-program">Example 1: The full program</h2>
 <p>Make sure all imports have been made:</p>
+<p>For this page, each complete example is enclosed in a function so its callbacks keep using that example’s variables.</p>
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <div id="qpyodide-insertion-location-2"></div>
@@ -946,15 +965,16 @@ window.Quarto = {
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    a, d <span class="op">=</span> sld[<span class="dv">0</span>].val, sld[<span class="dv">1</span>].val</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    line.set_xdata(cos(a<span class="op">*</span>t)<span class="op">*</span>exp(<span class="op">-</span>d<span class="op">*</span>t))</span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    line.set_ydata(sin(t)<span class="op">*</span>exp(<span class="op">-</span>d<span class="op">*</span>t))</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> s <span class="kw">in</span> sld:</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    s.on_changed(update_curve)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    line.figure.canvas.draw_idle()</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> s <span class="kw">in</span> sld:</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    s.on_changed(update_curve)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>If we had many sliders in a list and a callback function depending on the index of a list element, we could use a closure to make a function with only <strong>one</strong> parameter.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> outer(i):</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> inner(val):</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>        <span class="co"># code using i and val</span></span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> inner</span>
 <span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(sld)):</span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    s.on_changed(outer(i))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    sld[i].on_changed(outer(i))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="make-the-axes-for-the-initial-plot" class="level3">
 <h3 class="anchored" data-anchor-id="make-the-axes-for-the-initial-plot">Make the axes for the initial plot</h3>
@@ -995,7 +1015,7 @@ window.Quarto = {
 <span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>cid <span class="op">=</span> fig.canvas.mpl_connect(<span class="st">'button_press_event'</span>, my_callback)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>cid</code> stands for <strong>connection id</strong>. If you want to disconnect your callback use:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>fig.canvas.mpl_disconnect(cid)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>You could also use other mouse events: <code>'button_released_event'</code>, <code>'motion_notify_event'</code>, <code>'scroll_event'</code>.</p>
+<p>You could also use other mouse events: <code>'button_release_event'</code>, <code>'motion_notify_event'</code>, <code>'scroll_event'</code>.</p>
 </section>
 <section id="the-callback-function-cont" class="level2">
 <h2 class="anchored" data-anchor-id="the-callback-function-cont">The callback function (cont)</h2>
@@ -1013,7 +1033,7 @@ window.Quarto = {
 </section>
 <section id="a-simple-example" class="level2">
 <h2 class="anchored" data-anchor-id="a-simple-example">A simple example</h2>
-<p>This code works in Spyder (but not in a notebook):</p>
+<p>Run this example and click inside the plot to display its coordinates. In a separate local Python environment, this requires an interactive Matplotlib backend.</p>
 <div id="qpyodide-insertion-location-6"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
@@ -1022,7 +1042,7 @@ window.Quarto = {
 <p>As long as the user left clicks in the plotting area, a new point will be made.</p>
 <p>The points will be in a line plot that is <strong>an empty line plot</strong> when the program starts.</p>
 <p>When all points have been made, a <strong>spline</strong> will be created from the points.</p>
-<p><img src="http://cmc.education/slides/notebookImages/spline.png" class="img-fluid" alt="spline"> <span style="font-size: 80%">(Image of spline from Wikipedia: https://en.wikipedia.org/wiki/Flat_spline) </span></p>
+<p><img src="https://cmc.education/slides/notebookImages/spline.png" class="img-fluid" alt="spline"> <span style="font-size: 80%">(Image of spline from Wikipedia: https://en.wikipedia.org/wiki/Flat_spline) </span></p>
 <section id="make-two-empty-line-plots-and-lists-for-storing-coordinates" class="level3">
 <h3 class="anchored" data-anchor-id="make-two-empty-line-plots-and-lists-for-storing-coordinates">Make two empty line plots and lists for storing coordinates</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> subplots()</span>
@@ -1064,7 +1084,7 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="making-a-spline-cont">Making a spline (cont)</h3>
 <section id="using-splprep" class="level4">
 <h4 class="anchored" data-anchor-id="using-splprep">Using <code>splprep</code></h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>tck, u <span class="op">=</span> interpolate.splprep([x, y], s<span class="op">=</span><span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>tck, u <span class="op">=</span> splprep([x, y], s<span class="op">=</span><span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>where</p>
 <ul>
 <li><code>tck</code> is a tuple containing the vector of knots, the B-spline coefficients, and the degree of the spline.</li>
@@ -1108,8 +1128,20 @@ window.Quarto = {
 </section>
 <section id="summary---events" class="level2">
 <h2 class="anchored" data-anchor-id="summary---events">Summary - Events</h2>
-<div id="qpyodide-insertion-location-10"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># you may need an empty line plot</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>lines, <span class="op">=</span> ax.plot([], [])  <span class="co"># can be formatted</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> my_callback(event):</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>    <span class="co"># you can use:</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># event.inaxes</span></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>    <span class="co"># event.button</span></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># event.xdata , event.ydata</span></span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>    fig.canvas.draw_idle()</span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>cid <span class="op">=</span> fig.canvas.mpl_connect(<span class="st">'button_press_event'</span>, my_callback)</span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a><span class="co"># to disconnect, use</span></span>
+<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a>fig.canvas.mpl_disconnect(cid)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="rtfm" class="level2">
 <h2 class="anchored" data-anchor-id="rtfm">RTFM</h2>
@@ -1202,7 +1234,8 @@ window.Quarto = {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1211,8 +1244,69 @@ window.Quarto = {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1226,6 +1320,7 @@ window.Quarto = {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1388,44 +1483,54 @@ window.Quarto = {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1524,6 +1629,9 @@ window.Quarto = {
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
 <script type="module">
 /**
@@ -1531,6 +1639,9 @@ window.Quarto = {
  * @param {Object} cellData - JSON object containing code, id, and options.
  * @returns {BaseCell} Instance of the appropriate cell class.
  */
+// All editable cells on the current page; used for saving and exporting work.
+globalThis.ctmInteractiveCells = globalThis.ctmInteractiveCells || [];
+
 globalThis.qpyodideCreateCell = function(cellData) {
     switch (cellData.options.context) {
         case 'interactive':
@@ -1637,6 +1748,7 @@ class InteractiveCell extends BaseCell {
     constructor(cellData) {
         super(cellData);
         this.editor = null;
+        globalThis.ctmInteractiveCells.push(this);
         this.setupElement();
         this.setupMonacoEditor();
     }
@@ -1683,6 +1795,20 @@ class InteractiveCell extends BaseCell {
 
         // Append buttons to the leftButtonsDiv
         leftButtonsDiv.appendChild(runCodeButton);
+        const runStatus = document.createElement("span");
+        runStatus.id = `qpyodide-run-status-${this.id}`;
+        runStatus.className = "qpyodide-run-status";
+        runStatus.setAttribute("role", "status");
+        runStatus.setAttribute("aria-live", "polite");
+        leftButtonsDiv.appendChild(runStatus);
+
+        // Saving feedback is distinct from the existing execution-status marker.
+        const saveStatus = document.createElement('span');
+        saveStatus.id = `qpyodide-save-status-${this.id}`;
+        saveStatus.className = 'qpyodide-save-status';
+        saveStatus.setAttribute('role', 'status');
+        saveStatus.setAttribute('aria-live', 'polite');
+        leftButtonsDiv.appendChild(saveStatus);
 
         // Create Reset button
         var resetButton = document.createElement('button');
@@ -1752,6 +1878,10 @@ class InteractiveCell extends BaseCell {
 
         // Retrieve the previously created document elements
         this.runButton = document.getElementById(`qpyodide-button-run-${this.id}`);
+        this.runStatus = document.getElementById(
+            `qpyodide-run-status-${this.id}`
+        );
+        this.saveStatus = document.getElementById(`qpyodide-save-status-${this.id}`);
         this.resetButton = document.getElementById(`qpyodide-button-reset-${this.id}`);
         this.copyButton = document.getElementById(`qpyodide-button-copy-${this.id}`);
         this.editorDiv = document.getElementById(`qpyodide-editor-${this.id}`);
@@ -1779,6 +1909,16 @@ class InteractiveCell extends BaseCell {
                     readOnly: thiz.options['read-only'] ?? false
                 }
             );
+
+            thiz.editor.onDidChangeModelContent(() => {
+                thiz.runStatus.textContent = "";
+                thiz.runStatus.className = "qpyodide-run-status";
+                if (!thiz.ctmWorkKey || !thiz.ctmFlushSave) return;
+                thiz.saveStatus.textContent = 'Saving…';
+                thiz.saveStatus.className = 'qpyodide-save-status';
+                if (thiz.ctmAutosaveTimer !== null) clearTimeout(thiz.ctmAutosaveTimer);
+                thiz.ctmAutosaveTimer = setTimeout(() => thiz.ctmFlushSave(), 300);
+            });
         
             // Store the official counter ID to be used in keyboard shortcuts
             thiz.editor.__qpyodideCounter = thiz.id;
@@ -1799,8 +1939,48 @@ class InteractiveCell extends BaseCell {
             // Retrieve the underlying model
             const model = thiz.editor.getModel();
             // Set EOL for the model
-            model.setEOL(monaco.editor.EndOfLineSequence.LF);
-        
+            model.setEOL(monaco.editor.EndOfLineSequence.LF);            
+            // Save and restore only on pages that offer the CTM work controls.
+            if (globalThis.ctmWorkConfig?.projectId) {
+                const project = globalThis.ctmWorkConfig?.projectId || 'python-crashcourse';
+                const page = globalThis.ctmWorkConfig?.pageId || location.pathname.split('/').pop();
+                const label = thiz.options.label || `cell-${thiz.id}`;
+                thiz.ctmWorkLabel = label;
+                thiz.ctmWorkKey = `ctm-work-v1:${project}:code:${page}:${label}`;
+                thiz.ctmAutosaveTimer = null;
+                thiz.ctmFlushSave = () => {
+                    if (!thiz.editor) return;
+                    if (thiz.ctmAutosaveTimer !== null) {
+                        clearTimeout(thiz.ctmAutosaveTimer);
+                        thiz.ctmAutosaveTimer = null;
+                    }
+                    try {
+                        localStorage.setItem(thiz.ctmWorkKey, thiz.editor.getValue());
+                        thiz.saveStatus.textContent = '✓ Saved locally';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-saved';
+                    } catch (_err) {
+                        thiz.saveStatus.textContent = 'Not saved: download your work';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-error';
+                    }
+                };
+                try {
+                    const saved = localStorage.getItem(thiz.ctmWorkKey);
+                    if (saved !== null) {
+                        thiz.editor.setValue(saved);
+                        thiz.saveStatus.textContent = '✓ Restored locally';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-saved';
+                    } else {
+                        thiz.ctmFlushSave();
+                    }
+                } catch (_err) {
+                    thiz.saveStatus.textContent = 'Not saved: download your work';
+                    thiz.saveStatus.className = 'qpyodide-save-status is-error';
+                }
+                window.addEventListener('pagehide', () => thiz.ctmFlushSave());
+            } else {
+                thiz.saveStatus.hidden = true;
+            }
+
             // Dynamically modify the height of the editor window if new lines are added.
             let ignoreEvent = false;
             const updateHeight = () => {
@@ -1902,7 +2082,13 @@ class InteractiveCell extends BaseCell {
         
         // Add a click event listener to the copy button
         thiz.resetButton.onclick = function () {
+            if (!thiz.editor) return;
+            if (thiz.ctmWorkKey && thiz.editor.getValue() !== thiz.editor.__qpyodideinitialCode &&
+                !window.confirm('Reset this code cell to its original example? Locally saved edits to this cell will be replaced.')) {
+                return;
+            }
             thiz.editor.setValue(thiz.editor.__qpyodideinitialCode);
+            thiz.ctmFlushSave?.();
         };
     }
 
@@ -1932,9 +2118,12 @@ class InteractiveCell extends BaseCell {
     async runCode(code) {
         
         // Check if we have an execution lock
-        if (this.executeLock) return; 
+        if (this.executionLock) return; 
         
         this.disableInteractiveCells();
+
+        this.runStatus.textContent = "⏳ Running...";
+        this.runStatus.className = "qpyodide-run-status";
 
         // Force wait procedure
         await mainPyodide;
@@ -1948,18 +2137,26 @@ class InteractiveCell extends BaseCell {
 
         console.log("Running code!");
         // Obtain results from the base class
+        let succeeded = true;
         try {
             // Always check to see if the user adds new packages
-            await mainPyodide.loadPackagesFromImports(code);
+        await mainPyodide.loadPackagesFromImports(code);
 
-            // Process result
-            const output = await mainPyodide.runPythonAsync(code);
+        // Start each execution without an earlier Matplotlib figure
+        await mainPyodide.runPythonAsync(`
+        import matplotlib.pyplot as plt
+        plt.close("all")
+        `);
+
+        // Process result
+        const output = await mainPyodide.runPythonAsync(code);
 
             // Add output
             qpyodideAddToOutputArray(output, "stdout");
         } catch (err) {
             // Add error message
             qpyodideAddToOutputArray(err, "stderr");
+            succeeded = false;
             // TODO: There has to be a way to remove the Pyodide portion of the errors... 
         }
 
@@ -1974,7 +2171,7 @@ class InteractiveCell extends BaseCell {
         if (/\S/.test(result)) {
             // Display results as HTML elements to retain output styling
             const div = document.createElement("div");
-            div.innerHTML = result;
+            div.textContent = result;
             pre.appendChild(div);
         } else {
             // If nothing is present, hide the element.
@@ -1997,7 +2194,11 @@ class InteractiveCell extends BaseCell {
 
             this.outputGraphDiv.appendChild(graphFigure);
         }
+        this.runStatus.textContent = succeeded ? "✓ Executed" : "✕ Error";
 
+        this.runStatus.className = succeeded
+            ? "qpyodide-run-status is-success"
+            : "qpyodide-run-status is-error";
         // Re-enable execution
         this.enableInteractiveCells();
     }

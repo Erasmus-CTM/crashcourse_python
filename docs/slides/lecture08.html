@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Computational Programming with Python – Python Crashcourse</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -67,15 +73,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5b4ad623e5705c0698d39aec6f10cf02.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -241,6 +247,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   max-height: 400px;
   overflow: scroll;
 }
+
+.qpyodide-run-status {
+    align-self: center;
+    margin-left: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.qpyodide-run-status.is-success {
+    color: #15803d;
+}
+
+.qpyodide-run-status.is-error {
+    color: #b91c1c;
+}
 </style>
 <script type="module">
 // Document level settings ----
@@ -265,7 +286,7 @@ globalThis.qpyodideCustomizedPyodideOptions = {
 }
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"name = input(\"Enter your name:\")\nprint(f\"Hello {name}!\")","id":1,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"answer = input(\"Enter a non-zero float:\")\nnr = float(answer)\nprint(f\"1/{nr} = {1/nr}\")","id":2,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"answer = input(\"Enter a non-zero float:\")\ntry:\n    nr = float(answer)\n    print(f\"1/{nr} = {1/nr}\")\nexcept ValueError:\n    print(\"That wasn't a FLOAT!\")\nexcept ZeroDivisionError:    \n    print(\"That wasn't NON ZERO!\")","id":3,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# an infinite loop\nwhile True:\n    try:\n        answer = input(\"Enter a non-zero float:\")\n        nr = float(answer)\n        result = 1/nr          # we could also break here\n    except ValueError:\n        print(\"That wasn't a FLOAT!\")\n    except ZeroDivisionError:\n        print(\"That wasn't NON ZERO!\")\n    else:\n        print(\"It worked!\")\n        break\n        # no exceptions were raised\n\nprint(f\"1/{nr} = {1/nr}\")","id":4,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def reciprocal(nr):\n    return 1/nr        # ZeroDivisionError may be raised here\n\ndef get_input():\n    nr = float(input(\"Enter a non-zero float:\"))\n    result = reciprocal(nr)  \n    print(result)\n\ntry:\n    get_input()\nexcept Exception:    # Most exceptions are caught here  \n    print(\"Something went wrong.\")","id":5,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def fixpoint_iter(f, x0, maxit = 100, tol = 1e-6):\n    x = x0\n    for i in range(maxit):\n        fx = f(x)\n        if abs(x - fx) < tol:\n            break\n        x = fx\n    else:\n        print(f\"It didn't converge in {maxit} iterations.\")\n    return x, i # here x and i will not be meaningful \n\nfp, numit = fixpoint_iter(lambda x: 1/(1+x) , 1, maxit = 10) \nprint(fp) # not the correct fixpoint within given tolerance","id":6,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def fixpoint_iter(f, x0, maxit = 100, tol = 1e-6):\n    oldx = x0\n    for i in range(maxit):\n        x = f(oldx)\n        if abs(x - oldx) < tol:\n            break\n        oldx = x\n    else:\n        raise Exception(f\"It didn't converge in {maxit} iterations.\")\n    return x, i\n\nfp, numit = fixpoint_iter(lambda x: 1/(1+x) , 1, maxit = 10) \nprint(fp) # not the correct fixpoint within given tolerance","id":7,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"for it in [10, 100, 1000, 10000 ]:\n    try:\n        fp, numit = fixpoint_iter(lambda x: 1/(1+x) , 1, maxit = it) \n    except Exception:\n        print(f\"{it} iterations were not enough.\")\n    else:\n        print(f\"Converged to {fp} in {numit} iterations.\")\n        break","id":8,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from numpy import *\nfrom matplotlib.pyplot import *\n%matplotlib inline\n\nx = linspace(-5, 5, )\nplot(x, (lambda x: 3*x**2-5)(x))  #an anonymous function as argument \ngrid()","id":9,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def bisect(f, a, b, tol = 1e-8):\n    for i in range(100):\n        mid = (a+b)/2\n        if abs(b-a) < tol:\n            return [a, b], mid\n        if f(a)*f(mid) < 0:\n            b = mid\n        else:\n            a = mid\n        \n\ni, m = bisect(lambda x: 3*x**2-5, -2, 0)\nprint(m)  # not a root\nres = 3*m**2 -5 \nprint(res)","id":10,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def bisect(f, a, b, tol = 1e-8):\n    if f(a)*f(b) >= 0:\n        raise ValueError(\"Incorrect interval.\")\n    for i in range(100):\n        mid = (a+b)/2\n        if abs(b-a) < tol:\n            return [a, b], mid\n        if f(a)*f(mid) < 0:\n            b = mid\n        else:\n            a = mid\n    raise Exception(\"No root found.\")","id":11,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"A = array([[1, 2, 3], [4, 5, 6]])\nprint(type(A))\n\ninit_shape = A.shape     # data\nprint(f\"initial shape: {init_shape}\")\n\nA = A.reshape( (2,3) )    # method called with argument\nprint(A)\n\nA = A.flatten()          # method called without argument\nprint(A)","id":12,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"my_list = [1 ,2 ,3 ,4 , - 1 ]\n# my_list.\n# my_list.<tab> # show a list of all related methods ( in ipython only )\n\nmy_list.sort () # is such a method\nprint(my_list)\nmy_list.reverse () # .. another method\nprint(my_list)\n# my_list.","id":13,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"class Nix:\n    pass\n\na = Nix()\n\nif isinstance(a, Nix):\n    print(\"Indeed it belongs to the new class Nix.\")","id":14,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from numpy import *\nfrom matplotlib.pyplot import *\n\nx = linspace(-2.*pi, 2*pi, 200)\n#plot(x, sin(x))","id":15,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import numpy as np \nimport matplotlib.pyplot as plt\n\nx = np.linspace(-2.*np.pi, 2.*np.pi, 200)\n# plt.plot(x, np.sin(x))","id":16,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from numpy import sin, linspace, pi\nfrom matplotlib.pyplot import plot\n\nx = linspace(-2.*pi, 2*pi, 200)\nplot(x, sin(x))","id":17,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"class RationalNumber:\n    def __init__(self, numerator, denominator):  # Three parameters!\n        self.numerator = numerator\n        self.denominator = denominator\n        \nq = RationalNumber(5, 2)                         # Two arguments!\n\nprint(type(q))\nprint(q.numerator)\nprint(q.denominator)","id":18,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# %%script python --no-raise-error\nclass RationalNumber:\n    def __init__(self, numerator, denominator):\n        if not isinstance(numerator, int) or not isinstance(denominator, int):\n            raise TypeError(\"numerator and denominator must be integers.\")\n        self.numerator = numerator\n        self.denominator = denominator\n        \nq = RationalNumber(5, 2)  # Raises a TypeError","id":19,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"class RationalNumber:\n    def __init__(self, numerator, denominator):  # assuming correct type\n        self.numerator = numerator\n        self.denominator = denominator\n    \n    def convert2float(self):    # One parameter\n        return float(self.numerator)/float(self.denominator)\n    \n\nq = RationalNumber(5, 2)  # Two arguments\na = q.convert2float()     # Zero arguments\nprint(a)","id":20,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"float1 = q.convert2float() \nfloat2 = RationalNumber.convert2float(q) # q is self here, the instance\n\nprint(RationalNumber.convert2float)\nprint(q.convert2float)\n\nprint(float1)\nprint(float2)","id":21,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"class RationalNumber:\n    def __init__(self, numerator, denominator): \n        self.numerator = numerator\n        self.denominator = denominator\n    \n    def convert2float(self):\n        return self.numerator/self.denominator\n    \n    def add(self, other):\n        p1, q1 = self.numerator, self.denominator\n        if isinstance(other, RationalNumber):\n            p2, q2 = other.numerator, other.denominator\n        elif isinstance(other, int):\n            p2, q2 = other, 1\n        else:\n            raise TypeError(\"Wrong type!\")\n        return RationalNumber(p1*q2 + p2*q1, q1*q2)\n        \np = RationalNumber(1, 2)\nq = RationalNumber(1, 3)\n\n# Calling add takes this form\np_plus_q = p.add(q)    # addition using dot notation \nprint(f\"{p_plus_q.numerator}/{p_plus_q.denominator}\")","id":22,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"class RationalNumber:\n    def __init__(self, numerator, denominator): \n        self.numerator = numerator\n        self.denominator = denominator\n    \n    def convert2float(self):\n        return self.numerator/self.denominator\n    \n    def __add__(self, other):  # assuming other is a RationalNumber\n        p1, q1 = self.numerator, self.denominator\n        p2, q2 = other.numerator, other.denominator\n        return RationalNumber(p1*q2 + p2*q1, q1*q2)\n    \np = RationalNumber(1, 2)\nq = RationalNumber(1, 3)\nz = RationalNumber(3, 7)\n\n#p_plus_q = p + q           # Here we add by using +\np_plus_q = p + q + z\nprint(f\"{p_plus_q.numerator}/{p_plus_q.denominator}\")","id":23,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"class RationalNumber:\n    def __init__(self, numerator, denominator): \n        self.numerator = numerator\n        self.denominator = denominator\n    \n    def __add__(self, other):  # assuming other is a RationalNumber\n        p1, q1 = self.numerator, self.denominator\n        p2, q2 = other.numerator, other.denominator\n        return RationalNumber(p1*q2 + p2*q1, q1*q2)\n    \n    #def __repr__(self):\n    #    return f\"{self.numerator}/{self.denominator}\"\n    def __str__(self):\n        return f\"{self.numerator}/{self.denominator}\"\n    \np = RationalNumber(5, 2)\nprint(p)","id":24,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"class RationalNumber:\n    def __init__(self, numerator, denominator): \n        self.numerator = numerator\n        self.denominator = denominator\n        \n    def __add__(self, other):\n        p1, q1 = self.numerator, self.denominator\n        if isinstance(other, RationalNumber):\n            p2, q2 = other.numerator, other.denominator\n        elif isinstance(other, int):\n            p2, q2 = other, 1\n        else:\n            raise TypeError('Wrong type!')\n        return RationalNumber(p1*q2 + p2*q1, q1*q2)","id":25,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"class RationalNumber:\n    def __init__(self, numerator, denominator): \n        self.numerator = numerator\n        self.denominator = denominator\n    \n    def __add__(self, other):\n        p1, q1 = self.numerator, self.denominator\n        if isinstance(other, RationalNumber):\n            p2, q2 = other.numerator, other.denominator\n        elif isinstance(other, int):\n            p2, q2 = other, 1\n        else:\n            raise TypeError(\"Wrong type!\")\n        return RationalNumber(p1*q2 + p2*q1, q1*q2)\n    \n    def __radd__(self, other): # other + self\n        return self + other\n    \n    def __repr__(self):\n        return f\"{self.numerator}/{self.denominator}\"\n    \nrational = RationalNumber(2, 5)\ninteger = 2\n\nprint(rational + integer)  # rational.__add__(integer) is called\nprint(integer  + rational) # integer.__add__(rational) is first attempted, \n# then rational.__radd__(integer) is called","id":26,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"class RationalNumber :\n    def __init__(self, numerator, denominator): \n        self.numerator = numerator\n        self.denominator = denominator     \n    def _gcd(self, a, b ):\n        # Computes the greatest common divisor\n        if b == 0:\n            return a\n        else:\n            return self._gcd (b , a % b ) \n    def shorten ( self ) :                  \n        factor = self._gcd ( self.numerator, self.denominator )\n        self.numerator = self.numerator // factor\n        self.denominator = self.denominator // factor\n        \n    def __repr__(self):\n        return f\"{self.numerator}/{self.denominator}\"\n    \nq =  RationalNumber(10, 20)\n                           \nprint(q)\nq.shorten()\n\nprint(q)","id":27,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from numpy import *\nfrom matplotlib.pyplot import *\nimport scipy.misc\n%matplotlib inline\n\nM = scipy.datasets.face().copy()  # must make a copy to change it\nM[:, :, 0] = 255  # maximize red for each pixel\n\nimshow(M)","id":28,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import scipy\n\nM = scipy.datasets.face().copy()\n\nrows, columns, channels = M.shape\n\n# print(f\"rows = {rows}, cols={columns}\")\nfor row in range(rows):\n    # print(f\"Working on row {row}\")\n    for col in range(columns):\n        # print(f\"Working on row,col {row},{col}\")\n        M[row, col, 0] = 255\n        \n#M[:, :, 0] = 255      \nprint(f\"The red-color-assignment is made {rows*columns} times.\")\n\nimshow(M)","id":29,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import time\n\nprint(f\"The epoch is: {time.gmtime(0)}\")\n\nstart = time.time()\nprint(f\"It has been {time.time()} seconds since the epoch.\")\n\na = 3\n\nprint(f\"It has been {time.time() - start} seconds since the epoch.\")","id":30,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import scipy \nimport time\n\nM = scipy.datasets.face().copy()\n\nrows, columns, channels = M.shape \n\n\nprint(f\"Time elapsed: {time.time() - start}\")\n\nimshow(M)","id":31,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import time\nimport scipy\nM = scipy.datasets.face().copy()\n\nstarttime = time.time() # store time at start point   \n# TODO:  set red component to 255 \nM[:, :, 0] = 255\nprint(f\"(Slicing) Time used: {time.time()-starttime} seconds.\")\n\nstarttime = time.time() # store time at start point \nfor i in range(M.shape[0]):\n    for k in range(M.shape[1]):\n        M[i, k, 0] = 255\nprint(f\"(For loop) Time used: {time.time()-starttime} seconds.\")    \n\nstarttime = time.time() # store time at start point \nfor i in range(M.shape[0]):\n    for k in range(M.shape[1]):\n        M[i][k][0] = 255\nprint(f\"(For loop, wrong access) Time used: {time.time()-starttime} seconds.\")","id":32,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import time\nimport scipy.misc\nM = scipy.datasets.face().copy()\n\nstarttime = time.time() # store time at start point   \n\n# TODO:  \nM[:, :, 0] = 255\nprint(f\"Using slices took {time.time()-starttime} seconds.\")\n\nrows, columns, channels = M.shape\n\nstarttime = time.time()\nfor row in range(rows):\n    for col in range(columns):\n        M[row, col, 0] = 255\n        # Don't do this M[row][col][0] = 255\nprint(f\"Using for loops took {time.time()-starttime} seconds.\")","id":33,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"name = input(\"Enter your name:\")\nprint(f\"Hello {name}!\")","id":1,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"answer = input(\"Enter a non-zero float:\")\nnr = float(answer)\nprint(f\"1/{nr} = {1/nr}\")","id":2,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"answer = input(\"Enter a non-zero float:\")\ntry:\n    nr = float(answer)\n    print(f\"1/{nr} = {1/nr}\")\nexcept ValueError:\n    print(\"That wasn't a FLOAT!\")\nexcept ZeroDivisionError:    \n    print(\"That wasn't NON ZERO!\")","id":3,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# an infinite loop\nwhile True:\n    try:\n        answer = input(\"Enter a non-zero float:\")\n        nr = float(answer)\n        result = 1/nr          # we could also break here\n    except ValueError:\n        print(\"That wasn't a FLOAT!\")\n    except ZeroDivisionError:\n        print(\"That wasn't NON ZERO!\")\n    else:\n        print(\"It worked!\")\n        break\n        # no exceptions were raised\n\nprint(f\"1/{nr} = {1/nr}\")","id":4,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def reciprocal(nr):\n    return 1/nr        # ZeroDivisionError may be raised here\n\ndef get_input():\n    nr = float(input(\"Enter a non-zero float:\"))\n    result = reciprocal(nr)  \n    print(result)\n\ntry:\n    get_input()\nexcept Exception:    # Most exceptions are caught here  \n    print(\"Something went wrong.\")","id":5,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def fixpoint_iter(f, x0, maxit = 100, tol = 1e-6):\n    x = x0\n    for i in range(maxit):\n        fx = f(x)\n        if abs(x - fx) < tol:\n            break\n        x = fx\n    else:\n        print(f\"It didn't converge in {maxit} iterations.\")\n    return x, i # here x and i will not be meaningful \n\nfp, numit = fixpoint_iter(lambda x: 1/(1+x) , 1, maxit = 10) \nprint(fp) # not the correct fixpoint within given tolerance","id":6,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def fixpoint_iter(f, x0, maxit = 100, tol = 1e-6):\n    oldx = x0\n    for i in range(maxit):\n        x = f(oldx)\n        if abs(x - oldx) < tol:\n            break\n        oldx = x\n    else:\n        raise Exception(f\"It didn't converge in {maxit} iterations.\")\n    return x, i\n\nfp, numit = fixpoint_iter(lambda x: 1/(1+x) , 1, maxit = 10) \nprint(fp) # not the correct fixpoint within given tolerance","id":7,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"for it in [10, 100, 1000, 10000 ]:\n    try:\n        fp, numit = fixpoint_iter(lambda x: 1/(1+x) , 1, maxit = it) \n    except Exception:\n        print(f\"{it} iterations were not enough.\")\n    else:\n        print(f\"Converged to {fp} in {numit} iterations.\")\n        break","id":8,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from numpy import *\nfrom matplotlib.pyplot import *\n\nx = linspace(-5, 5, )\nplot(x, (lambda x: 3*x**2-5)(x))  #an anonymous function as argument \ngrid()","id":9,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def bisect(f, a, b, tol = 1e-8):\n    for i in range(100):\n        mid = (a+b)/2\n        if abs(b-a) < tol:\n            return [a, b], mid\n        if f(a)*f(mid) < 0:\n            b = mid\n        else:\n            a = mid\n        \n\ni, m = bisect(lambda x: 3*x**2-5, -2, 0)\nprint(m)  # not a root\nres = 3*m**2 -5 \nprint(res)","id":10,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"def bisect(f, a, b, tol = 1e-8):\n    if f(a)*f(b) >= 0:\n        raise ValueError(\"Incorrect interval.\")\n    for i in range(100):\n        mid = (a+b)/2\n        if abs(b-a) < tol:\n            return [a, b], mid\n        if f(a)*f(mid) < 0:\n            b = mid\n        else:\n            a = mid\n    raise Exception(\"No root found.\")","id":11,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"A = array([[1, 2, 3], [4, 5, 6]])\nprint(type(A))\n\ninit_shape = A.shape     # data\nprint(f\"initial shape: {init_shape}\")\n\nA = A.reshape( (2,3) )    # method called with argument\nprint(A)\n\nA = A.flatten()          # method called without argument\nprint(A)","id":12,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"my_list = [1 ,2 ,3 ,4 , - 1 ]\n# my_list.\n# my_list.<tab> # show a list of all related methods ( in ipython only )\n\nmy_list.sort () # is such a method\nprint(my_list)\nmy_list.reverse () # .. another method\nprint(my_list)\n# my_list.","id":13,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"class Nix:\n    pass\n\na = Nix()\n\nif isinstance(a, Nix):\n    print(\"Indeed it belongs to the new class Nix.\")","id":14,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from numpy import *\nfrom matplotlib.pyplot import *\n\nx = linspace(-2.*pi, 2*pi, 200)\n#plot(x, sin(x))","id":15,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import numpy as np \nimport matplotlib.pyplot as plt\n\nx = np.linspace(-2.*np.pi, 2.*np.pi, 200)\n# plt.plot(x, np.sin(x))","id":16,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from numpy import sin, linspace, pi\nfrom matplotlib.pyplot import plot\n\nx = linspace(-2.*pi, 2*pi, 200)\nplot(x, sin(x))","id":17,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"class RationalNumber:\n    def __init__(self, numerator, denominator):  # Three parameters!\n        self.numerator = numerator\n        self.denominator = denominator\n        \nq = RationalNumber(5, 2)                         # Two arguments!\n\nprint(type(q))\nprint(q.numerator)\nprint(q.denominator)","id":18,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# %%script python --no-raise-error\nclass RationalNumber:\n    def __init__(self, numerator, denominator):\n        if not isinstance(numerator, int) or not isinstance(denominator, int):\n            raise TypeError(\"numerator and denominator must be integers.\")\n        self.numerator = numerator\n        self.denominator = denominator\n        \nq = RationalNumber(5, 2)  # Both arguments are integers","id":19,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"class RationalNumber:\n    def __init__(self, numerator, denominator):  # assuming correct type\n        self.numerator = numerator\n        self.denominator = denominator\n    \n    def convert2float(self):    # One parameter\n        return float(self.numerator)/float(self.denominator)\n    \n\nq = RationalNumber(5, 2)  # Two arguments\na = q.convert2float()     # Zero arguments\nprint(a)","id":20,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"float1 = q.convert2float() \nfloat2 = RationalNumber.convert2float(q) # q is self here, the instance\n\nprint(RationalNumber.convert2float)\nprint(q.convert2float)\n\nprint(float1)\nprint(float2)","id":21,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"class RationalNumber:\n    def __init__(self, numerator, denominator): \n        self.numerator = numerator\n        self.denominator = denominator\n    \n    def convert2float(self):\n        return self.numerator/self.denominator\n    \n    def add(self, other):\n        p1, q1 = self.numerator, self.denominator\n        if isinstance(other, RationalNumber):\n            p2, q2 = other.numerator, other.denominator\n        elif isinstance(other, int):\n            p2, q2 = other, 1\n        else:\n            raise TypeError(\"Wrong type!\")\n        return RationalNumber(p1*q2 + p2*q1, q1*q2)\n        \np = RationalNumber(1, 2)\nq = RationalNumber(1, 3)\n\n# Calling add takes this form\np_plus_q = p.add(q)    # addition using dot notation \nprint(f\"{p_plus_q.numerator}/{p_plus_q.denominator}\")","id":22,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"class RationalNumber:\n    def __init__(self, numerator, denominator): \n        self.numerator = numerator\n        self.denominator = denominator\n    \n    def convert2float(self):\n        return self.numerator/self.denominator\n    \n    def __add__(self, other):  # assuming other is a RationalNumber\n        p1, q1 = self.numerator, self.denominator\n        p2, q2 = other.numerator, other.denominator\n        return RationalNumber(p1*q2 + p2*q1, q1*q2)\n    \np = RationalNumber(1, 2)\nq = RationalNumber(1, 3)\nz = RationalNumber(3, 7)\n\n#p_plus_q = p + q           # Here we add by using +\np_plus_q = p + q + z\nprint(f\"{p_plus_q.numerator}/{p_plus_q.denominator}\")","id":23,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"class RationalNumber:\n    def __init__(self, numerator, denominator): \n        self.numerator = numerator\n        self.denominator = denominator\n    \n    def __add__(self, other):  # assuming other is a RationalNumber\n        p1, q1 = self.numerator, self.denominator\n        p2, q2 = other.numerator, other.denominator\n        return RationalNumber(p1*q2 + p2*q1, q1*q2)\n    \n    #def __repr__(self):\n    #    return f\"{self.numerator}/{self.denominator}\"\n    def __str__(self):\n        return f\"{self.numerator}/{self.denominator}\"\n    \np = RationalNumber(5, 2)\nprint(p)","id":24,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"class RationalNumber:\n    def __init__(self, numerator, denominator): \n        self.numerator = numerator\n        self.denominator = denominator\n        \n    def __add__(self, other):\n        p1, q1 = self.numerator, self.denominator\n        if isinstance(other, RationalNumber):\n            p2, q2 = other.numerator, other.denominator\n        elif isinstance(other, int):\n            p2, q2 = other, 1\n        else:\n            raise TypeError('Wrong type!')\n        return RationalNumber(p1*q2 + p2*q1, q1*q2)","id":25,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"class RationalNumber:\n    def __init__(self, numerator, denominator): \n        self.numerator = numerator\n        self.denominator = denominator\n    \n    def __add__(self, other):\n        p1, q1 = self.numerator, self.denominator\n        if isinstance(other, RationalNumber):\n            p2, q2 = other.numerator, other.denominator\n        elif isinstance(other, int):\n            p2, q2 = other, 1\n        else:\n            raise TypeError(\"Wrong type!\")\n        return RationalNumber(p1*q2 + p2*q1, q1*q2)\n    \n    def __radd__(self, other): # other + self\n        return self + other\n    \n    def __repr__(self):\n        return f\"{self.numerator}/{self.denominator}\"\n    \nrational = RationalNumber(2, 5)\ninteger = 2\n\nprint(rational + integer)  # rational.__add__(integer) is called\nprint(integer  + rational) # integer.__add__(rational) is first attempted, \n# then rational.__radd__(integer) is called","id":26,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"class RationalNumber :\n    def __init__(self, numerator, denominator): \n        self.numerator = numerator\n        self.denominator = denominator     \n    def _gcd(self, a, b ):\n        # Computes the greatest common divisor\n        if b == 0:\n            return a\n        else:\n            return self._gcd (b , a % b ) \n    def shorten ( self ) :                  \n        factor = self._gcd ( self.numerator, self.denominator )\n        self.numerator = self.numerator // factor\n        self.denominator = self.denominator // factor\n        \n    def __repr__(self):\n        return f\"{self.numerator}/{self.denominator}\"\n    \nq =  RationalNumber(10, 20)\n                           \nprint(q)\nq.shorten()\n\nprint(q)","id":27,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"from numpy import *\nfrom matplotlib.pyplot import *\nimport io\nfrom pathlib import Path\nimport numpy as np\n\n# Load the bundled SciPy image into the browser's Python session.\nif Path(\"face.npy\").exists():\n    _face_rgb = np.load(\"face.npy\", allow_pickle=False)\nelse:\n    from pyodide.http import pyfetch\n    _face_response = await pyfetch(\"face.npy\")\n    if not _face_response.ok:\n        raise OSError(f\"Could not load face.npy: HTTP {_face_response.status}\")\n    _face_rgb = np.load(io.BytesIO(await _face_response.bytes()), allow_pickle=False)\n\ndef face(gray=False):\n    image = _face_rgb.copy()\n    if gray:\n        image = (0.21*image[:, :, 0] + 0.71*image[:, :, 1]\n                 + 0.07*image[:, :, 2]).astype(np.uint8)\n    return image\n\nM = face().copy()  # must make a copy to change it\nM[:, :, 0] = 255  # maximize red for each pixel\n\nimshow(M)","id":28,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"M = face().copy()\n\nrows, columns, channels = M.shape\n\n# print(f\"rows = {rows}, cols={columns}\")\nfor row in range(rows):\n    # print(f\"Working on row {row}\")\n    for col in range(columns):\n        # print(f\"Working on row,col {row},{col}\")\n        M[row, col, 0] = 255\n        \n#M[:, :, 0] = 255      \nprint(f\"The red-color-assignment is made {rows*columns} times.\")\n\nimshow(M)","id":29,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import time\n\nprint(f\"The epoch is: {time.gmtime(0)}\")\n\nstart = time.time()\nprint(f\"It has been {time.time()} seconds since the epoch.\")\n\na = 3\n\nprint(f\"It has been {time.time() - start} seconds since the epoch.\")","id":30,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import time\n\nM = face().copy()\n\nrows, columns, channels = M.shape \n\nstart = time.time()\n# TODO: set the red component to 255.\n\nprint(f\"Time elapsed: {time.time() - start}\")\n\nimshow(M)","id":31,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import time\nM = face().copy()\n\nstarttime = time.time() # store time at start point   \n# TODO:  set red component to 255 \nM[:, :, 0] = 255\nprint(f\"(Slicing) Time used: {time.time()-starttime} seconds.\")\n\nstarttime = time.time() # store time at start point \nfor i in range(M.shape[0]):\n    for k in range(M.shape[1]):\n        M[i, k, 0] = 255\nprint(f\"(For loop) Time used: {time.time()-starttime} seconds.\")    \n\nstarttime = time.time() # store time at start point \nfor i in range(M.shape[0]):\n    for k in range(M.shape[1]):\n        M[i][k][0] = 255\nprint(f\"(For loop, wrong access) Time used: {time.time()-starttime} seconds.\")","id":32,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import time\nM = face().copy()\n\nstarttime = time.time() # store time at start point   \n\n# TODO:  \nM[:, :, 0] = 255\nprint(f\"Using slices took {time.time()-starttime} seconds.\")\n\nrows, columns, channels = M.shape\n\nstarttime = time.time()\nfor row in range(rows):\n    for col in range(columns):\n        M[row, col, 0] = 255\n        # Don't do this M[row][col][0] = 255\nprint(f\"Using for loops took {time.time()-starttime} seconds.\")","id":33,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
 
 
 </script>
@@ -457,7 +478,7 @@ globalThis._qpyodideGetInstance = function() {
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -487,21 +508,21 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/student-work.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Python Crashcourse</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -667,6 +688,7 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -675,7 +697,7 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -747,7 +769,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js"></script>
 <script type="module" id="qpyodide-monaco-editor-init">
 
@@ -948,26 +970,33 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="inheritance-and-class-hierarchies">Inheritance and class hierarchies</h2>
 <p><em>Child classes</em> can <em>inherit</em> data and methods from <em>parent classes</em>.</p>
 <p>Example: Hierarchy of <strong>some</strong> built-in exceptions classes:</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="exceptions.png" class="img-fluid figure-img"></p>
-<figcaption>exceptions</figcaption>
-</figure>
-</div>
+<p>Selected built-in exceptions (simplified hierarchy):</p>
+<pre class="text"><code>BaseException
+├── SystemExit
+├── KeyboardInterrupt
+└── Exception
+    ├── ArithmeticError
+    │   └── ZeroDivisionError
+    ├── LookupError
+    │   ├── IndexError
+    │   └── KeyError
+    ├── TypeError
+    └── ValueError</code></pre>
+<p>For the full hierarchy, see the <a href="https://docs.python.org/3/library/exceptions.html">Python documentation on built-in exceptions</a>.</p>
 </section>
 <section id="naming-conventions" class="level2">
 <h2 class="anchored" data-anchor-id="naming-conventions">Naming conventions</h2>
 <p>See <a href="https://www.python.org/dev/peps/pep-0008/">PEP 8 ‐ Style Guide for Python Code</a> for details. Function and variable names should be lowercase, words separated by underscore.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>my_special_variable <span class="op">=</span> <span class="dv">1</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> my_special_function():</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Or <em>CapitalizedWords</em> with initial lowercase character</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>mySpecialVariable <span class="op">=</span> <span class="dv">1</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mySpecialFunction():</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>my_special_variable <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> my_special_function():</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Or <em>CapitalizedWords</em> with initial lowercase character</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>mySpecialVariable <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mySpecialFunction():</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Class names should use <em>CamelCase</em>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> MySpecialClass:</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> MySpecialClass:</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="qpyodide-insertion-location-15"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <div id="qpyodide-insertion-location-16"></div>
@@ -985,7 +1014,7 @@ window.Quarto = {
 <section id="init__-and-self" class="level2">
 <h2 class="anchored" data-anchor-id="init__-and-self"><code>__init__</code> and <code>self</code></h2>
 <p>What happens when</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> RationalNumber(<span class="dv">5</span>, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> RationalNumber(<span class="dv">5</span>, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>is executed?</p>
 <ul>
 <li>a new object with name <code>q</code> is created</li>
@@ -1110,10 +1139,10 @@ window.Quarto = {
 <section id="special-methods-representation" class="level2">
 <h2 class="anchored" data-anchor-id="special-methods-representation">Special methods: Representation</h2>
 <p>Instead of using:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> RationalNumber(<span class="dv">5</span>, <span class="dv">2</span>)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>p<span class="sc">.</span>numerator<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span>p<span class="sc">.</span>denominator<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> RationalNumber(<span class="dv">5</span>, <span class="dv">2</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>p<span class="sc">.</span>numerator<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span>p<span class="sc">.</span>denominator<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>we should be able to just use:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="special-methods-representation-cont" class="level2">
 <h2 class="anchored" data-anchor-id="special-methods-representation-cont">Special methods: Representation (cont)</h2>
@@ -1260,7 +1289,8 @@ window.Quarto = {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1269,8 +1299,69 @@ window.Quarto = {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1284,6 +1375,7 @@ window.Quarto = {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1446,44 +1538,54 @@ window.Quarto = {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1582,6 +1684,9 @@ window.Quarto = {
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
 <script type="module">
 /**
@@ -1589,6 +1694,9 @@ window.Quarto = {
  * @param {Object} cellData - JSON object containing code, id, and options.
  * @returns {BaseCell} Instance of the appropriate cell class.
  */
+// All editable cells on the current page; used for saving and exporting work.
+globalThis.ctmInteractiveCells = globalThis.ctmInteractiveCells || [];
+
 globalThis.qpyodideCreateCell = function(cellData) {
     switch (cellData.options.context) {
         case 'interactive':
@@ -1695,6 +1803,7 @@ class InteractiveCell extends BaseCell {
     constructor(cellData) {
         super(cellData);
         this.editor = null;
+        globalThis.ctmInteractiveCells.push(this);
         this.setupElement();
         this.setupMonacoEditor();
     }
@@ -1741,6 +1850,20 @@ class InteractiveCell extends BaseCell {
 
         // Append buttons to the leftButtonsDiv
         leftButtonsDiv.appendChild(runCodeButton);
+        const runStatus = document.createElement("span");
+        runStatus.id = `qpyodide-run-status-${this.id}`;
+        runStatus.className = "qpyodide-run-status";
+        runStatus.setAttribute("role", "status");
+        runStatus.setAttribute("aria-live", "polite");
+        leftButtonsDiv.appendChild(runStatus);
+
+        // Saving feedback is distinct from the existing execution-status marker.
+        const saveStatus = document.createElement('span');
+        saveStatus.id = `qpyodide-save-status-${this.id}`;
+        saveStatus.className = 'qpyodide-save-status';
+        saveStatus.setAttribute('role', 'status');
+        saveStatus.setAttribute('aria-live', 'polite');
+        leftButtonsDiv.appendChild(saveStatus);
 
         // Create Reset button
         var resetButton = document.createElement('button');
@@ -1810,6 +1933,10 @@ class InteractiveCell extends BaseCell {
 
         // Retrieve the previously created document elements
         this.runButton = document.getElementById(`qpyodide-button-run-${this.id}`);
+        this.runStatus = document.getElementById(
+            `qpyodide-run-status-${this.id}`
+        );
+        this.saveStatus = document.getElementById(`qpyodide-save-status-${this.id}`);
         this.resetButton = document.getElementById(`qpyodide-button-reset-${this.id}`);
         this.copyButton = document.getElementById(`qpyodide-button-copy-${this.id}`);
         this.editorDiv = document.getElementById(`qpyodide-editor-${this.id}`);
@@ -1837,6 +1964,16 @@ class InteractiveCell extends BaseCell {
                     readOnly: thiz.options['read-only'] ?? false
                 }
             );
+
+            thiz.editor.onDidChangeModelContent(() => {
+                thiz.runStatus.textContent = "";
+                thiz.runStatus.className = "qpyodide-run-status";
+                if (!thiz.ctmWorkKey || !thiz.ctmFlushSave) return;
+                thiz.saveStatus.textContent = 'Saving…';
+                thiz.saveStatus.className = 'qpyodide-save-status';
+                if (thiz.ctmAutosaveTimer !== null) clearTimeout(thiz.ctmAutosaveTimer);
+                thiz.ctmAutosaveTimer = setTimeout(() => thiz.ctmFlushSave(), 300);
+            });
         
             // Store the official counter ID to be used in keyboard shortcuts
             thiz.editor.__qpyodideCounter = thiz.id;
@@ -1857,8 +1994,48 @@ class InteractiveCell extends BaseCell {
             // Retrieve the underlying model
             const model = thiz.editor.getModel();
             // Set EOL for the model
-            model.setEOL(monaco.editor.EndOfLineSequence.LF);
-        
+            model.setEOL(monaco.editor.EndOfLineSequence.LF);            
+            // Save and restore only on pages that offer the CTM work controls.
+            if (globalThis.ctmWorkConfig?.projectId) {
+                const project = globalThis.ctmWorkConfig?.projectId || 'python-crashcourse';
+                const page = globalThis.ctmWorkConfig?.pageId || location.pathname.split('/').pop();
+                const label = thiz.options.label || `cell-${thiz.id}`;
+                thiz.ctmWorkLabel = label;
+                thiz.ctmWorkKey = `ctm-work-v1:${project}:code:${page}:${label}`;
+                thiz.ctmAutosaveTimer = null;
+                thiz.ctmFlushSave = () => {
+                    if (!thiz.editor) return;
+                    if (thiz.ctmAutosaveTimer !== null) {
+                        clearTimeout(thiz.ctmAutosaveTimer);
+                        thiz.ctmAutosaveTimer = null;
+                    }
+                    try {
+                        localStorage.setItem(thiz.ctmWorkKey, thiz.editor.getValue());
+                        thiz.saveStatus.textContent = '✓ Saved locally';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-saved';
+                    } catch (_err) {
+                        thiz.saveStatus.textContent = 'Not saved: download your work';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-error';
+                    }
+                };
+                try {
+                    const saved = localStorage.getItem(thiz.ctmWorkKey);
+                    if (saved !== null) {
+                        thiz.editor.setValue(saved);
+                        thiz.saveStatus.textContent = '✓ Restored locally';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-saved';
+                    } else {
+                        thiz.ctmFlushSave();
+                    }
+                } catch (_err) {
+                    thiz.saveStatus.textContent = 'Not saved: download your work';
+                    thiz.saveStatus.className = 'qpyodide-save-status is-error';
+                }
+                window.addEventListener('pagehide', () => thiz.ctmFlushSave());
+            } else {
+                thiz.saveStatus.hidden = true;
+            }
+
             // Dynamically modify the height of the editor window if new lines are added.
             let ignoreEvent = false;
             const updateHeight = () => {
@@ -1960,7 +2137,13 @@ class InteractiveCell extends BaseCell {
         
         // Add a click event listener to the copy button
         thiz.resetButton.onclick = function () {
+            if (!thiz.editor) return;
+            if (thiz.ctmWorkKey && thiz.editor.getValue() !== thiz.editor.__qpyodideinitialCode &&
+                !window.confirm('Reset this code cell to its original example? Locally saved edits to this cell will be replaced.')) {
+                return;
+            }
             thiz.editor.setValue(thiz.editor.__qpyodideinitialCode);
+            thiz.ctmFlushSave?.();
         };
     }
 
@@ -1990,9 +2173,12 @@ class InteractiveCell extends BaseCell {
     async runCode(code) {
         
         // Check if we have an execution lock
-        if (this.executeLock) return; 
+        if (this.executionLock) return; 
         
         this.disableInteractiveCells();
+
+        this.runStatus.textContent = "⏳ Running...";
+        this.runStatus.className = "qpyodide-run-status";
 
         // Force wait procedure
         await mainPyodide;
@@ -2006,18 +2192,26 @@ class InteractiveCell extends BaseCell {
 
         console.log("Running code!");
         // Obtain results from the base class
+        let succeeded = true;
         try {
             // Always check to see if the user adds new packages
-            await mainPyodide.loadPackagesFromImports(code);
+        await mainPyodide.loadPackagesFromImports(code);
 
-            // Process result
-            const output = await mainPyodide.runPythonAsync(code);
+        // Start each execution without an earlier Matplotlib figure
+        await mainPyodide.runPythonAsync(`
+        import matplotlib.pyplot as plt
+        plt.close("all")
+        `);
+
+        // Process result
+        const output = await mainPyodide.runPythonAsync(code);
 
             // Add output
             qpyodideAddToOutputArray(output, "stdout");
         } catch (err) {
             // Add error message
             qpyodideAddToOutputArray(err, "stderr");
+            succeeded = false;
             // TODO: There has to be a way to remove the Pyodide portion of the errors... 
         }
 
@@ -2032,7 +2226,7 @@ class InteractiveCell extends BaseCell {
         if (/\S/.test(result)) {
             // Display results as HTML elements to retain output styling
             const div = document.createElement("div");
-            div.innerHTML = result;
+            div.textContent = result;
             pre.appendChild(div);
         } else {
             // If nothing is present, hide the element.
@@ -2055,7 +2249,11 @@ class InteractiveCell extends BaseCell {
 
             this.outputGraphDiv.appendChild(graphFigure);
         }
+        this.runStatus.textContent = succeeded ? "✓ Executed" : "✕ Error";
 
+        this.runStatus.className = succeeded
+            ? "qpyodide-run-status is-success"
+            : "qpyodide-run-status is-error";
         // Re-enable execution
         this.enableInteractiveCells();
     }
