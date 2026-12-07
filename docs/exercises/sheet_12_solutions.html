@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Sheet Twelve Solutions – Python Crashcourse</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -32,15 +38,15 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5b4ad623e5705c0698d39aec6f10cf02.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -206,6 +212,21 @@ ul.task-list li input[type="checkbox"] {
   max-height: 400px;
   overflow: scroll;
 }
+
+.qpyodide-run-status {
+    align-self: center;
+    margin-left: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.qpyodide-run-status.is-success {
+    color: #15803d;
+}
+
+.qpyodide-run-status.is-error {
+    color: #b91c1c;
+}
 </style>
 <script type="module">
 // Document level settings ----
@@ -230,7 +251,7 @@ globalThis.qpyodideCustomizedPyodideOptions = {
 }
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"\nimport matplotlib.pyplot as plt\nimport numpy as np\n\nnp.random.seed(69)  # Fixing random state for reproducibility.\n\n# create some data to use for the plot\ndt = 0.001\nt = np.arange(0.0, 10.0, dt)\nr = np.exp(-t[:1000] / 0.05)  # impulse response\nx = np.random.randn(len(t))\ns = np.convolve(x, r)[:len(x)] * dt  # colored noise\n\nfig, main_ax = plt.subplots()\nmain_ax.plot(t, s)\nmain_ax.set_xlim(0, 1)\nmain_ax.set_ylim(1.1 * np.min(s), 2 * np.max(s))\nmain_ax.set_xlabel('time (s)')\nmain_ax.set_ylabel('current (nA)')\nmain_ax.set_title('Gaussian colored noise')\n\n# this is an inset Axes over the main Axes\nright_inset_ax = fig.add_axes([.65, .6, .2, .2], facecolor='k')\nright_inset_ax.hist(s, 400, density=True)\nright_inset_ax.set(title='Probability', xticks=[], yticks=[])\n\n# this is another inset Axes over the main Axes\nleft_inset_ax = fig.add_axes([.2, .6, .2, .2], facecolor='k')\nleft_inset_ax.plot(t[:len(r)], r)\nleft_inset_ax.set(title='Impulse response', xlim=(0, .2), xticks=[], yticks=[])\n\nplt.show()","id":1,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# TODO: obtain and run a 3D plotting example from the book.","id":2,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\ndef taylor_sin(x, x0, omega):\n    \"\"\"Second degree Taylor polynomial of sin(omega x) about x0.\"\"\"\n    f0 = np.sin(omega * x0)\n    f1 = omega * np.cos(omega * x0)\n    f2 = -omega**2 * np.sin(omega * x0)\n    dx = x - x0\n    return f0 + f1 * dx + 0.5 * f2 * dx**2\n\nx0 = 0.5\nomega = 2.0\n\nx = np.linspace(0.0, 2.0 * np.pi, 400)\ny = np.sin(omega * x)\nyt = taylor_sin(x, x0, omega)\n\nfig, ax = plt.subplots()\nax.plot(x, y, label=\"sin(omega x)\", linewidth=2)\nax.plot(x, yt, label=\"Taylor polynomial\", linestyle=\"--\")\nax.legend()\nplt.show()","id":3,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# Interactive plot does not work in this environment, \n# copy the code to your local machine to run it.\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.widgets import Slider\n\ndef taylor_sin(x, x0, omega):\n    f0 = np.sin(omega * x0)\n    f1 = omega * np.cos(omega * x0)\n    f2 = -omega**2 * np.sin(omega * x0)\n    dx = x - x0\n    return f0 + f1 * dx + 0.5 * f2 * dx**2\n\nx = np.linspace(0.0, 2.0 * np.pi, 400)\nx0_init = 0.5\nomega_init = 2.0\n\nfig, ax = plt.subplots()\nfig.subplots_adjust(bottom=0.25)\n\nline_f, = ax.plot(x, np.sin(omega_init * x), label=\"sin(omega x)\", linewidth=2)\nline_t, = ax.plot(x, taylor_sin(x, x0_init, omega_init), label=\"Taylor\", linestyle=\"--\")\nax.legend()\nax.set_xlabel(\"x\")\nax.set_ylabel(\"y\")\n\nax_x0 = fig.add_axes([0.2, 0.1, 0.65, 0.03])\nax_omega = fig.add_axes([0.2, 0.05, 0.65, 0.03])\n\nslider_x0 = Slider(ax_x0, \"x0\", 0.0, 2.0 * np.pi, valinit=x0_init)\nslider_omega = Slider(ax_omega, \"omega\", 0.1, 6.0, valinit=omega_init)\n\ndef update(_):\n    x0 = slider_x0.val\n    omega = slider_omega.val\n    line_f.set_ydata(np.sin(omega * x))\n    line_t.set_ydata(taylor_sin(x, x0, omega))\n    fig.canvas.draw_idle()\n\nslider_x0.on_changed(update)\nslider_omega.on_changed(update)\n\nplt.show()","id":4,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"\nimport matplotlib.pyplot as plt\nimport numpy as np\n\nnp.random.seed(69)  # Fixing random state for reproducibility.\n\n# create some data to use for the plot\ndt = 0.001\nt = np.arange(0.0, 10.0, dt)\nr = np.exp(-t[:1000] / 0.05)  # impulse response\nx = np.random.randn(len(t))\ns = np.convolve(x, r)[:len(x)] * dt  # colored noise\n\nfig, main_ax = plt.subplots()\nmain_ax.plot(t, s)\nmain_ax.set_xlim(0, 1)\nmain_ax.set_ylim(1.1 * np.min(s), 2 * np.max(s))\nmain_ax.set_xlabel('time (s)')\nmain_ax.set_ylabel('current (nA)')\nmain_ax.set_title('Gaussian colored noise')\n\n# this is an inset Axes over the main Axes\nright_inset_ax = fig.add_axes([.65, .6, .2, .2], facecolor='k')\nright_inset_ax.hist(s, 400, density=True)\nright_inset_ax.set(title='Probability', xticks=[], yticks=[])\n\n# this is another inset Axes over the main Axes\nleft_inset_ax = fig.add_axes([.2, .6, .2, .2], facecolor='k')\nleft_inset_ax.plot(t[:len(r)], r)\nleft_inset_ax.set(title='Impulse response', xlim=(0, .2), xticks=[], yticks=[])\n\nplt.show()","id":1,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nx = np.linspace(-3.0, 3.0, 80)\ny = np.linspace(-3.0, 3.0, 80)\nX, Y = np.meshgrid(x, y)\nZ = np.sin(np.sqrt(X**2 + Y**2))\n\nfig = plt.figure()\nax = fig.add_subplot(111, projection=\"3d\")\nsurface = ax.plot_surface(X, Y, Z, cmap=\"viridis\")\nax.set(xlabel=\"x\", ylabel=\"y\", zlabel=\"z\", title=\"z = sin(sqrt(x² + y²))\")\nfig.colorbar(surface, ax=ax, shrink=0.6, label=\"z\")\nplt.show()","id":2,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\ndef taylor_sin(x, x0, omega):\n    \"\"\"Second degree Taylor polynomial of sin(omega x) about x0.\"\"\"\n    f0 = np.sin(omega * x0)\n    f1 = omega * np.cos(omega * x0)\n    f2 = -omega**2 * np.sin(omega * x0)\n    dx = x - x0\n    return f0 + f1 * dx + 0.5 * f2 * dx**2\n\nx0 = 0.5\nomega = 2.0\n\nx = np.linspace(0.0, 2.0 * np.pi, 400)\ny = np.sin(omega * x)\nyt = taylor_sin(x, x0, omega)\n\nfig, ax = plt.subplots()\nax.plot(x, y, label=\"sin(omega x)\", linewidth=2)\nax.plot(x, yt, label=\"Taylor polynomial\", linestyle=\"--\")\nax.set(xlabel=\"x\", ylabel=\"y\", xlim=(0.0, 2.0 * np.pi),\n       title=f\"Second-degree Taylor polynomial: x0={x0:g}, omega={omega:g}\")\nax.plot([x0], [np.sin(omega * x0)], \"o\", label=\"Expansion point\")\nax.legend()\nplt.show()","id":3,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.widgets import Slider\n\n# Enable mouse and touch events for the browser plotting backend.\nimport sys\nif sys.platform == \"emscripten\":\n    from pyodide.http import pyfetch\n    response = await pyfetch(\"../slides/lecture12-browser-support.py\")\n    if not response.ok:\n        raise OSError(f\"Could not load browser support: HTTP {response.status}\")\n    browser_support = {}\n    exec(await response.string(), browser_support)\n    browser_support[\"install_browser_mouse_events\"]()\n\ndef taylor_demo():\n    def taylor_sin(x, x0, omega):\n        f0 = np.sin(omega * x0)\n        f1 = omega * np.cos(omega * x0)\n        f2 = -omega**2 * np.sin(omega * x0)\n        dx = x - x0\n        return f0 + f1 * dx + 0.5 * f2 * dx**2\n\n    x = np.linspace(0.0, 2.0 * np.pi, 400)\n    x0_init = 0.5\n    omega_init = 2.0\n\n    fig, ax = plt.subplots()\n    fig.subplots_adjust(bottom=0.25)\n    line_f, = ax.plot(x, np.sin(omega_init * x), label=\"sin(omega x)\", linewidth=2)\n    line_t, = ax.plot(x, taylor_sin(x, x0_init, omega_init),\n                     label=\"Second-degree Taylor polynomial\", linestyle=\"--\")\n    point, = ax.plot([x0_init], [np.sin(omega_init * x0_init)], \"o\",\n                    label=\"Expansion point\")\n    ax.legend()\n    ax.set(xlabel=\"x\", ylabel=\"y\", xlim=(0.0, 2.0 * np.pi))\n\n    ax_x0 = fig.add_axes([0.2, 0.1, 0.65, 0.03])\n    ax_omega = fig.add_axes([0.2, 0.05, 0.65, 0.03])\n    slider_x0 = Slider(ax_x0, \"x0\", 0.0, 2.0 * np.pi, valinit=x0_init)\n    slider_omega = Slider(ax_omega, \"omega\", 0.0, 6.0, valinit=omega_init)\n\n    def update(_):\n        x0 = slider_x0.val\n        omega = slider_omega.val\n        line_f.set_ydata(np.sin(omega * x))\n        line_t.set_ydata(taylor_sin(x, x0, omega))\n        point.set_data([x0], [np.sin(omega * x0)])\n        ax.set_title(f\"Second-degree Taylor polynomial: x0={x0:.2f}, omega={omega:.2f}\")\n        ax.relim()\n        ax.autoscale_view(scalex=False, scaley=True)\n        fig.canvas.draw_idle()\n\n    slider_x0.on_changed(update)\n    slider_omega.on_changed(update)\n    # Keep the widgets alive while this figure is displayed.\n    fig._ctm_widgets = (slider_x0, slider_omega)\n    update(None)\n    plt.show()\n    return fig\n\nfig = taylor_demo()","id":4,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
 
 
 </script>
@@ -423,21 +444,21 @@ globalThis._qpyodideGetInstance = function() {
 
 
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/student-work.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Python Crashcourse</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -474,10 +495,6 @@ globalThis._qpyodideGetInstance = function() {
         <li>
     <a class="dropdown-item" href="../appendix/appendix_a6.html">
  <span class="dropdown-text">A.6 Answers</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../appendix/appendix_all.html">
- <span class="dropdown-text">A.All Combined</span></a>
   </li>  
     </ul>
   </li>
@@ -603,6 +620,7 @@ globalThis._qpyodideGetInstance = function() {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -611,7 +629,7 @@ globalThis._qpyodideGetInstance = function() {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -623,7 +641,7 @@ globalThis._qpyodideGetInstance = function() {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js"></script>
 <script type="module" id="qpyodide-monaco-editor-init">
 
@@ -662,8 +680,10 @@ globalThis._qpyodideGetInstance = function() {
 </section>
 <section id="task-2" class="level3">
 <h3 class="anchored" data-anchor-id="task-2">Task 2</h3>
+<p>The original task asks you to choose a 3D example from Chapter 6 of the book; there is no single prescribed answer. The book example is not included here. This independent surface-plot example is available for comparison with your chosen book example and the Matplotlib gallery.</p>
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>Both this example and a typical book surface plot create a grid, evaluate a function on it, and plot the resulting surface. The plotted function, view angle, colour map, and choice of surface or wireframe can differ.</p>
 </section>
 <section id="task-3" class="level3">
 <h3 class="anchored" data-anchor-id="task-3">Task 3</h3>
@@ -672,6 +692,7 @@ globalThis._qpyodideGetInstance = function() {
 </section>
 <section id="task-4" class="level3">
 <h3 class="anchored" data-anchor-id="task-4">Task 4</h3>
+<p>The two sliders change the expansion point and frequency. The axes rescale so the updated Taylor polynomial remains visible.</p>
 <div id="qpyodide-insertion-location-4"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <nav class="bottom-page-nav" aria-label="Page navigation">
@@ -760,7 +781,8 @@ globalThis._qpyodideGetInstance = function() {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -769,8 +791,69 @@ globalThis._qpyodideGetInstance = function() {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -784,6 +867,7 @@ globalThis._qpyodideGetInstance = function() {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -946,44 +1030,54 @@ globalThis._qpyodideGetInstance = function() {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1082,8 +1176,13 @@ globalThis._qpyodideGetInstance = function() {
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
 <script type="module">
+globalThis.ctmInteractiveCells = globalThis.ctmInteractiveCells || [];
+
 /**
  * Factory function to create different types of cells based on options.
  * @param {Object} cellData - JSON object containing code, id, and options.
@@ -1197,6 +1296,7 @@ class InteractiveCell extends BaseCell {
         this.editor = null;
         this.setupElement();
         this.setupMonacoEditor();
+        globalThis.ctmInteractiveCells.push(this);
     }
 
     /**
@@ -1241,6 +1341,18 @@ class InteractiveCell extends BaseCell {
 
         // Append buttons to the leftButtonsDiv
         leftButtonsDiv.appendChild(runCodeButton);
+        const runStatus = document.createElement("span");
+        runStatus.id = `qpyodide-run-status-${this.id}`;
+        runStatus.className = "qpyodide-run-status";
+        runStatus.setAttribute("role", "status");
+        runStatus.setAttribute("aria-live", "polite");
+        leftButtonsDiv.appendChild(runStatus);
+        const saveStatus = document.createElement('span');
+        saveStatus.id = `qpyodide-save-status-${this.id}`;
+        saveStatus.className = 'qpyodide-save-status';
+        saveStatus.setAttribute('role', 'status');
+        saveStatus.setAttribute('aria-live', 'polite');
+        leftButtonsDiv.appendChild(saveStatus);
 
         // Create Reset button
         var resetButton = document.createElement('button');
@@ -1310,6 +1422,10 @@ class InteractiveCell extends BaseCell {
 
         // Retrieve the previously created document elements
         this.runButton = document.getElementById(`qpyodide-button-run-${this.id}`);
+        this.runStatus = document.getElementById(
+            `qpyodide-run-status-${this.id}`
+        );
+        this.saveStatus = document.getElementById(`qpyodide-save-status-${this.id}`);
         this.resetButton = document.getElementById(`qpyodide-button-reset-${this.id}`);
         this.copyButton = document.getElementById(`qpyodide-button-copy-${this.id}`);
         this.editorDiv = document.getElementById(`qpyodide-editor-${this.id}`);
@@ -1334,9 +1450,14 @@ class InteractiveCell extends BaseCell {
                     fontSize: '17.5pt',              // Bootstrap is 1 rem
                     renderLineHighlight: "none",     // Disable current line highlighting
                     hideCursorInOverviewRuler: true,  // Remove cursor indictor in right hand side scroll bar
-                    readOnly: thiz.options['read-only'] ?? false
+                    readOnly: thiz.options['read-only'] === true || thiz.options['read-only'] === 'true'
                 }
             );
+
+            thiz.editor.onDidChangeModelContent(() => {
+                thiz.runStatus.textContent = "";
+                thiz.runStatus.className = "qpyodide-run-status";
+            });
         
             // Store the official counter ID to be used in keyboard shortcuts
             thiz.editor.__qpyodideCounter = thiz.id;
@@ -1358,6 +1479,53 @@ class InteractiveCell extends BaseCell {
             const model = thiz.editor.getModel();
             // Set EOL for the model
             model.setEOL(monaco.editor.EndOfLineSequence.LF);
+
+            // Saving is opt-in: other course pages retain their existing behaviour.
+            const workConfig = globalThis.ctmWorkConfig;
+            if (workConfig?.projectId && workConfig?.pageId) {
+                const label = thiz.options.label || `cell-${thiz.id}`;
+                thiz.ctmWorkKey = `ctm-work-v1:${workConfig.projectId}:code:${workConfig.pageId}:${label}`;
+                thiz.ctmAutosaveTimer = null;
+                thiz.ctmFlushSave = () => {
+                    if (!thiz.editor) return;
+                    if (thiz.ctmAutosaveTimer !== null) {
+                        clearTimeout(thiz.ctmAutosaveTimer);
+                        thiz.ctmAutosaveTimer = null;
+                    }
+                    try {
+                        localStorage.setItem(thiz.ctmWorkKey, thiz.editor.getValue());
+                        thiz.saveStatus.textContent = '✓ Saved locally';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-saved';
+                    } catch (_error) {
+                        thiz.saveStatus.textContent = 'Not saved: download your work';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-error';
+                    }
+                };
+                try {
+                    const saved = localStorage.getItem(thiz.ctmWorkKey);
+                    if (saved !== null) {
+                        thiz.editor.setValue(saved);
+                        thiz.saveStatus.textContent = '✓ Restored locally';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-saved';
+                    } else {
+                        thiz.ctmFlushSave();
+                    }
+                } catch (_error) {
+                    thiz.saveStatus.textContent = 'Not saved: download your work';
+                    thiz.saveStatus.className = 'qpyodide-save-status is-error';
+                }
+                // Attach after restoring, so restoration does not masquerade as editing.
+                thiz.editor.onDidChangeModelContent(() => {
+                    thiz.saveStatus.textContent = 'Saving…';
+                    thiz.saveStatus.className = 'qpyodide-save-status';
+                    if (thiz.ctmAutosaveTimer !== null) clearTimeout(thiz.ctmAutosaveTimer);
+                    thiz.ctmAutosaveTimer = setTimeout(thiz.ctmFlushSave, 300);
+                });
+                window.addEventListener('pagehide', thiz.ctmFlushSave);
+                document.addEventListener('visibilitychange', () => {
+                    if (document.visibilityState === 'hidden') thiz.ctmFlushSave();
+                });
+            }
         
             // Dynamically modify the height of the editor window if new lines are added.
             let ignoreEvent = false;
@@ -1460,7 +1628,9 @@ class InteractiveCell extends BaseCell {
         
         // Add a click event listener to the copy button
         thiz.resetButton.onclick = function () {
+            if (thiz.ctmFlushSave && !window.confirm('Reset this code box? This replaces its locally saved work with the original code.')) return;
             thiz.editor.setValue(thiz.editor.__qpyodideinitialCode);
+            if (thiz.ctmFlushSave) thiz.ctmFlushSave();
         };
     }
 
@@ -1490,9 +1660,12 @@ class InteractiveCell extends BaseCell {
     async runCode(code) {
         
         // Check if we have an execution lock
-        if (this.executeLock) return; 
+        if (this.executionLock) return; 
         
         this.disableInteractiveCells();
+
+        this.runStatus.textContent = "⏳ Running...";
+        this.runStatus.className = "qpyodide-run-status";
 
         // Force wait procedure
         await mainPyodide;
@@ -1506,18 +1679,26 @@ class InteractiveCell extends BaseCell {
 
         console.log("Running code!");
         // Obtain results from the base class
+        let succeeded = true;
         try {
             // Always check to see if the user adds new packages
-            await mainPyodide.loadPackagesFromImports(code);
+        await mainPyodide.loadPackagesFromImports(code);
 
-            // Process result
-            const output = await mainPyodide.runPythonAsync(code);
+        // Start each execution without an earlier Matplotlib figure
+        await mainPyodide.runPythonAsync(`
+        import matplotlib.pyplot as plt
+        plt.close("all")
+        `);
+
+        // Process result
+        const output = await mainPyodide.runPythonAsync(code);
 
             // Add output
             qpyodideAddToOutputArray(output, "stdout");
         } catch (err) {
             // Add error message
             qpyodideAddToOutputArray(err, "stderr");
+            succeeded = false;
             // TODO: There has to be a way to remove the Pyodide portion of the errors... 
         }
 
@@ -1532,7 +1713,7 @@ class InteractiveCell extends BaseCell {
         if (/\S/.test(result)) {
             // Display results as HTML elements to retain output styling
             const div = document.createElement("div");
-            div.innerHTML = result;
+            div.textContent = result;
             pre.appendChild(div);
         } else {
             // If nothing is present, hide the element.
@@ -1555,7 +1736,11 @@ class InteractiveCell extends BaseCell {
 
             this.outputGraphDiv.appendChild(graphFigure);
         }
+        this.runStatus.textContent = succeeded ? "✓ Executed" : "✕ Error";
 
+        this.runStatus.className = succeeded
+            ? "qpyodide-run-status is-success"
+            : "qpyodide-run-status is-error";
         // Re-enable execution
         this.enableInteractiveCells();
     }

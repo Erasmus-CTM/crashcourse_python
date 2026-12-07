@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>A.1 Introduction – Python Crashcourse</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -67,15 +73,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5b4ad623e5705c0698d39aec6f10cf02.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -241,6 +247,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   max-height: 400px;
   overflow: scroll;
 }
+
+.qpyodide-run-status {
+    align-self: center;
+    margin-left: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.qpyodide-run-status.is-success {
+    color: #15803d;
+}
+
+.qpyodide-run-status.is-error {
+    color: #b91c1c;
+}
 </style>
 <script type="module">
 // Document level settings ----
@@ -265,7 +286,7 @@ globalThis.qpyodideCustomizedPyodideOptions = {
 }
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"print(\"Hello world\")\nprint(\"2+2=\", 2 + 2)","id":1,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 2\nb = 4\nc = a + b\nprint(\"a+b=\", c)","id":2,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 2\nb = 4\nc = a + b\na = 10\nprint(\"a+b=\", c)","id":3,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 7\nb = 3\n\nprint(\"a + b =\", a + b)\nprint(\"a * b =\", a * b)\nprint(\"a - b =\", a - b)\nprint(\"a - -b =\", a - -b)\nprint(\"a / b =\", a / b)\nprint(\"a // b =\", a // b)\nprint(\"a % b =\", a % b)","id":4,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"ponies = 2\ncookies = 4\npony_Cookie32 = ponies + cookies\nprint(pony_Cookie32)","id":5,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 2; b = 4  # Two commands on the same line.\nc = (a + b) - 3  # Here we use soft parentheses.\n\nprint(c)","id":6,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 2\nb = 4\n6 = a + b\nprint(a + b)","id":7,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 2\nb = 4\na = a + b\nprint(a)","id":8,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 2\nb = 4\na = b\nprint(b)","id":9,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 2\nb = 4\nc = a + b\nprint(c)","id":10,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 2; b = 4; a = a + b\n\nprint(b)","id":11,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"Ponies = 2\nCookies = 4\nRainbows = ponies + cookies\nprint(rainbows)","id":12,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 1\na = a + 1/2\na = a + 1/4\na = a + 1/8\na = a + 1/16\n\nprint(a)","id":13,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 1\na = 1/(1 + a)\na = 1/(1 + a)\na = 1/(1 + a)\na = 1/(1 + a)\n\nprint(a)","id":14,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 0\nprint(a)\na = 1\nprint(a)\na = 2\nprint(a)\na = 3\nprint(a)\nprint(\"the end!\")","id":15,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"for n in range(0, 4):\n    a = n\n    print(a)\nprint(\"the end!\")","id":16,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"for n in range(0, 4):\n    print(n)\nprint(\"mississippi\")\nprint(\"hello\")","id":17,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"for n in range(0, 4):\n    print(n)\n    print(\"mississippi\")\nprint(\"hello\")","id":18,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# (a) Rebuild the sum 1 + 1/2 + 1/4 + 1/8 + 1/16 using a for-loop.\na = 1\n\n# TODO: update a inside a for-loop\n\nprint(\"Result for (a):\", a)","id":19,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# (b) Rebuild the repeated fraction using a for-loop.\na = 1\n\n# TODO: update a inside a for-loop\n\nprint(\"Result for (b):\", a)","id":20,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 2  # Here we store the value 2 as an integer.\nprint(type(a))  # Prints: <class 'int'>","id":21,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"b = 3/2\nc = 4/2\n\nprint(\"type(b) =\", type(b))\nprint(\"type(c) =\", type(c))","id":22,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = [0, 1, 2, 3, 4, 5]  # list of integers\nb = [\"cheese\", 88]  # list of a string and an ice cream\n\nprint(a)       # prints the entire list\nprint(a[0])    # prints 1st entry\nprint(a[3])    # prints 4th entry\nprint(a[-1])   # prints last entry\nprint(a[-2])   # prints second to last entry\n\nprint(\"len(a) =\", len(a))  # length of the list\nprint(\"sum(a) =\", sum(a))  # sum of entries\nprint(\"max(a) =\", max(a))  # largest entry\nprint(\"min(a) =\", min(a))  # smallest entry\n\na.append(\"oi\")  # add entry \"oi\" to the end of the list\na.pop(3)  # delete the 4th entry in the list\n\nc = a + b  # concatenation\nd = b * 2  # repetition\n\ne = a[2:5]    # slice: entries 2, 3, 4\nf = a[2:]     # slice from index 2 to the end\ng = a[:5]     # slice from start to index 4\nh = a[1:4:2]  # every second entry between indices 1 and 3\n\nprint(\"c =\", c)\nprint(\"d =\", d)\nprint(\"e =\", e)\nprint(\"f =\", f)\nprint(\"g =\", g)\nprint(\"h =\", h)","id":23,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"print(\"Hello world\")\nprint(\"2+2=\", 2 + 2)","id":1,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-appendix-a1-cell-001","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 2\nb = 4\nc = a + b\nprint(\"a+b=\", c)","id":2,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-appendix-a1-cell-002","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 2\nb = 4\nc = a + b\na = 10\nprint(\"a+b=\", c)","id":3,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-appendix-a1-cell-003","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 7\nb = 3\n\nprint(\"a + b =\", a + b)\nprint(\"a - b =\", a - b)\nprint(\"a * b =\", a * b)\nprint(\"a ** b =\", a ** b)\nprint(\"a / b =\", a / b)\nprint(\"a // b =\", a // b)\nprint(\"a % b =\", a % b)","id":4,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-appendix-a1-cell-004","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"ponies = 2\ncookies = 4\npony_Cookie32 = ponies + cookies\nprint(pony_Cookie32)","id":5,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-appendix-a1-cell-005","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 2; b = 4  # Two commands on the same line.\nc = (a + b) - 3  # Here we use soft parentheses.\n\nprint(c)","id":6,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-appendix-a1-cell-006","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 2\nb = 4\n6 = a + b\nprint(a + b)","id":7,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-appendix-a1-cell-007","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 2\nb = 4\na = a + b\nprint(a)","id":8,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-appendix-a1-cell-008","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 2\nb = 4\na = b\nprint(b)","id":9,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-appendix-a1-cell-009","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 2\nb = 4\nc = a + b\nprint(c)","id":10,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-appendix-a1-cell-010","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 2; b = 4; a = a + b\n\nprint(b)","id":11,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-appendix-a1-cell-011","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"Ponies = 2\nCookies = 4\nRainbows = ponies + cookies\nprint(rainbows)","id":12,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-appendix-a1-cell-012","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 1\na = a + 1/2\na = a + 1/4\na = a + 1/8\na = a + 1/16\n\nprint(a)","id":13,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-appendix-a1-cell-013","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 1\na = 1/(1 + a)\na = 1/(1 + a)\na = 1/(1 + a)\na = 1/(1 + a)\n\nprint(a)","id":14,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-appendix-a1-cell-014","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 0\nprint(a)\na = 1\nprint(a)\na = 2\nprint(a)\na = 3\nprint(a)\nprint(\"the end!\")","id":15,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-appendix-a1-cell-015","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"for n in range(0, 4):\n    a = n\n    print(a)\nprint(\"the end!\")","id":16,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-appendix-a1-cell-016","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"for n in range(0, 4):\n    print(n)\nprint(\"mississippi\")\nprint(\"hello\")","id":17,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-appendix-a1-cell-017","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"for n in range(0, 4):\n    print(n)\n    print(\"mississippi\")\nprint(\"hello\")","id":18,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-appendix-a1-cell-018","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# (a) Rebuild the sum 1 + 1/2 + 1/4 + 1/8 + 1/16 using a for-loop.\na = 1\n\n# TODO: update a inside a for-loop\n\nprint(\"Result for (a):\", a)","id":19,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-appendix-a1-cell-019","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# (b) Rebuild the repeated fraction using a for-loop.\na = 1\n\n# TODO: update a inside a for-loop\n\nprint(\"Result for (b):\", a)","id":20,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-appendix-a1-cell-020","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = 2  # Here we store the value 2 as an integer.\nprint(type(a))  # Prints: <class 'int'>","id":21,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-appendix-a1-cell-021","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"b = 3/2\nc = 4/2\n\nprint(\"type(b) =\", type(b))\nprint(\"type(c) =\", type(c))","id":22,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-appendix-a1-cell-022","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"a = [0, 1, 2, 3, 4, 5]  # list of integers\nb = [\"cheese\", 88]  # list of a string and an ice cream\n\nprint(a)       # prints the entire list\nprint(a[0])    # prints 1st entry\nprint(a[3])    # prints 4th entry\nprint(a[-1])   # prints last entry\nprint(a[-2])   # prints second to last entry\n\nprint(\"len(a) =\", len(a))  # length of the list\nprint(\"sum(a) =\", sum(a))  # sum of entries\nprint(\"max(a) =\", max(a))  # largest entry\nprint(\"min(a) =\", min(a))  # smallest entry\n\na.append(\"oi\")  # add entry \"oi\" to the end of the list\na.pop(3)  # delete the 4th entry in the list\n\nc = a + b  # concatenation\nd = b * 2  # repetition\n\ne = a[2:5]    # slice: entries 2, 3, 4\nf = a[2:]     # slice from index 2 to the end\ng = a[:5]     # slice from start to index 4\nh = a[1:4:2]  # every second entry between indices 1 and 3\n\nprint(\"c =\", c)\nprint(\"d =\", d)\nprint(\"e =\", e)\nprint(\"f =\", f)\nprint(\"g =\", g)\nprint(\"h =\", h)","id":23,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-appendix-a1-cell-023","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
 
 
 </script>
@@ -458,21 +479,21 @@ globalThis._qpyodideGetInstance = function() {
 
 
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/student-work.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Python Crashcourse</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -509,10 +530,6 @@ globalThis._qpyodideGetInstance = function() {
         <li>
     <a class="dropdown-item" href="../appendix/appendix_a6.html">
  <span class="dropdown-text">A.6 Answers</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../appendix/appendix_all.html">
- <span class="dropdown-text">A.All Combined</span></a>
   </li>  
     </ul>
   </li>
@@ -638,6 +655,7 @@ globalThis._qpyodideGetInstance = function() {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -646,13 +664,13 @@ globalThis._qpyodideGetInstance = function() {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a>
   <ul class="collapse">
-  <li><a href="#how-to-install-python-3-and-write-your-first-program" id="toc-how-to-install-python-3-and-write-your-first-program" class="nav-link" data-scroll-target="#how-to-install-python-3-and-write-your-first-program">How to install Python 3 and write your first program</a></li>
+  <li><a href="#running-your-first-python-program" id="toc-running-your-first-python-program" class="nav-link" data-scroll-target="#running-your-first-python-program">Running your first Python program</a></li>
   <li><a href="#a-first-look-at-basic-syntax-for-arithmetic-in-python" id="toc-a-first-look-at-basic-syntax-for-arithmetic-in-python" class="nav-link" data-scroll-target="#a-first-look-at-basic-syntax-for-arithmetic-in-python">A first look at basic syntax for arithmetic in Python</a></li>
   <li><a href="#basic-rules-for-variable-names" id="toc-basic-rules-for-variable-names" class="nav-link" data-scroll-target="#basic-rules-for-variable-names">Basic rules for variable names</a></li>
   <li><a href="#indentation-line-breaks-and-comments" id="toc-indentation-line-breaks-and-comments" class="nav-link" data-scroll-target="#indentation-line-breaks-and-comments">Indentation, line breaks, and comments</a></li>
@@ -660,11 +678,12 @@ globalThis._qpyodideGetInstance = function() {
   <li><a href="#some-words-on-datatypes-in-python" id="toc-some-words-on-datatypes-in-python" class="nav-link" data-scroll-target="#some-words-on-datatypes-in-python">Some words on datatypes in Python</a></li>
   <li><a href="#how-to-store-and-manipulate-sequences-using-python-lists" id="toc-how-to-store-and-manipulate-sequences-using-python-lists" class="nav-link" data-scroll-target="#how-to-store-and-manipulate-sequences-using-python-lists">How to store and manipulate sequences using Python lists</a></li>
   </ul></li>
+  <li><a href="#written-answers-and-notes" id="toc-written-answers-and-notes" class="nav-link" data-scroll-target="#written-answers-and-notes">Written answers and notes</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js"></script>
 <script type="module" id="qpyodide-monaco-editor-init">
 
@@ -695,27 +714,140 @@ globalThis._qpyodideGetInstance = function() {
 </header>
 
 
-<section id="introduction" class="level2">
-<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<section id="how-to-install-python-3-and-write-your-first-program" class="level3">
-<h3 class="anchored" data-anchor-id="how-to-install-python-3-and-write-your-first-program">How to install Python 3 and write your first program</h3>
-<p>Go to <a href="https://www.spyder-ide.org" class="uri">https://www.spyder-ide.org</a> and download and install the latest version of Spyder.<br>
-Once installed, launch the program.</p>
+<link rel="stylesheet" href="../assets/student-work.css">
+<script>
+globalThis.ctmWorkConfig = {
+  "projectId": "python-crashcourse",
+  "pageId": "appendix-a1",
+  "title": "Python Crashcourse",
+  "pageName": "A.1 Introduction",
+  "cells": [
+    {
+      "label": "ctm-appendix-a1-cell-001",
+      "title": "Exercise E.1 — code box 1"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-002",
+      "title": "Example E.2 — code box 2"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-003",
+      "title": "Example E.3 — code box 3"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-004",
+      "title": "Exercise E.4 — code box 4"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-005",
+      "title": "Example E.5 — code box 5"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-006",
+      "title": "Example E.7 — code box 6"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-007",
+      "title": "Exercise E.8 — code box 7"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-008",
+      "title": "Exercise E.8 — code box 8"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-009",
+      "title": "Exercise E.8 — code box 9"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-010",
+      "title": "Exercise E.8 — code box 10"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-011",
+      "title": "Exercise E.8 — code box 11"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-012",
+      "title": "Exercise E.8 — code box 12"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-013",
+      "title": "Exercise E.9 — code box 13"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-014",
+      "title": "Exercise E.9 — code box 14"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-015",
+      "title": "Example E.10 (For-loop) — code box 15"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-016",
+      "title": "Example E.10 (For-loop) — code box 16"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-017",
+      "title": "Exercise E.11 — code box 17"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-018",
+      "title": "Exercise E.11 — code box 18"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-019",
+      "title": "Exercise E.12 — code box 19"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-020",
+      "title": "Exercise E.12 — code box 20"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-021",
+      "title": "Example E.13 — code box 21"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-022",
+      "title": "Exercise E.14 — code box 22"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-023",
+      "title": "Example E.16 — code box 23"
+    }
+  ]
+};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for your work">
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+  <span id="ctm-work-notice" role="status" aria-live="polite">Code and written answers are saved in this browser.</span>
+  <p class="ctm-submission-help">Use Print / Save as PDF to open your browser's print dialog, then choose Save as PDF. Download the editable Markdown copy for a backup. Neither action uploads your work.</p>
+</div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+<span class="screen-reader-only">Note</span>Saving your work
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Figure omitted in this web version.</p>
+<p>Your edits to the Python boxes and the written-answer box at the bottom of this page are saved automatically <strong>in this browser on this device</strong>. Return using the same website address and browser to continue. Python variables and outputs are not saved: rerun the cells you need after returning or refreshing. A green <strong>Executed</strong> mark means the code ran without a Python exception; it does not check your answer.</p>
 </div>
 </div>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<section id="running-your-first-python-program" class="level3">
+<h3 class="anchored" data-anchor-id="running-your-first-python-program">Running your first Python program</h3>
+<p>The interactive code boxes on this page run <strong>Python 3 in your browser using Pyodide</strong>. No separate installation is needed: select <strong>Run Code</strong> to execute a box.</p>
+<p>If you prefer to work outside the browser, you can optionally <a href="https://www.python.org/downloads/">install Python 3</a> and use a Python editor or notebook of your choice.</p>
 <p><strong>Exercise E.1</strong></p>
-<p>Type <code>print("Hello world")</code> in the editor window and press the green play button.<br>
+<p>Run <code>print("Hello world")</code> using the code box below and select <strong>Run Code</strong>.<br>
 What output do you get? Also try <code>print("2+2=", 2+2)</code>.</p>
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
@@ -736,15 +868,15 @@ Note
 <section id="a-first-look-at-basic-syntax-for-arithmetic-in-python" class="level3">
 <h3 class="anchored" data-anchor-id="a-first-look-at-basic-syntax-for-arithmetic-in-python">A first look at basic syntax for arithmetic in Python</h3>
 <p>We now consider how to do basic arithmetic in Python.</p>
-<p><strong>Example E.2</strong> Enter the following code into the Spyder editor.</p>
+<p><strong>Example E.2</strong> Run the following code in the interactive Python box.</p>
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>When you press the green play button you get the output <code>a+b=6</code>.</p>
+<p>When you select <strong>Run Code</strong>, you get the output <code>a+b=6</code>.</p>
 <p>Here, <code>a</code>, <code>b</code>, and <code>c</code> are variables. Technically speaking, a variable is a space in the memory of the computer which can store one piece of information, such as a number.</p>
-<p><strong>Example E.3</strong> Enter the following code into the Spyder editor.</p>
+<p><strong>Example E.3</strong> Run the following code in the interactive Python box.</p>
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>When you press the green play button you still get the output <code>a+b=6</code>.</p>
+<p>When you select <strong>Run Code</strong>, you still get the output <code>a+b=6</code>.</p>
 <p>Line-by-line explanation of Example E.2:</p>
 <ol type="1">
 <li>Python creates a variable <code>a</code> and assigns it the value <code>2</code>.</li>
@@ -760,7 +892,7 @@ Note
 </ol>
 <p><strong>Exercise E.4</strong></p>
 <p>Explore the various ways to do arithmetic operations in Python by running the following commands for suitable values of <code>a</code> and <code>b</code>:</p>
-<p><code>a + b</code>, <code>a * b</code>, <code>a - b</code>, <code>a - -b</code>, <code>a / b</code>, <code>a // b</code>, <code>a % b</code>.</p>
+<p><code>a + b</code>, <code>a - b</code>, <code>a * b</code>, <code>a ** b</code>, <code>a / b</code>, <code>a // b</code>, <code>a % b</code>.</p>
 <div id="qpyodide-insertion-location-4"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
@@ -896,12 +1028,27 @@ Note
 <li><code>len</code>, <code>sum</code>, <code>max</code>, and <code>min</code> work only if the list contains numbers.</li>
 <li>Lists are easy to modify with <code>append</code>, <code>pop</code>, concatenation, and slicing.</li>
 </ol>
+</section>
+</section>
+<section id="written-answers-and-notes" class="level2">
+<h2 class="anchored" data-anchor-id="written-answers-and-notes">Written answers and notes</h2>
+<div class="ctm-written-answers">
+  <label for="ctm-written-answers">Written answers / notes (optional — include the task or example number)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="8" placeholder="Write your explanations, calculations, or notes here."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Keep a copy of your work</strong>
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+</div>
+<script src="../assets/student-work.js" defer=""></script>
 <nav class="bottom-page-nav" aria-label="Page navigation">
 <span class="page-nav-link prev is-disabled">Previous</span> <a class="page-nav-link next" href="appendix_a2.html">Next: A.2 Sequences and Sums</a>
 </nav>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -983,7 +1130,8 @@ Note
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -992,8 +1140,69 @@ Note
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1007,6 +1216,7 @@ Note
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1169,44 +1379,54 @@ Note
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1305,8 +1525,13 @@ Note
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
 <script type="module">
+globalThis.ctmInteractiveCells = globalThis.ctmInteractiveCells || [];
+
 /**
  * Factory function to create different types of cells based on options.
  * @param {Object} cellData - JSON object containing code, id, and options.
@@ -1420,6 +1645,7 @@ class InteractiveCell extends BaseCell {
         this.editor = null;
         this.setupElement();
         this.setupMonacoEditor();
+        globalThis.ctmInteractiveCells.push(this);
     }
 
     /**
@@ -1464,6 +1690,18 @@ class InteractiveCell extends BaseCell {
 
         // Append buttons to the leftButtonsDiv
         leftButtonsDiv.appendChild(runCodeButton);
+        const runStatus = document.createElement("span");
+        runStatus.id = `qpyodide-run-status-${this.id}`;
+        runStatus.className = "qpyodide-run-status";
+        runStatus.setAttribute("role", "status");
+        runStatus.setAttribute("aria-live", "polite");
+        leftButtonsDiv.appendChild(runStatus);
+        const saveStatus = document.createElement('span');
+        saveStatus.id = `qpyodide-save-status-${this.id}`;
+        saveStatus.className = 'qpyodide-save-status';
+        saveStatus.setAttribute('role', 'status');
+        saveStatus.setAttribute('aria-live', 'polite');
+        leftButtonsDiv.appendChild(saveStatus);
 
         // Create Reset button
         var resetButton = document.createElement('button');
@@ -1533,6 +1771,10 @@ class InteractiveCell extends BaseCell {
 
         // Retrieve the previously created document elements
         this.runButton = document.getElementById(`qpyodide-button-run-${this.id}`);
+        this.runStatus = document.getElementById(
+            `qpyodide-run-status-${this.id}`
+        );
+        this.saveStatus = document.getElementById(`qpyodide-save-status-${this.id}`);
         this.resetButton = document.getElementById(`qpyodide-button-reset-${this.id}`);
         this.copyButton = document.getElementById(`qpyodide-button-copy-${this.id}`);
         this.editorDiv = document.getElementById(`qpyodide-editor-${this.id}`);
@@ -1557,9 +1799,14 @@ class InteractiveCell extends BaseCell {
                     fontSize: '17.5pt',              // Bootstrap is 1 rem
                     renderLineHighlight: "none",     // Disable current line highlighting
                     hideCursorInOverviewRuler: true,  // Remove cursor indictor in right hand side scroll bar
-                    readOnly: thiz.options['read-only'] ?? false
+                    readOnly: thiz.options['read-only'] === true || thiz.options['read-only'] === 'true'
                 }
             );
+
+            thiz.editor.onDidChangeModelContent(() => {
+                thiz.runStatus.textContent = "";
+                thiz.runStatus.className = "qpyodide-run-status";
+            });
         
             // Store the official counter ID to be used in keyboard shortcuts
             thiz.editor.__qpyodideCounter = thiz.id;
@@ -1581,6 +1828,53 @@ class InteractiveCell extends BaseCell {
             const model = thiz.editor.getModel();
             // Set EOL for the model
             model.setEOL(monaco.editor.EndOfLineSequence.LF);
+
+            // Saving is opt-in: other course pages retain their existing behaviour.
+            const workConfig = globalThis.ctmWorkConfig;
+            if (workConfig?.projectId && workConfig?.pageId) {
+                const label = thiz.options.label || `cell-${thiz.id}`;
+                thiz.ctmWorkKey = `ctm-work-v1:${workConfig.projectId}:code:${workConfig.pageId}:${label}`;
+                thiz.ctmAutosaveTimer = null;
+                thiz.ctmFlushSave = () => {
+                    if (!thiz.editor) return;
+                    if (thiz.ctmAutosaveTimer !== null) {
+                        clearTimeout(thiz.ctmAutosaveTimer);
+                        thiz.ctmAutosaveTimer = null;
+                    }
+                    try {
+                        localStorage.setItem(thiz.ctmWorkKey, thiz.editor.getValue());
+                        thiz.saveStatus.textContent = '✓ Saved locally';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-saved';
+                    } catch (_error) {
+                        thiz.saveStatus.textContent = 'Not saved: download your work';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-error';
+                    }
+                };
+                try {
+                    const saved = localStorage.getItem(thiz.ctmWorkKey);
+                    if (saved !== null) {
+                        thiz.editor.setValue(saved);
+                        thiz.saveStatus.textContent = '✓ Restored locally';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-saved';
+                    } else {
+                        thiz.ctmFlushSave();
+                    }
+                } catch (_error) {
+                    thiz.saveStatus.textContent = 'Not saved: download your work';
+                    thiz.saveStatus.className = 'qpyodide-save-status is-error';
+                }
+                // Attach after restoring, so restoration does not masquerade as editing.
+                thiz.editor.onDidChangeModelContent(() => {
+                    thiz.saveStatus.textContent = 'Saving…';
+                    thiz.saveStatus.className = 'qpyodide-save-status';
+                    if (thiz.ctmAutosaveTimer !== null) clearTimeout(thiz.ctmAutosaveTimer);
+                    thiz.ctmAutosaveTimer = setTimeout(thiz.ctmFlushSave, 300);
+                });
+                window.addEventListener('pagehide', thiz.ctmFlushSave);
+                document.addEventListener('visibilitychange', () => {
+                    if (document.visibilityState === 'hidden') thiz.ctmFlushSave();
+                });
+            }
         
             // Dynamically modify the height of the editor window if new lines are added.
             let ignoreEvent = false;
@@ -1683,7 +1977,9 @@ class InteractiveCell extends BaseCell {
         
         // Add a click event listener to the copy button
         thiz.resetButton.onclick = function () {
+            if (thiz.ctmFlushSave && !window.confirm('Reset this code box? This replaces its locally saved work with the original code.')) return;
             thiz.editor.setValue(thiz.editor.__qpyodideinitialCode);
+            if (thiz.ctmFlushSave) thiz.ctmFlushSave();
         };
     }
 
@@ -1713,9 +2009,12 @@ class InteractiveCell extends BaseCell {
     async runCode(code) {
         
         // Check if we have an execution lock
-        if (this.executeLock) return; 
+        if (this.executionLock) return; 
         
         this.disableInteractiveCells();
+
+        this.runStatus.textContent = "⏳ Running...";
+        this.runStatus.className = "qpyodide-run-status";
 
         // Force wait procedure
         await mainPyodide;
@@ -1729,18 +2028,26 @@ class InteractiveCell extends BaseCell {
 
         console.log("Running code!");
         // Obtain results from the base class
+        let succeeded = true;
         try {
             // Always check to see if the user adds new packages
-            await mainPyodide.loadPackagesFromImports(code);
+        await mainPyodide.loadPackagesFromImports(code);
 
-            // Process result
-            const output = await mainPyodide.runPythonAsync(code);
+        // Start each execution without an earlier Matplotlib figure
+        await mainPyodide.runPythonAsync(`
+        import matplotlib.pyplot as plt
+        plt.close("all")
+        `);
+
+        // Process result
+        const output = await mainPyodide.runPythonAsync(code);
 
             // Add output
             qpyodideAddToOutputArray(output, "stdout");
         } catch (err) {
             // Add error message
             qpyodideAddToOutputArray(err, "stderr");
+            succeeded = false;
             // TODO: There has to be a way to remove the Pyodide portion of the errors... 
         }
 
@@ -1755,7 +2062,7 @@ class InteractiveCell extends BaseCell {
         if (/\S/.test(result)) {
             // Display results as HTML elements to retain output styling
             const div = document.createElement("div");
-            div.innerHTML = result;
+            div.textContent = result;
             pre.appendChild(div);
         } else {
             // If nothing is present, hide the element.
@@ -1778,7 +2085,11 @@ class InteractiveCell extends BaseCell {
 
             this.outputGraphDiv.appendChild(graphFigure);
         }
+        this.runStatus.textContent = succeeded ? "✓ Executed" : "✕ Error";
 
+        this.runStatus.className = succeeded
+            ? "qpyodide-run-status is-success"
+            : "qpyodide-run-status is-error";
         // Re-enable execution
         this.enableInteractiveCells();
     }

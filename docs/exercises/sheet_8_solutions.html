@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Sheet Eight Solutions – Python Crashcourse</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -32,15 +38,15 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5b4ad623e5705c0698d39aec6f10cf02.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -206,6 +212,21 @@ ul.task-list li input[type="checkbox"] {
   max-height: 400px;
   overflow: scroll;
 }
+
+.qpyodide-run-status {
+    align-self: center;
+    margin-left: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.qpyodide-run-status.is-success {
+    color: #15803d;
+}
+
+.qpyodide-run-status.is-error {
+    color: #b91c1c;
+}
 </style>
 <script type="module">
 // Document level settings ----
@@ -230,7 +251,7 @@ globalThis.qpyodideCustomizedPyodideOptions = {
 }
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"import math\n\nclass RationalNumber:\n    # Provided in lecture 8\n    def __init__(self, numerator, denominator): \n        self.numerator = numerator\n        self.denominator = denominator\n    \n    def convert2float(self):\n        return self.numerator/self.denominator\n    \n    def __add__(self, other):\n        p1, q1 = self.numerator, self.denominator\n        if isinstance(other, RationalNumber):\n            p2, q2 = other.numerator, other.denominator\n        elif isinstance(other, int):\n            p2, q2 = other, 1\n        else:\n            raise TypeError(\"Wrong type!\")\n        return RationalNumber(p1*q2 + p2*q1, q1*q2)\n    \n    def __radd__(self, other): # other + self\n        return self + other\n\n    def _gcd(self, a, b ):\n        # Computes the greatest common divisor\n        if b == 0:\n            return a\n        else:\n            return self._gcd (b , a % b ) \n    \n    def shorten(self):                  \n        factor = self._gcd ( self.numerator, self.denominator )\n        self.numerator = self.numerator // factor\n        self.denominator = self.denominator // factor\n        \n    def __repr__(self):\n        return f\"{self.numerator}/{self.denominator}\"\n\n    # Added subtraction method\n    def __sub__(self, other):\n        p1, q1 = self.numerator, self.denominator\n        if isinstance(other, RationalNumber):\n            p2, q2 = other.numerator, other.denominator\n        elif isinstance(other, int):\n            p2, q2 = other, 1\n        else:\n            raise TypeError(\"Wrong type!\")\n        return RationalNumber(p1*q2 - p2*q1, q1*q2)\n\na = RationalNumber(3, 4)\nb = RationalNumber(1, 2)\nprint(\"a - b =\", a - b)","id":1,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"class ComplexNumber:\n    def __init__(self, real=0.0, imag=0.0):\n        self.real = real\n        self.imag = imag\n\n    def real_part(self):\n        return self.real\n\n    def imag_part(self):\n        return self.imag\n\n    def is_real(self):\n        return self.imag == 0.0\n\n    def is_imaginary(self):\n        return self.real == 0.0\n\n    def __repr__(self):\n        return f\"{self.real} + i {self.imag}\"\n\n    def argument(self):\n        return math.atan2(self.imag, self.real)\n\n    def modulus(self):\n        return math.sqrt(self.real**2 + self.imag**2)\n\n    def __eq__(self, other):\n        if not isinstance(other, ComplexNumber):\n            return False\n        return math.isclose(self.real, other.real) and math.isclose(self.imag, other.imag)\n\n    def _as_complex(self, other):\n        if isinstance(other, ComplexNumber):\n            return other\n        if isinstance(other, (int, float)):\n            return ComplexNumber(float(other), 0.0)\n        return NotImplemented\n\n    def __add__(self, other):\n        other = self._as_complex(other)\n        if other is NotImplemented:\n            return NotImplemented\n        return ComplexNumber(self.real + other.real, self.imag + other.imag)\n\n    def __radd__(self, other):\n        return self.__add__(other)\n\n    def __sub__(self, other):\n        other = self._as_complex(other)\n        if other is NotImplemented:\n            return NotImplemented\n        return ComplexNumber(self.real - other.real, self.imag - other.imag)\n\n    def __rsub__(self, other):\n        other = self._as_complex(other)\n        if other is NotImplemented:\n            return NotImplemented\n        return ComplexNumber(other.real - self.real, other.imag - self.imag)\n\n    def __mul__(self, other):\n        other = self._as_complex(other)\n        if other is NotImplemented:\n            return NotImplemented\n        real = self.real * other.real - self.imag * other.imag\n        imag = self.real * other.imag + self.imag * other.real\n        return ComplexNumber(real, imag)\n\n    def __rmul__(self, other):\n        return self.__mul__(other)\n\n    def __truediv__(self, other):\n        other = self._as_complex(other)\n        if other is NotImplemented:\n            return NotImplemented\n        denom = other.real**2 + other.imag**2\n        if denom == 0.0:\n            raise ZeroDivisionError(\"Division by zero.\")\n        real = (self.real * other.real + self.imag * other.imag) / denom\n        imag = (self.imag * other.real - self.real * other.imag) / denom\n        return ComplexNumber(real, imag)\n\n    def __rtruediv__(self, other):\n        other = self._as_complex(other)\n        if other is NotImplemented:\n            return NotImplemented\n        return other.__truediv__(self)\n\n    def __pow__(self, power):\n        if not isinstance(power, int):\n            raise TypeError(\"Only integer powers are supported.\")\n        result = ComplexNumber(1.0, 0.0)\n        base = ComplexNumber(self.real, self.imag)\n        for _ in range(abs(power)):\n            result = result * base\n        if power < 0:\n            result = ComplexNumber(1.0, 0.0) / result\n        return result","id":2,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# Use the class from Task 9.\na = ComplexNumber(2.0, 1.0)\nb = ComplexNumber(-1.0, 3.0)\nc = ComplexNumber(4.20,0)\n\nprint(c.is_real())\nprint(c.is_imaginary())\nprint(\"a + b =\", a + b)\nprint(\"a - b =\", a - b)\nprint(\"a * b =\", a * b)\nprint(\"a / b =\", a / b)\nprint(\"a ** 2 =\", a ** 2)\n\n# Compare with Python's built-in complex type.\nca = complex(2.0, 1.0)\ncb = complex(-1.0, 3.0)\nprint(\"built-in a + b =\", ca + cb)\nprint(\"built-in a - b =\", ca - cb)\nprint(\"built-in a * b =\", ca * cb)\nprint(\"built-in a / b =\", ca / cb)\nprint(\"built-in a ** 2 =\", ca ** 2)","id":3,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"import math\n\nclass RationalNumber:\n    # Provided in lecture 8\n    def __init__(self, numerator, denominator): \n        self.numerator = numerator\n        self.denominator = denominator\n    \n    def convert2float(self):\n        return self.numerator/self.denominator\n    \n    def __add__(self, other):\n        p1, q1 = self.numerator, self.denominator\n        if isinstance(other, RationalNumber):\n            p2, q2 = other.numerator, other.denominator\n        elif isinstance(other, int):\n            p2, q2 = other, 1\n        else:\n            raise TypeError(\"Wrong type!\")\n        return RationalNumber(p1*q2 + p2*q1, q1*q2)\n    \n    def __radd__(self, other): # other + self\n        return self + other\n\n    def _gcd(self, a, b ):\n        # Computes the greatest common divisor\n        if b == 0:\n            return a\n        else:\n            return self._gcd (b , a % b ) \n    \n    def shorten(self):                  \n        factor = self._gcd ( self.numerator, self.denominator )\n        self.numerator = self.numerator // factor\n        self.denominator = self.denominator // factor\n        \n    def __repr__(self):\n        return f\"{self.numerator}/{self.denominator}\"\n\n    # Added subtraction method\n    def __sub__(self, other):\n        p1, q1 = self.numerator, self.denominator\n        if isinstance(other, RationalNumber):\n            p2, q2 = other.numerator, other.denominator\n        elif isinstance(other, int):\n            p2, q2 = other, 1\n        else:\n            raise TypeError(\"Wrong type!\")\n        return RationalNumber(p1*q2 - p2*q1, q1*q2)\n\na = RationalNumber(3, 4)\nb = RationalNumber(1, 2)\nprint(\"a - b =\", a - b)","id":1,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import math\n\nclass ComplexNumber:\n    def __init__(self, real=0.0, imag=0.0):\n        self.real = real\n        self.imag = imag\n\n    def real_part(self):\n        return self.real\n\n    def imag_part(self):\n        return self.imag\n\n    def is_real(self):\n        return self.imag == 0.0\n\n    def is_imaginary(self):\n        return self.real == 0.0\n\n    def __repr__(self):\n        sign = \"-\" if self.imag < 0 else \"+\"\n        return f\"{self.real} {sign} i {abs(self.imag)}\"\n\n    def argument(self):\n        return math.atan2(self.imag, self.real)\n\n    def modulus(self):\n        return math.hypot(self.real, self.imag)\n\n    def __eq__(self, other):\n        other = self._as_complex(other)\n        if other is NotImplemented:\n            return NotImplemented\n        return self.real == other.real and self.imag == other.imag\n\n    def _as_complex(self, other):\n        if isinstance(other, ComplexNumber):\n            return other\n        if isinstance(other, (int, float)):\n            return ComplexNumber(float(other), 0.0)\n        return NotImplemented\n\n    def __add__(self, other):\n        other = self._as_complex(other)\n        if other is NotImplemented:\n            return NotImplemented\n        return ComplexNumber(self.real + other.real, self.imag + other.imag)\n\n    def __radd__(self, other):\n        return self.__add__(other)\n\n    def __sub__(self, other):\n        other = self._as_complex(other)\n        if other is NotImplemented:\n            return NotImplemented\n        return ComplexNumber(self.real - other.real, self.imag - other.imag)\n\n    def __rsub__(self, other):\n        other = self._as_complex(other)\n        if other is NotImplemented:\n            return NotImplemented\n        return ComplexNumber(other.real - self.real, other.imag - self.imag)\n\n    def __mul__(self, other):\n        other = self._as_complex(other)\n        if other is NotImplemented:\n            return NotImplemented\n        real = self.real * other.real - self.imag * other.imag\n        imag = self.real * other.imag + self.imag * other.real\n        return ComplexNumber(real, imag)\n\n    def __rmul__(self, other):\n        return self.__mul__(other)\n\n    def __truediv__(self, other):\n        other = self._as_complex(other)\n        if other is NotImplemented:\n            return NotImplemented\n        denom = other.real**2 + other.imag**2\n        if denom == 0.0:\n            raise ZeroDivisionError(\"Division by zero.\")\n        real = (self.real * other.real + self.imag * other.imag) / denom\n        imag = (self.imag * other.real - self.real * other.imag) / denom\n        return ComplexNumber(real, imag)\n\n    def __rtruediv__(self, other):\n        other = self._as_complex(other)\n        if other is NotImplemented:\n            return NotImplemented\n        return other.__truediv__(self)\n\n    def __pow__(self, power):\n        power = self._as_complex(power)\n        if power is NotImplemented:\n            return NotImplemented\n\n        # Match Python's convention for zero raised to a power.\n        if self.real == 0 and self.imag == 0:\n            if power.imag != 0 or power.real < 0:\n                raise ZeroDivisionError(\"Zero cannot be raised to this power.\")\n            if power.real == 0:\n                return ComplexNumber(1.0, 0.0)\n            return ComplexNumber(0.0, 0.0)\n\n        # Integer powers can be computed by repeated squaring.\n        if power.imag == 0 and float(power.real).is_integer():\n            exponent = int(power.real)\n            result = ComplexNumber(1.0, 0.0)\n            base = ComplexNumber(self.real, self.imag)\n            n = abs(exponent)\n            while n:\n                if n % 2:\n                    result = result * base\n                base = base * base\n                n //= 2\n            if exponent < 0:\n                result = ComplexNumber(1.0, 0.0) / result\n            return result\n\n        # For other powers, use z**w = exp(w * log(z)).\n        # argument() selects the principal value, as Python's complex type does.\n        log_radius = math.log(self.modulus())\n        theta = self.argument()\n        magnitude = math.exp(power.real * log_radius - power.imag * theta)\n        angle = power.imag * log_radius + power.real * theta\n        return ComplexNumber(magnitude * math.cos(angle),\n                             magnitude * math.sin(angle))\n\n    def __rpow__(self, other):\n        other = self._as_complex(other)\n        if other is NotImplemented:\n            return NotImplemented\n        return other.__pow__(self)","id":2,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# Use the class from Task 9.\na = ComplexNumber(2.0, 1.0)\nb = ComplexNumber(-1.0, 3.0)\nc = ComplexNumber(4.20,0)\n\nprint(c.is_real())\nprint(c.is_imaginary())\nprint(\"a + b =\", a + b)\nprint(\"a - b =\", a - b)\nprint(\"a * b =\", a * b)\nprint(\"a / b =\", a / b)\nprint(\"a ** 2 =\", a ** 2)\n\n# Compare with Python's built-in complex type.\nca = complex(2.0, 1.0)\ncb = complex(-1.0, 3.0)\nprint(\"built-in a + b =\", ca + cb)\nprint(\"built-in a - b =\", ca - cb)\nprint(\"built-in a * b =\", ca * cb)\nprint(\"built-in a / b =\", ca / cb)\nprint(\"built-in a ** 2 =\", ca ** 2)\n\n# Test real and complex operands in both orders, including non-integer powers.\nimport cmath\nimport operator\n\ndef native(value):\n    if isinstance(value, ComplexNumber):\n        return complex(value.real, value.imag)\n    return complex(value)\n\nchecks = 0\nfor left, right in [(a, b), (a, 3), (3, a), (a, -2.5), (-2.5, a)]:\n    for operation in (operator.add, operator.sub, operator.mul, operator.truediv):\n        obtained = native(operation(left, right))\n        expected = operation(native(left), native(right))\n        assert cmath.isclose(obtained, expected, rel_tol=1e-12, abs_tol=1e-12)\n        checks += 1\n\nfor base, power in [(a, 2), (a, -2), (a, 0.5), (a, b), (2, a),\n                    (ComplexNumber(0, 0), 0), (ComplexNumber(0, 0), 2)]:\n    obtained = native(base ** power)\n    expected = native(base) ** native(power)\n    assert cmath.isclose(obtained, expected, rel_tol=1e-12, abs_tol=1e-12)\n    checks += 1\n\nassert ComplexNumber(2, 0) == 2\nassert ComplexNumber(2, 1) != ComplexNumber(2, 1.001)\nprint(f\"All {checks} arithmetic comparisons passed.\")","id":3,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
 
 
 </script>
@@ -423,21 +444,21 @@ globalThis._qpyodideGetInstance = function() {
 
 
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/student-work.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Python Crashcourse</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -474,10 +495,6 @@ globalThis._qpyodideGetInstance = function() {
         <li>
     <a class="dropdown-item" href="../appendix/appendix_a6.html">
  <span class="dropdown-text">A.6 Answers</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../appendix/appendix_all.html">
- <span class="dropdown-text">A.All Combined</span></a>
   </li>  
     </ul>
   </li>
@@ -603,6 +620,7 @@ globalThis._qpyodideGetInstance = function() {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -611,7 +629,7 @@ globalThis._qpyodideGetInstance = function() {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -621,7 +639,7 @@ globalThis._qpyodideGetInstance = function() {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js"></script>
 <script type="module" id="qpyodide-monaco-editor-init">
 
@@ -755,7 +773,8 @@ globalThis._qpyodideGetInstance = function() {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -764,8 +783,69 @@ globalThis._qpyodideGetInstance = function() {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -779,6 +859,7 @@ globalThis._qpyodideGetInstance = function() {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -941,44 +1022,54 @@ globalThis._qpyodideGetInstance = function() {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1077,8 +1168,13 @@ globalThis._qpyodideGetInstance = function() {
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
 <script type="module">
+globalThis.ctmInteractiveCells = globalThis.ctmInteractiveCells || [];
+
 /**
  * Factory function to create different types of cells based on options.
  * @param {Object} cellData - JSON object containing code, id, and options.
@@ -1192,6 +1288,7 @@ class InteractiveCell extends BaseCell {
         this.editor = null;
         this.setupElement();
         this.setupMonacoEditor();
+        globalThis.ctmInteractiveCells.push(this);
     }
 
     /**
@@ -1236,6 +1333,18 @@ class InteractiveCell extends BaseCell {
 
         // Append buttons to the leftButtonsDiv
         leftButtonsDiv.appendChild(runCodeButton);
+        const runStatus = document.createElement("span");
+        runStatus.id = `qpyodide-run-status-${this.id}`;
+        runStatus.className = "qpyodide-run-status";
+        runStatus.setAttribute("role", "status");
+        runStatus.setAttribute("aria-live", "polite");
+        leftButtonsDiv.appendChild(runStatus);
+        const saveStatus = document.createElement('span');
+        saveStatus.id = `qpyodide-save-status-${this.id}`;
+        saveStatus.className = 'qpyodide-save-status';
+        saveStatus.setAttribute('role', 'status');
+        saveStatus.setAttribute('aria-live', 'polite');
+        leftButtonsDiv.appendChild(saveStatus);
 
         // Create Reset button
         var resetButton = document.createElement('button');
@@ -1305,6 +1414,10 @@ class InteractiveCell extends BaseCell {
 
         // Retrieve the previously created document elements
         this.runButton = document.getElementById(`qpyodide-button-run-${this.id}`);
+        this.runStatus = document.getElementById(
+            `qpyodide-run-status-${this.id}`
+        );
+        this.saveStatus = document.getElementById(`qpyodide-save-status-${this.id}`);
         this.resetButton = document.getElementById(`qpyodide-button-reset-${this.id}`);
         this.copyButton = document.getElementById(`qpyodide-button-copy-${this.id}`);
         this.editorDiv = document.getElementById(`qpyodide-editor-${this.id}`);
@@ -1329,9 +1442,14 @@ class InteractiveCell extends BaseCell {
                     fontSize: '17.5pt',              // Bootstrap is 1 rem
                     renderLineHighlight: "none",     // Disable current line highlighting
                     hideCursorInOverviewRuler: true,  // Remove cursor indictor in right hand side scroll bar
-                    readOnly: thiz.options['read-only'] ?? false
+                    readOnly: thiz.options['read-only'] === true || thiz.options['read-only'] === 'true'
                 }
             );
+
+            thiz.editor.onDidChangeModelContent(() => {
+                thiz.runStatus.textContent = "";
+                thiz.runStatus.className = "qpyodide-run-status";
+            });
         
             // Store the official counter ID to be used in keyboard shortcuts
             thiz.editor.__qpyodideCounter = thiz.id;
@@ -1353,6 +1471,53 @@ class InteractiveCell extends BaseCell {
             const model = thiz.editor.getModel();
             // Set EOL for the model
             model.setEOL(monaco.editor.EndOfLineSequence.LF);
+
+            // Saving is opt-in: other course pages retain their existing behaviour.
+            const workConfig = globalThis.ctmWorkConfig;
+            if (workConfig?.projectId && workConfig?.pageId) {
+                const label = thiz.options.label || `cell-${thiz.id}`;
+                thiz.ctmWorkKey = `ctm-work-v1:${workConfig.projectId}:code:${workConfig.pageId}:${label}`;
+                thiz.ctmAutosaveTimer = null;
+                thiz.ctmFlushSave = () => {
+                    if (!thiz.editor) return;
+                    if (thiz.ctmAutosaveTimer !== null) {
+                        clearTimeout(thiz.ctmAutosaveTimer);
+                        thiz.ctmAutosaveTimer = null;
+                    }
+                    try {
+                        localStorage.setItem(thiz.ctmWorkKey, thiz.editor.getValue());
+                        thiz.saveStatus.textContent = '✓ Saved locally';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-saved';
+                    } catch (_error) {
+                        thiz.saveStatus.textContent = 'Not saved: download your work';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-error';
+                    }
+                };
+                try {
+                    const saved = localStorage.getItem(thiz.ctmWorkKey);
+                    if (saved !== null) {
+                        thiz.editor.setValue(saved);
+                        thiz.saveStatus.textContent = '✓ Restored locally';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-saved';
+                    } else {
+                        thiz.ctmFlushSave();
+                    }
+                } catch (_error) {
+                    thiz.saveStatus.textContent = 'Not saved: download your work';
+                    thiz.saveStatus.className = 'qpyodide-save-status is-error';
+                }
+                // Attach after restoring, so restoration does not masquerade as editing.
+                thiz.editor.onDidChangeModelContent(() => {
+                    thiz.saveStatus.textContent = 'Saving…';
+                    thiz.saveStatus.className = 'qpyodide-save-status';
+                    if (thiz.ctmAutosaveTimer !== null) clearTimeout(thiz.ctmAutosaveTimer);
+                    thiz.ctmAutosaveTimer = setTimeout(thiz.ctmFlushSave, 300);
+                });
+                window.addEventListener('pagehide', thiz.ctmFlushSave);
+                document.addEventListener('visibilitychange', () => {
+                    if (document.visibilityState === 'hidden') thiz.ctmFlushSave();
+                });
+            }
         
             // Dynamically modify the height of the editor window if new lines are added.
             let ignoreEvent = false;
@@ -1455,7 +1620,9 @@ class InteractiveCell extends BaseCell {
         
         // Add a click event listener to the copy button
         thiz.resetButton.onclick = function () {
+            if (thiz.ctmFlushSave && !window.confirm('Reset this code box? This replaces its locally saved work with the original code.')) return;
             thiz.editor.setValue(thiz.editor.__qpyodideinitialCode);
+            if (thiz.ctmFlushSave) thiz.ctmFlushSave();
         };
     }
 
@@ -1485,9 +1652,12 @@ class InteractiveCell extends BaseCell {
     async runCode(code) {
         
         // Check if we have an execution lock
-        if (this.executeLock) return; 
+        if (this.executionLock) return; 
         
         this.disableInteractiveCells();
+
+        this.runStatus.textContent = "⏳ Running...";
+        this.runStatus.className = "qpyodide-run-status";
 
         // Force wait procedure
         await mainPyodide;
@@ -1501,18 +1671,26 @@ class InteractiveCell extends BaseCell {
 
         console.log("Running code!");
         // Obtain results from the base class
+        let succeeded = true;
         try {
             // Always check to see if the user adds new packages
-            await mainPyodide.loadPackagesFromImports(code);
+        await mainPyodide.loadPackagesFromImports(code);
 
-            // Process result
-            const output = await mainPyodide.runPythonAsync(code);
+        // Start each execution without an earlier Matplotlib figure
+        await mainPyodide.runPythonAsync(`
+        import matplotlib.pyplot as plt
+        plt.close("all")
+        `);
+
+        // Process result
+        const output = await mainPyodide.runPythonAsync(code);
 
             // Add output
             qpyodideAddToOutputArray(output, "stdout");
         } catch (err) {
             // Add error message
             qpyodideAddToOutputArray(err, "stderr");
+            succeeded = false;
             // TODO: There has to be a way to remove the Pyodide portion of the errors... 
         }
 
@@ -1527,7 +1705,7 @@ class InteractiveCell extends BaseCell {
         if (/\S/.test(result)) {
             // Display results as HTML elements to retain output styling
             const div = document.createElement("div");
-            div.innerHTML = result;
+            div.textContent = result;
             pre.appendChild(div);
         } else {
             // If nothing is present, hide the element.
@@ -1550,7 +1728,11 @@ class InteractiveCell extends BaseCell {
 
             this.outputGraphDiv.appendChild(graphFigure);
         }
+        this.runStatus.textContent = succeeded ? "✓ Executed" : "✕ Error";
 
+        this.runStatus.className = succeeded
+            ? "qpyodide-run-status is-success"
+            : "qpyodide-run-status is-error";
         // Re-enable execution
         this.enableInteractiveCells();
     }

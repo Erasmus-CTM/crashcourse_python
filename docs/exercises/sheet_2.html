@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Sheet Two – Python Crashcourse</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -32,15 +38,15 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5b4ad623e5705c0698d39aec6f10cf02.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -206,6 +212,21 @@ ul.task-list li input[type="checkbox"] {
   max-height: 400px;
   overflow: scroll;
 }
+
+.qpyodide-run-status {
+    align-self: center;
+    margin-left: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.qpyodide-run-status.is-success {
+    color: #15803d;
+}
+
+.qpyodide-run-status.is-error {
+    color: #b91c1c;
+}
 </style>
 <script type="module">
 // Document level settings ----
@@ -230,7 +251,7 @@ globalThis.qpyodideCustomizedPyodideOptions = {
 }
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"x = 0.5  # x_0\nfor i in range(200):\n    x = x**2  # x_i\nprint(f\"The result after {i+1} iterations is {x}\")","id":1,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x = 2.3\n\n# TODO:\n# Use an if-statement to check whether x**2 + 0.25*x - 5 is zero.\n# Print a suitable message together with the value of the expression.","id":2,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"L = [1, 2]\nL3 = 3 * L\n\nprint(\"L3:\", L3)","id":3,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# Test index access on L3\nL = [1, 2]\nL3 = 3 * L\n\nprint(\"L3[0] =\", L3[0])\nprint(\"L3[-1] =\", L3[-1])\n\n# Uncomment the next line to see what happens.\n# print(\"L3[10] =\", L3[10])","id":4,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"L = [1, 2]\nL3 = 3 * L\n\nL4 = [k**2 for k in L3]\nprint(\"L3:\", L3)\nprint(\"L4:\", L4)","id":5,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"L = [1, 2]\nL3 = 3 * L\nL4 = [k**2 for k in L3]\n\n# TODO:\n# Create a new list L5 that concatenates L3 and L4.\n# Then print L5.","id":6,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# TODO:\n# Use range and a list comprehension to create a list x_vals\n# with 100 equidistant values between 0 and 1 (inclusive).\n\nn = 100\n\n# Hint: you can use something like i/(n-1) for i in range(n).","id":7,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"s = 0\nfor i in range(0, 500):\n    s = s + i\nprint(s)","id":8,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"ss = [0]\nfor i in range(1, 500):\n    ss.append(ss[i - 1] + i)\n\nprint(\"Last element in ss:\", ss[-1])\nprint(\"Length of ss:\", len(ss))\n\n# After the loop, what is the value of i?\nprint(\"Value of i after the loop:\", i)","id":9,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# TODO:\n# Build xplot with 100 equidistant values between 0 and 1 using a for-loop.\n\nxplot = []\nn = 100\n\n# Hint:\n# for k in range(n):\n#     value = ...\n#     xplot.append(value)\n\nprint(\"First 5 elements of xplot:\", xplot[:5])\nprint(\"Last 5 elements of xplot:\", xplot[-5:])\nprint(\"Number of elements in xplot:\", len(xplot))","id":10,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import math\n\n# Assuming xplot has already been created in Task 9.\n# If not, you can recreate it here.\n\n# TODO:\n# Create yplot containing math.atan(x) for all x in xplot.\n\nyplot = []\n\nprint(\"First 5 elements of yplot:\", yplot[:5])\nprint(\"Number of elements in yplot:\", len(yplot))","id":11,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# Simple plot of yplot versus xplot.\n\nimport matplotlib.pyplot as plt\n\n# Make sure xplot and yplot exist (from Tasks 9 and 10)\nprint(\"len(xplot) =\", len(xplot))\nprint(\"len(yplot) =\", len(yplot))\n\nfig, ax = plt.subplots()\nax.plot(xplot, yplot)\nax.set_xlabel(\"x\")\nax.set_ylabel(\"arctan(x)\")\nax.set_title(\"Plot of arctan(x) versus x\")\nplt.show()","id":12,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# Compute the sum from i = 1 to 200 of 1/sqrt(i)\n\nimport math\n\ns = 0.0\nfor i in range(1, 201):\n    s += 1 / math.sqrt(i)\n\nprint(\"Sum from i=1 to 200 of 1/sqrt(i) =\", s)","id":13,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import math\n\nh = 1/1000\na = -0.5\n\n# Initial values:\nu = [\n    math.exp(0),        # u_0 = e^(0)\n    math.exp(h * a),    # u_1 = e^(h a)\n    math.exp(2 * h * a) # u_2 = e^(2 h a)\n]\n\n# TODO:\n# Use the recursion formula to build u_n for n = 0,...,1000.\n# Remember that u already has u_0, u_1, u_2.\n\nN = 1000  # up to u_1000\n\nfor n in range(0, N - 2):\n    u_n = u[n]\n    u_n1 = u[n + 1]\n    u_n2 = u[n + 2]\n\n    u_next = u_n2 + h * a * (\n        (23/12) * u_n2\n        - (4/3) * u_n1\n        + (5/12) * u_n\n    )\n    u.append(u_next)\n\nprint(\"Length of u:\", len(u))\nprint(\"First 5 entries of u:\", u[:5])\nprint(\"Last 5 entries of u:\", u[-5:])","id":14,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import math\nimport matplotlib.pyplot as plt\n\nh = 1/1000\na = -0.5\n\n# Build td:\ntd = [n * h for n in range(0, 1001)]\n\n# Check that td and u have compatible lengths.\nprint(\"Length of td:\", len(td))\nprint(\"Length of u:\", len(u))\n\n# Plot td versus u\nfig, ax1 = plt.subplots()\nax1.plot(td, u)\nax1.set_xlabel(\"t\")\nax1.set_ylabel(\"u(t)\")\nax1.set_title(\"Approximate solution u_n\")\nplt.show()\n\n# Compute and plot the error |e^(a t_n) - u_n|\nerrors = [abs(math.exp(a * t) - u_val) for t, u_val in zip(td, u)]\n\nfig, ax2 = plt.subplots()\nax2.plot(td, errors)\nax2.set_xlabel(\"t\")\nax2.set_ylabel(\"|e^{a t} - u_n|\")\nax2.set_title(\"Error between exact and approximate solution\")\nplt.show()","id":15,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import math\nimport matplotlib.pyplot as plt\n\nh = 1/1000\na = -0.5\n\ntd = [n * h for n in range(0, 1001)]\nexact = [math.exp(a * t) for t in td]\n\n# Plot exact and approximate in the same figure\nfig, ax = plt.subplots()\nax.plot(td, exact, label=\"Exact: exp(a t)\")\nax.plot(td, u, label=\"Approximation u_n\")\nax.set_xlabel(\"t\")\nax.set_ylabel(\"Value\")\nax.set_title(\"Exact vs Approximate Solution\")\nax.legend()\nplt.show()","id":16,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"x = 0.5  # x_0\nfor i in range(200):\n    x = x**2  # x_i\nprint(f\"The result after {i+1} iterations is {x}\")","id":1,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-sheet-02-cell-001","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"x = 2.3\n\n# TODO:\n# Use an if-statement to check whether x**2 + 0.25*x - 5 is zero.\n# Print a suitable message together with the value of the expression.","id":2,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-sheet-02-cell-002","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"L = [1, 2]\nL3 = 3 * L\n\nprint(\"L3:\", L3)","id":3,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-sheet-02-cell-003","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# Test index access on L3\nL = [1, 2]\nL3 = 3 * L\n\nprint(\"L3[0] =\", L3[0])\nprint(\"L3[-1] =\", L3[-1])\n\n# Uncomment the next line to see what happens.\n# print(\"L3[10] =\", L3[10])","id":4,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-sheet-02-cell-004","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"L = [1, 2]\nL3 = 3 * L\n\nL4 = [k**2 for k in L3]\nprint(\"L3:\", L3)\nprint(\"L4:\", L4)","id":5,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-sheet-02-cell-005","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"L = [1, 2]\nL3 = 3 * L\nL4 = [k**2 for k in L3]\n\n# TODO:\n# Create a new list L5 that concatenates L3 and L4.\n# Then print L5.","id":6,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-sheet-02-cell-006","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# TODO:\n# Use range and a list comprehension to create a list x_vals\n# with 100 equidistant values between 0 and 1 (inclusive).\n\nn = 100\n\n# Hint: you can use something like i/(n-1) for i in range(n).","id":7,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-sheet-02-cell-007","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"s = 0\nfor i in range(0, 500):\n    s = s + i\nprint(s)","id":8,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-sheet-02-cell-008","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"ss = [0]\nfor i in range(1, 500):\n    ss.append(ss[i - 1] + i)\n\nprint(\"Last element in ss:\", ss[-1])\nprint(\"Length of ss:\", len(ss))\n\n# After the loop, what is the value of i?\nprint(\"Value of i after the loop:\", i)","id":9,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-sheet-02-cell-009","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# TODO:\n# Build xplot with 100 equidistant values between 0 and 1 using a for-loop.\n\nxplot = []\nn = 100\n\n# Hint:\n# for k in range(n):\n#     value = ...\n#     xplot.append(value)\n\nprint(\"First 5 elements of xplot:\", xplot[:5])\nprint(\"Last 5 elements of xplot:\", xplot[-5:])\nprint(\"Number of elements in xplot:\", len(xplot))","id":10,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-sheet-02-cell-010","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import math\n\n# Assuming xplot has already been created in Task 9.\n# If not, you can recreate it here.\n\n# TODO:\n# Create yplot containing math.atan(x) for all x in xplot.\n\nyplot = []\n\nprint(\"First 5 elements of yplot:\", yplot[:5])\nprint(\"Number of elements in yplot:\", len(yplot))","id":11,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-sheet-02-cell-011","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# Simple plot of yplot versus xplot.\n\nimport matplotlib.pyplot as plt\n\n# Make sure xplot and yplot exist (from Tasks 9 and 10)\nprint(\"len(xplot) =\", len(xplot))\nprint(\"len(yplot) =\", len(yplot))\n\nfig, ax = plt.subplots()\nax.plot(xplot, yplot)\nax.set_xlabel(\"x\")\nax.set_ylabel(\"arctan(x)\")\nax.set_title(\"Plot of arctan(x) versus x\")\nplt.show()","id":12,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-sheet-02-cell-012","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# Compute the sum from i = 1 to 200 of 1/sqrt(i)\n\nimport math\n\ns = 0.0\nfor i in range(1, 201):\n    s += 1 / math.sqrt(i)\n\nprint(\"Sum from i=1 to 200 of 1/sqrt(i) =\", s)","id":13,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-sheet-02-cell-013","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import math\n\nh = 1/1000\na = -0.5\n\n# Initial values:\nu = [\n    math.exp(0),        # u_0 = e^(0)\n    math.exp(h * a),    # u_1 = e^(h a)\n    math.exp(2 * h * a) # u_2 = e^(2 h a)\n]\n\n# TODO:\n# Use the recursion formula to build u_n for n = 0,...,1000.\n# Remember that u already has u_0, u_1, u_2.\n\nN = 1000  # up to u_1000\n\nfor n in range(0, N - 2):\n    u_n = u[n]\n    u_n1 = u[n + 1]\n    u_n2 = u[n + 2]\n\n    u_next = u_n2 + h * a * (\n        (23/12) * u_n2\n        - (4/3) * u_n1\n        + (5/12) * u_n\n    )\n    u.append(u_next)\n\nprint(\"Length of u:\", len(u))\nprint(\"First 5 entries of u:\", u[:5])\nprint(\"Last 5 entries of u:\", u[-5:])","id":14,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-sheet-02-cell-014","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import math\nimport matplotlib.pyplot as plt\n\nh = 1/1000\na = -0.5\n\n# Build td:\ntd = [n * h for n in range(0, 1001)]\n\n# Check that td and u have compatible lengths.\nprint(\"Length of td:\", len(td))\nprint(\"Length of u:\", len(u))\n\n# Plot td versus u\nfig, ax1 = plt.subplots()\nax1.plot(td, u)\nax1.set_xlabel(\"t\")\nax1.set_ylabel(\"u(t)\")\nax1.set_title(\"Approximate solution u_n\")\nplt.show()\n\n# Compute and plot the error |e^(a t_n) - u_n|\nerrors = [abs(math.exp(a * t) - u_val) for t, u_val in zip(td, u)]\n\nfig, ax2 = plt.subplots()\nax2.plot(td, errors)\nax2.set_xlabel(\"t\")\nax2.set_ylabel(\"|e^{a t} - u_n|\")\nax2.set_title(\"Error between exact and approximate solution\")\nplt.show()","id":15,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-sheet-02-cell-015","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import math\nimport matplotlib.pyplot as plt\n\nh = 1/1000\na = -0.5\n\ntd = [n * h for n in range(0, 1001)]\nexact = [math.exp(a * t) for t in td]\n\n# Plot exact and approximate in the same figure\nfig, ax = plt.subplots()\nax.plot(td, exact, label=\"Exact: exp(a t)\")\nax.plot(td, u, label=\"Approximation u_n\")\nax.set_xlabel(\"t\")\nax.set_ylabel(\"Value\")\nax.set_title(\"Exact vs Approximate Solution\")\nax.legend()\nplt.show()","id":16,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"ctm-sheet-02-cell-016","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
 
 
 </script>
@@ -422,7 +443,7 @@ globalThis._qpyodideGetInstance = function() {
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -452,21 +473,21 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/student-work.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Python Crashcourse</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -503,10 +524,6 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../appendix/appendix_a6.html">
  <span class="dropdown-text">A.6 Answers</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../appendix/appendix_all.html">
- <span class="dropdown-text">A.All Combined</span></a>
   </li>  
     </ul>
   </li>
@@ -632,6 +649,7 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -640,7 +658,7 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -668,11 +686,12 @@ window.Quarto = {
   <li><a href="#task-14.1-build-the-list-u" id="toc-task-14.1-build-the-list-u" class="nav-link" data-scroll-target="#task-14.1-build-the-list-u">Task 14.1 – Build the list <span class="math inline">\(u\)</span></a></li>
   <li><a href="#task-14.2-build-td-plot-t_d-versus-u-and-plot-the-error" id="toc-task-14.2-build-td-plot-t_d-versus-u-and-plot-the-error" class="nav-link" data-scroll-target="#task-14.2-build-td-plot-t_d-versus-u-and-plot-the-error">Task 14.2 – Build <code>td</code>, plot <span class="math inline">\(t_d\)</span> versus <code>u</code>, and plot the error</a></li>
   </ul></li>
+  <li><a href="#written-answers-and-notes" id="toc-written-answers-and-notes" class="nav-link" data-scroll-target="#written-answers-and-notes">Written answers and notes</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js"></script>
 <script type="module" id="qpyodide-monaco-editor-init">
 
@@ -703,10 +722,108 @@ window.Quarto = {
 </header>
 
 
-<p>NUMA01: Computational Programming with Python<br>
-Malin Christersson, Robert Klöfkorn</p>
+<link rel="stylesheet" href="../assets/student-work.css">
+<script>
+globalThis.ctmWorkConfig = {
+  "projectId": "python-crashcourse",
+  "pageId": "sheet-02",
+  "title": "Python Crashcourse",
+  "pageName": "Exercise Sheet 2",
+  "cells": [
+    {
+      "label": "ctm-sheet-02-cell-001",
+      "title": "Task 2 — code box 1"
+    },
+    {
+      "label": "ctm-sheet-02-cell-002",
+      "title": "Task 3 — code box 2"
+    },
+    {
+      "label": "ctm-sheet-02-cell-003",
+      "title": "Task 4 — code box 3"
+    },
+    {
+      "label": "ctm-sheet-02-cell-004",
+      "title": "Task 4 — code box 4"
+    },
+    {
+      "label": "ctm-sheet-02-cell-005",
+      "title": "Task 5 — code box 5"
+    },
+    {
+      "label": "ctm-sheet-02-cell-006",
+      "title": "Task 6 — code box 6"
+    },
+    {
+      "label": "ctm-sheet-02-cell-007",
+      "title": "Task 7 — code box 7"
+    },
+    {
+      "label": "ctm-sheet-02-cell-008",
+      "title": "Task 8 — code box 8"
+    },
+    {
+      "label": "ctm-sheet-02-cell-009",
+      "title": "Task 8 — code box 9"
+    },
+    {
+      "label": "ctm-sheet-02-cell-010",
+      "title": "Task 9 — code box 10"
+    },
+    {
+      "label": "ctm-sheet-02-cell-011",
+      "title": "Task 10 — code box 11"
+    },
+    {
+      "label": "ctm-sheet-02-cell-012",
+      "title": "Task 11 — code box 12"
+    },
+    {
+      "label": "ctm-sheet-02-cell-013",
+      "title": "Task 12 — code box 13"
+    },
+    {
+      "label": "ctm-sheet-02-cell-014",
+      "title": "Task 14.1 – Build the list $u$ — code box 14"
+    },
+    {
+      "label": "ctm-sheet-02-cell-015",
+      "title": "Task 14.2 – Build `td`, plot $t_d$ versus `u`, and plot the error — code box 15"
+    },
+    {
+      "label": "ctm-sheet-02-cell-016",
+      "title": "Task 14.2 – Build `td`, plot $t_d$ versus `u`, and plot the error — code box 16"
+    }
+  ]
+};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for your work">
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+  <span id="ctm-work-notice" role="status" aria-live="polite">Code and written answers are saved in this browser.</span>
+  <p class="ctm-submission-help">Use Print / Save as PDF to open your browser's print dialog, then choose Save as PDF. Download the editable Markdown copy for a backup. Neither action uploads your work.</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Saving your work
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Your edits to the Python boxes and the written-answer box at the bottom of this page are saved automatically <strong>in this browser on this device</strong>. Return using the same website address and browser to continue. Python variables and outputs are not saved: rerun the cells you need after returning or refreshing. A green <strong>Executed</strong> mark means the code ran without a Python exception; it does not check your answer.</p>
+</div>
+</div>
+<p><em>Originally used in NUMA01: Computational Programming with Python at Lund University.</em><br>
+<strong>Original material:</strong> Malin Christersson, Robert Klöfkorn</p>
 <p>The purpose of this training assignment is to work with lists and <code>for</code> loops.<br>
-You should start working on these exercises during the scheduled computer lab hours and complete them on your own at home.</p>
+You can work through the interactive exercises at your own pace, in a browser or with a local Python 3 installation.</p>
 <p>This assignment has 14 tasks.</p>
 <p>Solutions: <a href="../exercises/sheet_2_solutions.html">Sheet 2 Solutions</a></p>
 <p><a class="lecture-download-link" href="original_files/exercise02.pdf?download=1" download="">Download original exercise PDF</a></p>
@@ -714,14 +831,11 @@ You should start working on these exercises during the scheduled computer lab ho
 <h2 class="anchored" data-anchor-id="warming-up-exercises">Warming-up Exercises</h2>
 <section id="task-1" class="level3">
 <h3 class="anchored" data-anchor-id="task-1">Task 1</h3>
-<p>Read the debugging documentation for Spyder:<br>
-<a href="https://docs.spyder-ide.org/5/panes/debugging.html" class="uri">https://docs.spyder-ide.org/5/panes/debugging.html</a></p>
-<p>While you are there, check for other interesting topics that you want to know about your editor.<br>
-If you are using a different editor, then find out how to do debugging in your editor.</p>
+<p>Explore how to inspect intermediate values when debugging Python. On this page, you can add <code>print()</code> statements to examine variables while a program runs. For step-by-step debugging with breakpoints, use any Python 3 editor with a debugger installed locally (optional).</p>
 </section>
 <section id="task-2" class="level3">
 <h3 class="anchored" data-anchor-id="task-2">Task 2</h3>
-<p>Implement the following <code>for</code> loop and inspect each iteration with the debugger.</p>
+<p>Run the following <code>for</code> loop and inspect its iterations. In the browser, add a <code>print()</code> statement to examine selected values of <code>i</code> and <code>x</code>; with a local debugger, you can step through the iterations.</p>
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>Note: For <span class="math inline">\(x_0 &lt; 1\)</span> the above iteration is called a fixed point iteration, because for all starting values <span class="math inline">\(x_0 &lt; 1\)</span> this will converge to <span class="math inline">\(0\)</span>. For <span class="math inline">\(x_0 &gt; 1\)</span> it will diverge. What about <span class="math inline">\(x_0 = 1\)</span>?</p>
@@ -844,12 +958,27 @@ Set axis labels and a title (investigate the commands <code>xlabel</code>, <code
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>The mathematical background to this problem will be taught in later courses when you become familiar with differential equations.</p>
 <p>Good luck!</p>
+</section>
+</section>
+<section id="written-answers-and-notes" class="level2">
+<h2 class="anchored" data-anchor-id="written-answers-and-notes">Written answers and notes</h2>
+<div class="ctm-written-answers">
+  <label for="ctm-written-answers">Written answers / notes (optional — include the task or example number)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="8" placeholder="Write your explanations, calculations, or notes here."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Keep a copy of your work</strong>
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+</div>
+<script src="../assets/student-work.js" defer=""></script>
 <nav class="bottom-page-nav" aria-label="Page navigation">
 <span class="page-nav-link prev is-disabled">Previous</span> <a class="page-nav-link next" href="sheet_3.html">Next: Sheet 3</a>
 </nav>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -931,7 +1060,8 @@ Set axis labels and a title (investigate the commands <code>xlabel</code>, <code
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -940,8 +1070,69 @@ Set axis labels and a title (investigate the commands <code>xlabel</code>, <code
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -955,6 +1146,7 @@ Set axis labels and a title (investigate the commands <code>xlabel</code>, <code
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1117,44 +1309,54 @@ Set axis labels and a title (investigate the commands <code>xlabel</code>, <code
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1253,8 +1455,13 @@ Set axis labels and a title (investigate the commands <code>xlabel</code>, <code
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
 <script type="module">
+globalThis.ctmInteractiveCells = globalThis.ctmInteractiveCells || [];
+
 /**
  * Factory function to create different types of cells based on options.
  * @param {Object} cellData - JSON object containing code, id, and options.
@@ -1368,6 +1575,7 @@ class InteractiveCell extends BaseCell {
         this.editor = null;
         this.setupElement();
         this.setupMonacoEditor();
+        globalThis.ctmInteractiveCells.push(this);
     }
 
     /**
@@ -1412,6 +1620,18 @@ class InteractiveCell extends BaseCell {
 
         // Append buttons to the leftButtonsDiv
         leftButtonsDiv.appendChild(runCodeButton);
+        const runStatus = document.createElement("span");
+        runStatus.id = `qpyodide-run-status-${this.id}`;
+        runStatus.className = "qpyodide-run-status";
+        runStatus.setAttribute("role", "status");
+        runStatus.setAttribute("aria-live", "polite");
+        leftButtonsDiv.appendChild(runStatus);
+        const saveStatus = document.createElement('span');
+        saveStatus.id = `qpyodide-save-status-${this.id}`;
+        saveStatus.className = 'qpyodide-save-status';
+        saveStatus.setAttribute('role', 'status');
+        saveStatus.setAttribute('aria-live', 'polite');
+        leftButtonsDiv.appendChild(saveStatus);
 
         // Create Reset button
         var resetButton = document.createElement('button');
@@ -1481,6 +1701,10 @@ class InteractiveCell extends BaseCell {
 
         // Retrieve the previously created document elements
         this.runButton = document.getElementById(`qpyodide-button-run-${this.id}`);
+        this.runStatus = document.getElementById(
+            `qpyodide-run-status-${this.id}`
+        );
+        this.saveStatus = document.getElementById(`qpyodide-save-status-${this.id}`);
         this.resetButton = document.getElementById(`qpyodide-button-reset-${this.id}`);
         this.copyButton = document.getElementById(`qpyodide-button-copy-${this.id}`);
         this.editorDiv = document.getElementById(`qpyodide-editor-${this.id}`);
@@ -1505,9 +1729,14 @@ class InteractiveCell extends BaseCell {
                     fontSize: '17.5pt',              // Bootstrap is 1 rem
                     renderLineHighlight: "none",     // Disable current line highlighting
                     hideCursorInOverviewRuler: true,  // Remove cursor indictor in right hand side scroll bar
-                    readOnly: thiz.options['read-only'] ?? false
+                    readOnly: thiz.options['read-only'] === true || thiz.options['read-only'] === 'true'
                 }
             );
+
+            thiz.editor.onDidChangeModelContent(() => {
+                thiz.runStatus.textContent = "";
+                thiz.runStatus.className = "qpyodide-run-status";
+            });
         
             // Store the official counter ID to be used in keyboard shortcuts
             thiz.editor.__qpyodideCounter = thiz.id;
@@ -1529,6 +1758,53 @@ class InteractiveCell extends BaseCell {
             const model = thiz.editor.getModel();
             // Set EOL for the model
             model.setEOL(monaco.editor.EndOfLineSequence.LF);
+
+            // Saving is opt-in: other course pages retain their existing behaviour.
+            const workConfig = globalThis.ctmWorkConfig;
+            if (workConfig?.projectId && workConfig?.pageId) {
+                const label = thiz.options.label || `cell-${thiz.id}`;
+                thiz.ctmWorkKey = `ctm-work-v1:${workConfig.projectId}:code:${workConfig.pageId}:${label}`;
+                thiz.ctmAutosaveTimer = null;
+                thiz.ctmFlushSave = () => {
+                    if (!thiz.editor) return;
+                    if (thiz.ctmAutosaveTimer !== null) {
+                        clearTimeout(thiz.ctmAutosaveTimer);
+                        thiz.ctmAutosaveTimer = null;
+                    }
+                    try {
+                        localStorage.setItem(thiz.ctmWorkKey, thiz.editor.getValue());
+                        thiz.saveStatus.textContent = '✓ Saved locally';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-saved';
+                    } catch (_error) {
+                        thiz.saveStatus.textContent = 'Not saved: download your work';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-error';
+                    }
+                };
+                try {
+                    const saved = localStorage.getItem(thiz.ctmWorkKey);
+                    if (saved !== null) {
+                        thiz.editor.setValue(saved);
+                        thiz.saveStatus.textContent = '✓ Restored locally';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-saved';
+                    } else {
+                        thiz.ctmFlushSave();
+                    }
+                } catch (_error) {
+                    thiz.saveStatus.textContent = 'Not saved: download your work';
+                    thiz.saveStatus.className = 'qpyodide-save-status is-error';
+                }
+                // Attach after restoring, so restoration does not masquerade as editing.
+                thiz.editor.onDidChangeModelContent(() => {
+                    thiz.saveStatus.textContent = 'Saving…';
+                    thiz.saveStatus.className = 'qpyodide-save-status';
+                    if (thiz.ctmAutosaveTimer !== null) clearTimeout(thiz.ctmAutosaveTimer);
+                    thiz.ctmAutosaveTimer = setTimeout(thiz.ctmFlushSave, 300);
+                });
+                window.addEventListener('pagehide', thiz.ctmFlushSave);
+                document.addEventListener('visibilitychange', () => {
+                    if (document.visibilityState === 'hidden') thiz.ctmFlushSave();
+                });
+            }
         
             // Dynamically modify the height of the editor window if new lines are added.
             let ignoreEvent = false;
@@ -1631,7 +1907,9 @@ class InteractiveCell extends BaseCell {
         
         // Add a click event listener to the copy button
         thiz.resetButton.onclick = function () {
+            if (thiz.ctmFlushSave && !window.confirm('Reset this code box? This replaces its locally saved work with the original code.')) return;
             thiz.editor.setValue(thiz.editor.__qpyodideinitialCode);
+            if (thiz.ctmFlushSave) thiz.ctmFlushSave();
         };
     }
 
@@ -1661,9 +1939,12 @@ class InteractiveCell extends BaseCell {
     async runCode(code) {
         
         // Check if we have an execution lock
-        if (this.executeLock) return; 
+        if (this.executionLock) return; 
         
         this.disableInteractiveCells();
+
+        this.runStatus.textContent = "⏳ Running...";
+        this.runStatus.className = "qpyodide-run-status";
 
         // Force wait procedure
         await mainPyodide;
@@ -1677,18 +1958,26 @@ class InteractiveCell extends BaseCell {
 
         console.log("Running code!");
         // Obtain results from the base class
+        let succeeded = true;
         try {
             // Always check to see if the user adds new packages
-            await mainPyodide.loadPackagesFromImports(code);
+        await mainPyodide.loadPackagesFromImports(code);
 
-            // Process result
-            const output = await mainPyodide.runPythonAsync(code);
+        // Start each execution without an earlier Matplotlib figure
+        await mainPyodide.runPythonAsync(`
+        import matplotlib.pyplot as plt
+        plt.close("all")
+        `);
+
+        // Process result
+        const output = await mainPyodide.runPythonAsync(code);
 
             // Add output
             qpyodideAddToOutputArray(output, "stdout");
         } catch (err) {
             // Add error message
             qpyodideAddToOutputArray(err, "stderr");
+            succeeded = false;
             // TODO: There has to be a way to remove the Pyodide portion of the errors... 
         }
 
@@ -1703,7 +1992,7 @@ class InteractiveCell extends BaseCell {
         if (/\S/.test(result)) {
             // Display results as HTML elements to retain output styling
             const div = document.createElement("div");
-            div.innerHTML = result;
+            div.textContent = result;
             pre.appendChild(div);
         } else {
             // If nothing is present, hide the element.
@@ -1726,7 +2015,11 @@ class InteractiveCell extends BaseCell {
 
             this.outputGraphDiv.appendChild(graphFigure);
         }
+        this.runStatus.textContent = succeeded ? "✓ Executed" : "✕ Error";
 
+        this.runStatus.className = succeeded
+            ? "qpyodide-run-status is-success"
+            : "qpyodide-run-status is-error";
         // Re-enable execution
         this.enableInteractiveCells();
     }
