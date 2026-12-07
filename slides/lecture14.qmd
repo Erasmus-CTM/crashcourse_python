@@ -8,6 +8,25 @@ resources:
   - price.dat
   - rates.dat
 ---
+
+
+```{=html}
+<script>
+globalThis.ctmWorkConfig = {"projectId":"python-crashcourse","pageId":"lecture-14","title":"Python Crash Course","pageName":"Lecture 14","cells":[{"label":"ctm-lecture-14-cell-001","title":"Pandas Dataframe vs Numpy Array — Code 1"},{"label":"ctm-lecture-14-cell-002","title":"Pandas Dataframe vs Numpy Array — Code 2"},{"label":"ctm-lecture-14-cell-003","title":"Dataframe: Index and Column Metadata — Code 1"},{"label":"ctm-lecture-14-cell-004","title":"Dataframe: Index and Column Metadata — Code 2"},{"label":"ctm-lecture-14-cell-005","title":"Dataframe: Indexing — Code 1"},{"label":"ctm-lecture-14-cell-006","title":"Dataframe: Indexing — Code 2"},{"label":"ctm-lecture-14-cell-007","title":"Indexing by row and column indexes iloc-method — Code 1"},{"label":"ctm-lecture-14-cell-008","title":"Indexing by row and column indexes iloc-method — Code 2"},{"label":"ctm-lecture-14-cell-009","title":"Pandas Dataseries — Code 1"},{"label":"ctm-lecture-14-cell-010","title":"Dataframes: Subframes, Slices and Elements — Code 1"},{"label":"ctm-lecture-14-cell-011","title":"Dataframes: Subframes, Slices and Elements — Code 2"},{"label":"ctm-lecture-14-cell-012","title":"Example: Temperature meassurements — Code 1"},{"label":"ctm-lecture-14-cell-013","title":"Datetime objects as indices (cont.) — Code 1"},{"label":"ctm-lecture-14-cell-014","title":"Datetime objects as indices (cont.) — Code 2"},{"label":"ctm-lecture-14-cell-015","title":"Creating a dataframe from imported data — Code 1"},{"label":"ctm-lecture-14-cell-016","title":"Creating a dataframe from imported data — Code 2"},{"label":"ctm-lecture-14-cell-017","title":"Creating a dataframe from imported data — Code 3"},{"label":"ctm-lecture-14-cell-018","title":"Merging Dataframes — Code 1"},{"label":"ctm-lecture-14-cell-019","title":"Merging Dataframes — Code 2"},{"label":"ctm-lecture-14-cell-020","title":"Missing data (1/2) — Code 1"},{"label":"ctm-lecture-14-cell-021","title":"Missing data (2/2) — Code 1"},{"label":"ctm-lecture-14-cell-022","title":"Missing data (2/2) — Code 2"},{"label":"ctm-lecture-14-cell-023","title":"Plotting dataframes — Code 1"},{"label":"ctm-lecture-14-cell-024","title":"Plotting dataframes — Code 2"},{"label":"ctm-lecture-14-cell-025","title":"Use slicing to visualize a time period — Code 1"},{"label":"ctm-lecture-14-cell-026","title":"Saving a dataframe to a csv file for later use — Code 1"},{"label":"ctm-lecture-14-cell-027","title":"And finally: Answering some questions — Code 1"},{"label":"ctm-lecture-14-cell-028","title":"And finally: Answering some questions — Code 2"}]};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for the submission">
+  <div class="ctm-submission-actions">
+    <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+    <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+    <span id="ctm-work-notice" role="status" aria-live="polite">Code and answers are saved in this browser.</span>
+  </div>
+  <p class="ctm-submission-help">Edits are saved on this browser and device. After returning, rerun any code you need. For a PDF submission choose <strong>Save as PDF</strong> in the print dialog. Download the Markdown file for an editable backup.</p>
+</div>
+<script src="../assets/student-work.js" defer></script>
+```
+
 ## Lecture 14: Brief Introduction to Pandas
 
 ### Center for Mathematical Sciences, Lund University
@@ -51,6 +70,7 @@ Solar cells in Södra Sandby
 Let’s start by just looking at an example:
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-001
 from numpy import *
 A = array([[1.,2.,3.],
           [4.,5.,6.]])
@@ -60,6 +80,7 @@ print(A)
 Using a pandas dataframe:
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-002
 import pandas as pd
 AF = pd.DataFrame(A)
 print(AF)
@@ -74,6 +95,7 @@ Index and Column Metadata gives a Pandas dataframe the
 possibility to label the data as known from classical tabel design
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-003
 AF.columns = ['C1','C2','C3']
 AF.index   = ['R1','R2']
 print(AF)
@@ -82,6 +104,7 @@ print(AF)
 ... and allows indexing to construct subframes:
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-004
 AF.loc[['R1'],['C2']]
 ```
 
@@ -90,12 +113,14 @@ AF.loc[['R1'],['C2']]
 Indexing by `row` and `column` labels loc-method:
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-005
 AF.loc['R1','C2']
 ```
 
 while
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-006
 AF.loc[['R1'],['C2']]
 ```
 
@@ -104,12 +129,14 @@ AF.loc[['R1'],['C2']]
 Use the method `iloc` for index based access:
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-007
 AF.iloc[0 ,1]
 ```
 
 ... while
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-008
 AF.iloc[[0],[1]]
 ```
 
@@ -118,6 +145,7 @@ AF.iloc[[0],[1]]
 The label of a column can be used as an attribute which refers to the entire column
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-009
 print(AF.C1)
 print(type(AF.C1))
 ```
@@ -132,6 +160,7 @@ column corresponding to a single type of measured data.
 Note, if `loc` (or `iloc`) is called with list arguments or slices the result is a dataframe.
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-010
 AF1 = AF.loc['R1':,'C1':] # or equivalently
 print(AF1)
 
@@ -142,6 +171,7 @@ print(AF2)
 while calling with a pair of single labels just give an element of the dataframe
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-011
 print(AF.loc['R1','C2'])
 ```
 
@@ -153,6 +183,7 @@ In Sweden we use a format `yy-mm-dd hh:mm:ss` to report the time of a measuremen
 ### Example: Temperature meassurements
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-012
 date_index = ['2020-01-19 11:45', '2020-01-20 02:14']
 AF.index = date_index
 print(AF)
@@ -166,6 +197,7 @@ information for this end the list of strings has to be converted in a
 list of so-called datetime objects first
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-013
 date_index = pd.to_datetime(['2020-01-19 11:45','2020-01-20 02:14'])
 AF.index = date_index
 print(AF)
@@ -176,6 +208,7 @@ the measurements `AF.index[1]-AF.index[0]`. The result is a timedelta object dis
 `Timedelta(’0 days 14:29:00’)`
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-014
 print(AF.index[1]-AF.index[0])
 print(type(AF.index[1]-AF.index[0]))
 ```
@@ -198,6 +231,7 @@ solarWatts = pd.read_csv(
 ```
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-015
 import os
 import io
 from js import fetch
@@ -210,6 +244,8 @@ async def read_dat(path, **kwargs):
         print(f"Loaded {path} from local filesystem")
         return df
     response = await fetch(path)
+    if not response.ok:
+        raise OSError(f"Could not load {path}: HTTP {response.status}")
     text = await response.text()
     df = pd.read_csv(io.StringIO(text), **kwargs)
     print(f"Loaded {path}")
@@ -232,10 +268,12 @@ What do these arguments tell?
 - should dates converted from string to timestamp and how.
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-016
 print(solarWatts.iloc[100])
 ```
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-017
 print(solarWatts.iloc[-1])
 ```
 
@@ -244,6 +282,7 @@ print(solarWatts.iloc[-1])
 Here we merge production data with electricity prices:
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-018
 # Creating
 prices = await read_dat(
     "price.dat",
@@ -266,6 +305,7 @@ solar_all = pd.merge(solar_all, rates, how='outer', sort=True, on='Date')
 Let's inspect the result:
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-019
 print(solar_all.iloc[-1])
 ```
 
@@ -276,6 +316,7 @@ print(solar_all.iloc[-1])
 In the example `power` is updated every minute, `price` is updated every hour, `rate` is updated every day.
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-020
 solar_all.iloc[range(12520,12527)]
 ```
 
@@ -291,12 +332,14 @@ Let's use `ffill` and `bfill` to `pad` missing values.
 - `bfill`: Fill NA/NaN values by using the next valid observation to fill the gap.
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-021
 # this method call creates a new object which can be costly (both in terms of memory and runtime)
 solar_all = solar_all.ffill(axis=0)
 print(solar_all)
 ```
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-022
 # use inplace=True to directly alter the object at hand
 solar_all.bfill(inplace=True, axis=0)
 print(solar_all)
@@ -307,12 +350,14 @@ print(solar_all)
 We demonstrate this by plotting all data for one day or the price variation along one day.
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-023
 import matplotlib.pyplot as plt
 solar_all.loc['2020-05-14'].plot()
 plt.show()
 ```
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-024
 import matplotlib.pyplot as plt
 solar_all.loc['2020-05-14'].plot(y='SEK')
 plt.show()
@@ -323,6 +368,7 @@ plt.show()
 Use `df.loc[datetime:datetime]` to access a time period.
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-025
 import matplotlib.pyplot as plt
 solar_all.loc['2020-05-14':'2020-06-20'].plot(y='Euro_SEK')
 plt.show()
@@ -333,6 +379,7 @@ plt.show()
 After the data has been cleaned one might want to save for later use. We use, for example, `to_csv` and provide a filename.
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-026
 solar_all.to_csv('solar_all.csv', sep=';')
 ```
 
@@ -341,6 +388,7 @@ solar_all.to_csv('solar_all.csv', sep=';')
 How much was earned in the month of May 2020?
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-027
 import time
 may = solar_all.loc['2020-05-01':'2020-05-31']
 
@@ -356,15 +404,30 @@ print(f"Computation took {time.time()-start:2.4f}sec.")
 ```
 
 ```{pyodide-python}
+#| label: ctm-lecture-14-cell-028
 import time
 may = solar_all.loc['2020-05-01':'2020-05-31']
 print(may)
 
-income = sum(may.Watt[:]/(1000.*60.) * may.SEK[:] / may.Euro_SEK[:])
-
 start = time.time()
+income = sum(may.Watt[:]/(1000.*60.) * may.SEK[:] / may.Euro_SEK[:])
 print(f"\nThe income in month May was {income:.2f} Euros!")
 print(f"Computation took {time.time()-start:2.4f}sec.")
+```
+
+
+```{=html}
+<div class="ctm-note">
+  <label for="ctm-written-answers">My written answers / notes (optional)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="6" placeholder="Include the task or exercise number when answering in writing."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Save or download my work</strong>
+  <div class="ctm-submission-actions">
+    <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+    <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+  </div>
+</div>
 ```
 
 <nav class="bottom-page-nav" aria-label="Page navigation">

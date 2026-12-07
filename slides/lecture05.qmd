@@ -79,7 +79,7 @@ You can use a conditional in a list comprehension:
 
 `[<expr> for <variable> in <list> if <condition>]`
 
-You will be given some easy examples during the break
+Try some simple examples before continuing.
 
 ## List comprehension and nested lists
 
@@ -286,7 +286,6 @@ Positional arguments remind us of `list` (lists). Keyword arguments remind us of
 ```{pyodide-python}
 from numpy import*
 from matplotlib.pyplot import *
-%matplotlib inline
 figure(figsize = (4, 4))  # make it square-shaped
 
 data = [[1, 4], [1, 4]]
@@ -484,7 +483,6 @@ grid()
 ### Fill area between two graphs
 
 ```{pyodide-python}
-%matplotlib inline
 x = linspace(-2*pi, 2*pi, 100)
 y1 = sin(x)
 y2 = cos(x)
@@ -659,7 +657,7 @@ print(m)
 
 In general: **avoid recursive functions in Python** because it's slow and the recursion depth is limited (can be changed).
 
-```{pyodide-python}
+```python
 i = 0
 def f(x):
     global i

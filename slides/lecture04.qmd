@@ -5,6 +5,25 @@ filters:
   - pyodide
 ---
 
+
+```{=html}
+<script>
+globalThis.ctmWorkConfig = {"projectId":"python-crashcourse","pageId":"lecture-04","title":"Python Crash Course","pageName":"Lecture 4","cells":[{"label":"ctm-lecture-04-cell-001","title":"Basic features — Code 1"},{"label":"ctm-lecture-04-cell-002","title":"Passing arguments — Code 1"},{"label":"ctm-lecture-04-cell-003","title":"Passing arguments — Code 2"},{"label":"ctm-lecture-04-cell-004","title":"Passing arguments — Code 3"},{"label":"ctm-lecture-04-cell-005","title":"Passing arguments (cont) — Code 1"},{"label":"ctm-lecture-04-cell-006","title":"Passing arguments (cont) — Code 2"},{"label":"ctm-lecture-04-cell-007","title":"Scope of variables — Code 1"},{"label":"ctm-lecture-04-cell-008","title":"Parameters and global variables — Code 1"},{"label":"ctm-lecture-04-cell-009","title":"Parameters and global variables — Code 2"},{"label":"ctm-lecture-04-cell-010","title":"Changing argument values inside a function — Code 1"},{"label":"ctm-lecture-04-cell-011","title":"Global variables — Code 1"},{"label":"ctm-lecture-04-cell-012","title":"Example &hyphen; Free fall due to gravity — Code 1"},{"label":"ctm-lecture-04-cell-013","title":"Return — Code 1"},{"label":"ctm-lecture-04-cell-014","title":"Return — Code 2"},{"label":"ctm-lecture-04-cell-015","title":"No return — Code 1"},{"label":"ctm-lecture-04-cell-016","title":"Returning multiple values — Code 1"},{"label":"ctm-lecture-04-cell-017","title":"Part 1 — Code 1"},{"label":"ctm-lecture-04-cell-018","title":"Part 1 — Code 2"},{"label":"ctm-lecture-04-cell-019","title":"Part 2 — Code 1"},{"label":"ctm-lecture-04-cell-020","title":"Part 2 — Code 2"},{"label":"ctm-lecture-04-cell-021","title":"Functions are objects — Code 1"},{"label":"ctm-lecture-04-cell-022","title":"A functions that returns a function — Code 1"},{"label":"ctm-lecture-04-cell-023","title":"Partial Application (or closures) — Code 1"},{"label":"ctm-lecture-04-cell-024","title":"Anonymous functions &hyphen; the lambda keyword — Code 1"},{"label":"ctm-lecture-04-cell-025","title":"Anonymous functions &hyphen; the lambda keyword — Code 2"},{"label":"ctm-lecture-04-cell-026","title":"Closures and $\\lambda$ — Code 1"},{"label":"ctm-lecture-04-cell-027","title":"A shorter version of the derivative example — Code 1"}]};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for the submission">
+  <div class="ctm-submission-actions">
+    <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+    <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+    <span id="ctm-work-notice" role="status" aria-live="polite">Code and answers are saved in this browser.</span>
+  </div>
+  <p class="ctm-submission-help">Edits are saved on this browser and device. After returning, rerun any code you need. For a PDF submission choose <strong>Save as PDF</strong> in the print dialog. Download the Markdown file for an editable backup.</p>
+</div>
+<script src="../assets/student-work.js" defer></script>
+```
+
+
 ## Lecture 4: Functions
 
 ### Center for Mathematical Sciences, Lund University
@@ -27,9 +46,9 @@ Lecturer: Malin Christersson, `Robert Klöfkorn`
 Comparing functions in mathematics and functions in Python
 
 ```{pyodide-python}
+#| label: ctm-lecture-04-cell-001
 from numpy import*
 from matplotlib.pyplot import *
-%matplotlib inline
 ```
 
 ## Functions in mathematics
@@ -76,6 +95,7 @@ Wording:
 Consider:
 
 ```{pyodide-python}
+#| label: ctm-lecture-04-cell-002
 def subtract(x1, x2):  
     return x1 - x2
 ```
@@ -83,6 +103,7 @@ def subtract(x1, x2):
 Passing arguments by position: (Position matters.)
 
 ```{pyodide-python}
+#| label: ctm-lecture-04-cell-003
 subtract(2, 1) 
 subtract(1, 2)
 ```
@@ -90,6 +111,7 @@ subtract(1, 2)
 Passing arguments by keywords: (Position doesn't matter)
 
 ```{pyodide-python}
+#| label: ctm-lecture-04-cell-004
 subtract(x2=2, x1=1)
 ```
 
@@ -98,6 +120,7 @@ subtract(x2=2, x1=1)
 Positional arguments come first, then keyword arguments.
 
 ```{pyodide-python}
+#| label: ctm-lecture-04-cell-005
 def add(x1, x2, x3, x4):
     return sum([x1, x2, x3, x4])
 
@@ -106,6 +129,7 @@ print("a1 =", a1)
 ```
 
 ```{pyodide-python}
+#| label: ctm-lecture-04-cell-006
 a2 = add(1, 2, x3=3, 4)  # this doesn't work
 ```
 
@@ -114,6 +138,7 @@ a2 = add(1, 2, x3=3, 4)  # this doesn't work
 Variables defined inside the function are said to belong to the function’s **scope**. They are unknown outside the function.
 
 ```{pyodide-python}
+#| label: ctm-lecture-04-cell-007
 c = 3 
 def mult2(x):
     # global c
@@ -132,16 +157,25 @@ print(f"final result for c = {c}") # doesn't work, still has value 3
 Compare:
 
 `a` is a parameter of the function:
-```python
+```{pyodide-python}
+#| label: ctm-lecture-04-cell-008
 def multiply(x, a):
     return a*x
+
+print(multiply(5, 3))
+print(multiply(5, 4))
 ```
 
 `a` is referenced from outside of the  functions scope, a is a **global** variable:
-```python
+```{pyodide-python}
+#| label: ctm-lecture-04-cell-009
 a = 3
 def multiply(x):
     return a*x
+
+print(multiply(5))
+a = 4
+print(multiply(5))
 ```
 
 ## Changing argument values inside a function
@@ -149,6 +183,7 @@ def multiply(x):
 Example:
 
 ```{pyodide-python}
+#| label: ctm-lecture-04-cell-010
 def myfunc(a, interval):
     a = 0
     print(a)
@@ -168,6 +203,7 @@ print(f"my_a = {my_a}, my_interval = {my_interval}")
 Example 1:
 
 ```{pyodide-python}
+#| label: ctm-lecture-04-cell-011
 a = 3
 def multiply(x):
     a = 4
@@ -199,6 +235,7 @@ where $g$ is the acceleration of gravity.
 On earth $g \approx 9,81 \text{ m}/\text{s}^2$.
 
 ```{pyodide-python}
+#| label: ctm-lecture-04-cell-012
 def F(m, g = 9.81):
     return m*g
 
@@ -222,19 +259,27 @@ Make sure that you understood the difference
 
 The `return` statement returns a **single** object!
 
-```python
+```{pyodide-python}
+#| label: ctm-lecture-04-cell-013
 def myfunc(x):
     return 1, 2, 3, 4, 5, 6
+
+result = myfunc(0)
+print(result)
+print(type(result))
 ```
 
 What is the object returned here? Which type does it have?
 
 Statements after the `return` statement are ignored.
 
-```python
+```{pyodide-python}
+#| label: ctm-lecture-04-cell-014
 def myfunc(x):
     return 1, 2, 3
     z = 25  # ignored
+
+print(myfunc(0))
 ```
 
 ## No return
@@ -242,6 +287,7 @@ def myfunc(x):
 A function without a return statement returns `None`.
 
 ```{pyodide-python}
+#| label: ctm-lecture-04-cell-015
 def show_message():
     print("Hello World!")
     
@@ -256,6 +302,7 @@ print(a is None)
 A function may return several values:
 
 ```{pyodide-python}
+#| label: ctm-lecture-04-cell-016
 def argmin(L):  # return the minimum and index
     minimum = min(L)
     minimum_index = L.index(minimum)
@@ -309,6 +356,7 @@ Where $h$ is some small number, e.g. $h=10^{-8}$.
 Change the code so that the two derivative functions implement the approximations from last slide. Make it so that $h$ has a default value. Does a smaller value of $h$ make the approximation better?
 
 ```{pyodide-python}
+#| label: ctm-lecture-04-cell-017
 def f(x):
     return x**3 + x**2
 
@@ -332,6 +380,7 @@ print(f"Using derivative2, f'(1) = {derivative2(1, 0.00001)}")
 Discuss the result!
 
 ```{pyodide-python}
+#| label: ctm-lecture-04-cell-018
 def f(x):
     return x**3 + x**2
 
@@ -354,6 +403,7 @@ print(f"Using derivative2, f'(1) = {derivative2(f, 1, 0.00001)}")
 Change the code so that $h$ takes on the values 0.001, 0.0001, 0.00001,..., 0.000000001. Replace the stars ('*') in the f-strings with numerical values matching the top row, where `f'(1)` is the value obtained from `derivative1`.
 
 ```{pyodide-python}
+#| label: ctm-lecture-04-cell-019
 print("   h               f'(1)                 error")
 print(56*"-")
 for i in range(8):
@@ -361,6 +411,7 @@ for i in range(8):
 ```
 
 ```{pyodide-python}
+#| label: ctm-lecture-04-cell-020
 df_1 = 5.
 print("   h                  f'(1)                 error")
 print(56*"-")
@@ -375,6 +426,7 @@ for i in range(12):
 Functions are objects, they can be deleted, reassigned, copied ...
 
 ```{pyodide-python}
+#| label: ctm-lecture-04-cell-021
 def square(x):
     return x**2
 
@@ -390,6 +442,7 @@ print("sq(4) =", sq(4))
 ### A functions that returns a function
 
 ```{pyodide-python}
+#| label: ctm-lecture-04-cell-022
 def f(x, a, b, c, d): 
     return a*x**3 + b*x**2 + c*x + d
 
@@ -408,11 +461,6 @@ print("newf(1) =", newf(1))
 der = derivative1(newf, 1)
 print("der =", der)
 ```
-
-<nav class="bottom-page-nav" aria-label="Page navigation">
-  <a class="page-nav-link prev" href="lecture03_summer.html">Previous: Lecture 3</a>
-  <a class="page-nav-link next" href="lecture05.html">Next: Lecture 5</a>
-</nav>
 
 ## Docstring
 
@@ -441,6 +489,7 @@ In mathematics we often "freeze" a parameter of a function: $f_\omega(x) = f(x, 
 In Python we can do this:
 
 ```{pyodide-python}
+#| label: ctm-lecture-04-cell-023
 def make_sin(omega):
     def f(x):
         return sin(omega*x)
@@ -459,6 +508,7 @@ plot(x, fomega(x))
 With $\lambda$-functions one has a handy tool making one-line function definitions:
 
 ```{pyodide-python}
+#| label: ctm-lecture-04-cell-024
 f = lambda x: 3*x**2 + 2*x + 0.5
 
 print(f(3))
@@ -471,6 +521,7 @@ print(g(1, 1))
 Example for a common application, compute $\int_0^1 (x^2+5) \text{d}x$.
 
 ```{pyodide-python}
+#| label: ctm-lecture-04-cell-025
 import scipy.integrate as si
 result, error = si.quad(lambda x: x**2+5, 0, 1)
 print(result)
@@ -481,6 +532,7 @@ print(result)
 $$f_\omega(x)=f(x, \omega) = \sin(\omega x)$$
 
 ```{pyodide-python}
+#| label: ctm-lecture-04-cell-026
 omega = 3
 fomega = lambda x: sin(omega*x)
 
@@ -493,6 +545,7 @@ plot(x, fomega(x))
 ### A shorter version of the derivative example
 
 ```{pyodide-python}
+#| label: ctm-lecture-04-cell-027
 def f(x, a, b, c, d): 
     return a*x**3+b*x**2+c*x+d
 
@@ -507,3 +560,23 @@ print("newf(1) =", newf(1))
 der = derivative1(newf, 1)
 print("der =", der)
 ```
+
+
+```{=html}
+<div class="ctm-note">
+  <label for="ctm-written-answers">My written answers / notes (optional)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="6" placeholder="Include the task or exercise number when answering in writing."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Save or download my work</strong>
+  <div class="ctm-submission-actions">
+    <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+    <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+  </div>
+</div>
+```
+
+<nav class="bottom-page-nav" aria-label="Page navigation">
+  <a class="page-nav-link prev" href="lecture03_summer.html">Previous: Lecture 3</a>
+  <a class="page-nav-link next" href="lecture05.html">Next: Lecture 5</a>
+</nav>

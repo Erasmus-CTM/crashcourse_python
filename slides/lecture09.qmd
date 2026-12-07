@@ -34,7 +34,6 @@ We specified a string representation of an instance by using the special method 
 ```{pyodide-python}
 from numpy import *
 from matplotlib.pyplot import *
-%matplotlib inline
 ```
 
 ## A rational number
@@ -167,7 +166,7 @@ print("p =", p)
 
 ## A triangle example
 
-![triangle](http://cmc.education/slides/notebookImages/triangle.svg)
+![triangle](https://cmc.education/slides/notebookImages/triangle.svg)
 
 ## A class implementing a triangle
 
@@ -256,6 +255,8 @@ the getter and setter methods will use the hidden attribute `_B`.
 ## Making a property `B`
 
 ```{pyodide-python}
+import sys
+
 class Stock(object):
 
     def __init__(self, stockName):
@@ -338,7 +339,6 @@ print(tr.B)
 Python allows us to `delete` an attribute. If so, we won't have a triangle any more. To prohibit deletion:
 
 ```{pyodide-python}
-%%script python --no-raise-error
 from numpy import *
 class Triangle:
     def __init__(self, A, B, C):
@@ -577,7 +577,6 @@ $$
 In Python this is not directly possible:
 
 ```{pyodide-python}
-%%script python --no-raise-error
 from numpy import *
 f = sin
 g = cos
@@ -726,7 +725,6 @@ L2.plot()
 To sum up:
 
 ```{pyodide-python}
-%%script python --no-raise-error
 class A :
     _clsVar = 0 # class attribute, or static attribute
     

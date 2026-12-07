@@ -3,6 +3,8 @@ title: "GUI using matplotlib"
 format: html
 filters:
   - pyodide
+resources:
+  - lecture12-browser-support.py
 ---
 
 # Lecture 12: GUI using matplotlib
@@ -29,15 +31,11 @@ Lecturer: Malin Christersson, `Robert Klöfkorn`
 
 ## Revision: Interactive plots
 
-### Jupyter Notebook
+### Running the interactive examples
 
-Use
+Use **Run Code** in the Python boxes on this page. They run in the browser using Pyodide, without a local Python installation.
 
-`%matplotlib notebook`
-
-### Spyder
-
-In `Tools` select `Preferences` and then in the `IPython console` section on the right side click on the `Graphics` tab select `Automatic` as backend.
+For an optional local workflow, install Python 3 and Matplotlib and configure an interactive backend appropriate for your editor. The command `%matplotlib notebook` is specific to Jupyter notebooks; it is not needed on this page.
 
 ## Revision: References to figure and axes objects
 
@@ -96,7 +94,7 @@ Use the `axes` function:
 widget_ax = axes([left, bottom, width, height])
 ```
 The rectangular region is specified using a relative coordinate system.
-![axesRectangle](http://cmc.education/slides/notebookImages/axesRectangle.svg)
+![axesRectangle](https://cmc.education/slides/notebookImages/axesRectangle.svg)
 
 ## The `show()` command
 
@@ -156,6 +154,7 @@ Define a callback function and use it as argument for the event handler.
 ```python
 def update_amplitude(val):
     lines.set_ydata(val*sin(x))
+    fig.canvas.draw_idle()
     
 sld.on_changed(update_amplitude)
 ```
@@ -169,28 +168,47 @@ The parameter `val` holds the value of the slider. You could also use `sld.val` 
 ## Example 1: The full program
 Make sure all imports have been made:
 
+For this page, each complete example is enclosed in a function so its callbacks keep using that example's variables.
+
 ```{pyodide-python}
 from numpy import *
 from matplotlib.pyplot import *
 from matplotlib.widgets import Slider, Button
-%matplotlib notebook
+
+# Enable mouse events for the browser examples.
+import sys
+if sys.platform == "emscripten":
+    from pyodide.http import pyfetch
+    response = await pyfetch("lecture12-browser-support.py")
+    if not response.ok:
+        raise OSError(f"Could not load browser support: HTTP {response.status}")
+    _browser_support = {}
+    exec(await response.string(), _browser_support)
+    _browser_support["install_browser_mouse_events"]()
 ```
 
 ```{pyodide-python}
-fig = figure(figsize = (8,3))
-ax = axes([0.1, 0.15, 0.8, 0.7])     # axes for the plot
-ax.set_ylim(-5.5, 5.5)
+def one_slider():
+    fig = figure(figsize = (8,3))
+    ax = axes([0.1, 0.15, 0.8, 0.7])     # axes for the plot
+    ax.set_ylim(-5.5, 5.5)
 
-sld_ax = axes([0.2, 0.9, 0.6, 0.05]) # axes for slider
-sld = Slider(sld_ax, 'amp', 0., 5.)
+    sld_ax = axes([0.2, 0.9, 0.6, 0.05]) # axes for slider
+    sld = Slider(sld_ax, 'amp', 0., 5.)
 
-x = linspace(-2*pi, 2*pi, 200)
-lines, = ax.plot(x, sld.val*sin(x))
+    x = linspace(-2*pi, 2*pi, 200)
+    lines, = ax.plot(x, sld.val*sin(x))
 
-def update_amplitude( A ):
-    lines.set_ydata(A*sin(x))
-    
-sld.on_changed(update_amplitude);  # ; to suppress Out[xx]
+    def update_amplitude( A ):
+        lines.set_ydata(A*sin(x))
+        fig.canvas.draw_idle()
+        
+    sld.on_changed(update_amplitude);  # ; to suppress Out[xx]
+    fig._ctm_widgets = (sld,)
+    show()
+    return fig
+
+one_slider_figure = one_slider()
 ```
 
 ## Example 2 - A button and a slider
@@ -209,21 +227,27 @@ In this case the button is meaningless. For cases where lengthy calculations are
 ## Example 2: The full program
 
 ```{pyodide-python}
-fig = figure(figsize = (8, 3))      
-sld_ax = axes([0.2, 0.9, 0.6, 0.05])  # axes for slider
-btn_ax = axes([0.7, 0.8, 0.2, 0.07])  # axes for button
-ax = axes([0.1, 0.15, 0.8, 0.6])      # axes for the plot
-sld = Slider(sld_ax, 'amp', 0., 5.)
-btn = Button(btn_ax, 'Show curve')    
-x = linspace(-2*pi, 2*pi, 200)
-ax.set_ylim(-5.5, 5.5)
-lines, = ax.plot(x, sld.val*sin(x))
+def slider_and_button():
+    fig = figure(figsize = (8, 3))      
+    sld_ax = axes([0.2, 0.9, 0.6, 0.05])  # axes for slider
+    btn_ax = axes([0.7, 0.8, 0.2, 0.07])  # axes for button
+    ax = axes([0.1, 0.15, 0.8, 0.6])      # axes for the plot
+    sld = Slider(sld_ax, 'amp', 0., 5.)
+    btn = Button(btn_ax, 'Show curve')    
+    x = linspace(-2*pi, 2*pi, 200)
+    ax.set_ylim(-5.5, 5.5)
+    lines, = ax.plot(x, sld.val*sin(x))
 
-def show_curve(event):
-    lines.set_ydata(sld.val*sin(x))  # the amplitude is given by the slider value
-    
-btn.on_clicked(show_curve);
-show()
+    def show_curve(event):
+        lines.set_ydata(sld.val*sin(x))  # the amplitude is given by the slider value
+        fig.canvas.draw_idle()
+        
+    btn.on_clicked(show_curve);
+    fig._ctm_widgets = (sld, btn,)
+    show()
+    return fig
+
+slider_and_button_figure = slider_and_button()
 ```
 
 ## Example 3 - Two sliders in a list
@@ -283,6 +307,7 @@ def update_curve(val):
     a, d = sld[0].val, sld[1].val
     line.set_xdata(cos(a*t)*exp(-d*t))
     line.set_ydata(sin(t)*exp(-d*t))
+    line.figure.canvas.draw_idle()
 for s in sld:
     s.on_changed(update_curve)
 ```
@@ -295,7 +320,7 @@ def outer(i):
         # code using i and val
     return inner
 for i in range(len(sld)):
-    s.on_changed(outer(i))
+    sld[i].on_changed(outer(i))
 ```
 
 ### Make the axes for the initial plot
@@ -322,25 +347,33 @@ def make_sliders(labels, valmaxs):
         sld = Slider(sld_ax, labels[i], 0, valmaxs[i])
         sliders.append(sld)
     return sliders
-
-
-def update_curve(val):
-    a, d = sld[0].val, sld[1].val
-    line.set_xdata(cos(a*t)*exp(-d*t))
-    line.set_ydata(sin(t)*exp(-d*t))
 ```
 
 ```{pyodide-python}
-fig = figure(figsize=(8, 3))
-sld = make_sliders(['a', 'd'], [2, 0.1])
-for s in sld: s.on_changed(update_curve)
-ax = axes([0.48, 0.1, 0.5, 0.8])
-ax.set_xlim([-1, 1])
-ax.set_ylim([-1, 1])
-ax.set_aspect(1.0)
-t = linspace(0, 14*pi, 500)
-a, d = sld[0].val, sld[1].val
-line, = ax.plot(cos(a*t)*exp(-d*t), sin(t)*exp(-d*t))
+def two_sliders():
+    fig = figure(figsize=(8, 3))
+    sld = make_sliders(['a', 'd'], [2, 0.1])
+    ax = axes([0.48, 0.1, 0.5, 0.8])
+    ax.set_xlim([-1, 1])
+    ax.set_ylim([-1, 1])
+    ax.set_aspect(1.0)
+    t = linspace(0, 14*pi, 500)
+    a, d = sld[0].val, sld[1].val
+    line, = ax.plot(cos(a*t)*exp(-d*t), sin(t)*exp(-d*t))
+
+    def update_curve(val):
+        a, d = sld[0].val, sld[1].val
+        line.set_xdata(cos(a*t)*exp(-d*t))
+        line.set_ydata(sin(t)*exp(-d*t))
+        fig.canvas.draw_idle()
+
+    for s in sld:
+        s.on_changed(update_curve)
+    fig._ctm_widgets = (sld,)
+    show()
+    return fig
+
+two_sliders_figure = two_sliders()
 ```
 
 ## Events
@@ -375,7 +408,7 @@ cid = fig.canvas.mpl_connect('button_press_event', my_callback)
 fig.canvas.mpl_disconnect(cid)
 ```
 
-You could also use other mouse events: `'button_released_event'`, `'motion_notify_event'`, `'scroll_event'`.
+You could also use other mouse events: `'button_release_event'`, `'motion_notify_event'`, `'scroll_event'`.
 
 ## The callback function (cont)
 
@@ -394,18 +427,25 @@ The parameter `event` has attributes that you can use in your callback function.
 
 ## A simple example
 
-This code works in Spyder (but not in a notebook):
+Run this example and click inside the plot to display its coordinates. In a separate local Python environment, this requires an interactive Matplotlib backend.
 
 ```{pyodide-python}
-fig, ax = subplots()
+def click_coordinates():
+    fig, ax = subplots()
 
-def my_callback(event):
-    if event.inaxes == ax:
-        x = event.xdata
-        y = event.ydata
-        print(f"x={x:0.2f}, y={y:0.2f}")
+    def my_callback(event):
+        if event.inaxes == ax:
+            x = event.xdata
+            y = event.ydata
+            print(f"x={x:0.2f}, y={y:0.2f}")
+            ax.set_title(f"x={x:0.2f}, y={y:0.2f}")
+            fig.canvas.draw_idle()
 
-cid = fig.canvas.mpl_connect('button_press_event', my_callback)
+    cid = fig.canvas.mpl_connect('button_press_event', my_callback)
+    show()
+    return fig
+
+click_coordinates_figure = click_coordinates()
 ```
 
 ## Example 4 - Click to make points and a spline
@@ -416,7 +456,7 @@ The points will be in a line plot that is **an empty line plot** when the progra
 
 When all points have been made, a **spline** will be created from the points.
 
-![spline](http://cmc.education/slides/notebookImages/spline.png)
+![spline](https://cmc.education/slides/notebookImages/spline.png)
 <span style = "font-size: 80%">(Image of spline from Wikipedia: https://en.wikipedia.org/wiki/Flat_spline) </span>
 
 ### Make two empty line plots and lists for storing coordinates
@@ -451,21 +491,26 @@ To avoid having to use global variables, make a class.
 ### Example 4: Click to make points
 
 ```{pyodide-python}
-fig, ax = subplots(figsize=(8, 2))
-points, = ax.plot([], [], 'or')  # line plot of red points
-lines, = ax.plot([], [], '-b')   # line plot for the blue spline
-xlist, ylist = [], []            # lists for storing coordinates
-def onclick(event):
-    if event.inaxes == ax:
-        if event.button == 1:
-            xlist.append(event.xdata)
-            ylist.append(event.ydata)
-            points.set_xdata(xlist)
-            points.set_ydata(ylist)
-        else:
-            fig.canvas.mpl_disconnect(cid)
-        fig.canvas.draw_idle()
-cid = fig.canvas.mpl_connect('button_press_event', onclick)
+def click_points():
+    fig, ax = subplots(figsize=(8, 2))
+    points, = ax.plot([], [], 'or')  # line plot of red points
+    lines, = ax.plot([], [], '-b')   # line plot for the blue spline
+    xlist, ylist = [], []            # lists for storing coordinates
+    def onclick(event):
+        if event.inaxes == ax:
+            if event.button == 1:
+                xlist.append(event.xdata)
+                ylist.append(event.ydata)
+                points.set_xdata(xlist)
+                points.set_ydata(ylist)
+            else:
+                fig.canvas.mpl_disconnect(cid)
+            fig.canvas.draw_idle()
+    cid = fig.canvas.mpl_connect('button_press_event', onclick)
+    show()
+    return fig
+
+click_points_figure = click_points()
 ```
 
 ### Making a spline
@@ -487,7 +532,7 @@ This procedure resembles the procedure to fit a polynomial to data: use numpy `p
 #### Using `splprep` 
 
 ```python
-tck, u = interpolate.splprep([x, y], s=0)
+tck, u = splprep([x, y], s=0)
 ```
 
 where
@@ -507,25 +552,37 @@ xvalues, yvalues = splev(linspace(0, 1, 100), tck)
 ### Example 4: The full program
 
 ```{pyodide-python}
-fig, ax = subplots(figsize=(8, 2))
-points, = ax.plot([], [], 'or')
-lines, = ax.plot([], [], '-b')
-xlist, ylist = [], []
-def onclick(event):
-    if event.inaxes == ax:
-        if event.button == 1:
-            xlist.append(event.xdata)
-            ylist.append(event.ydata)
-            points.set_xdata(xlist)
-            points.set_ydata(ylist)
-        else:
-            tck, u = splprep([xlist, ylist], s=0)
-            xi, yi = splev(linspace(0, 1, 100), tck)
-            lines.set_xdata(xi)
-            lines.set_ydata(yi)
-            fig.canvas.mpl_disconnect(cid)
-        fig.canvas.draw_idle()
-cid = fig.canvas.mpl_connect('button_press_event', onclick)
+def click_spline():
+    fig, ax = subplots(figsize=(8, 2))
+    points, = ax.plot([], [], 'or')
+    lines, = ax.plot([], [], '-b')
+    xlist, ylist = [], []
+    def onclick(event):
+        if event.inaxes == ax:
+            if event.button == 1:
+                if xlist and (event.xdata, event.ydata) == (xlist[-1], ylist[-1]):
+                    return
+                xlist.append(event.xdata)
+                ylist.append(event.ydata)
+                points.set_xdata(xlist)
+                points.set_ydata(ylist)
+            else:
+                if len(xlist) < 4:
+                    ax.set_title("Add at least four points before finishing.")
+                    fig.canvas.draw_idle()
+                    return
+                tck, u = splprep([xlist, ylist], s=0)
+                xi, yi = splev(linspace(0, 1, 100), tck)
+                lines.set_xdata(xi)
+                lines.set_ydata(yi)
+                ax.set_title("")
+                fig.canvas.mpl_disconnect(cid)
+            fig.canvas.draw_idle()
+    cid = fig.canvas.mpl_connect('button_press_event', onclick)
+    show()
+    return fig
+
+click_spline_figure = click_spline()
 ```
 
 ## Summary - Widgets
@@ -554,7 +611,7 @@ btn.on_clicked(btn_callback)  # button method using btn_callback(event)
 
 ## Summary - Events
 
-```{pyodide-python}
+```python
 # you may need an empty line plot
 lines, = ax.plot([], [])  # can be formatted
 

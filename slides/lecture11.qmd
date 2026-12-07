@@ -153,7 +153,8 @@ subtuple = (2, 3)
 T = (1, *subtuple, 4)
 print(T)
 # TODO: Create a subtuple containing (3,4) using packing/unpacking
-a,b, T1 = T
+a,b, *T1 = T
+T1 = tuple(T1)
 print(T1)
 ```
 
@@ -204,8 +205,6 @@ For event driven programs, OOP **should** be used.
 ```{pyodide-python}
 from matplotlib.pyplot import *
 from numpy import *
-%matplotlib inline     
-# this is a magic command for static plots, we will do interactive plots later
 ```
 
 ## State machine - two figures
@@ -220,6 +219,7 @@ plot(x1, cos(x1), 'b--', label='cos(x)')
 xlabel('x')
 legend()
 title('My first figure')
+show()
  
 figure() # a new figure is created 
 
@@ -255,7 +255,7 @@ show()
 
 For event driven programs you will need references to objects.
 
-![figAndAx](http://cmc.education/slides/notebookImages/figAndAx.png)
+![figAndAx](https://cmc.education/slides/notebookImages/figAndAx.png)
 
 ## OOP - getting references to objects
 
@@ -349,7 +349,7 @@ fig, ax = subplots()
 the figure can be saved to a file:
 
 ```python
-fig.figsave("my_figure.png")
+fig.savefig("my_figure.png")
 # fig.canvas.get_supported_filetypes()
 ```
 
@@ -372,6 +372,7 @@ ax.set_xlim(-3*pi, 3*pi)
 ax.set_ylim(-1.5, 1.5)
 ax.set_xlabel('x')
 ax.set_ylabel('sin(x)')
+show()
 ```
 
 ## Axes objects &hyphen; Ticks and ticklabels
@@ -382,13 +383,14 @@ x =linspace(-2*pi, 2*pi, 100)
 ax.plot(x, sin(x))
 
 ax.set_xticks([-pi, 0, pi])
-ax.set_xticklabels(['$-\pi$', '$0$', '$\pi$'], fontsize = 16)  # using LaTeX
+ax.set_xticklabels([r'$-\pi$', '$0$', r'$\pi$'], fontsize = 16)  # using LaTeX
 
 # set minor ticks
 ax.set_xticks([-pi*1.5, -pi*0.5, pi*0.5, pi*1.5], minor = True)
 
 # use empty array to hide ticks
 ax.set_yticks([])
+show()
 ```
 
 ## Axes objects &hyphen; Spines
@@ -404,6 +406,7 @@ ax.spines['left'].set_position('zero')
 ax.spines['right'].set_color('none')      # hide
 ax.spines['bottom'].set_position('zero')
 ax.spines['top'].set_color('none')        # hide
+show()
 ```
 
 ## Line plots
@@ -422,6 +425,7 @@ ax.lines[1].set_linewidth(2)
        
 print("The number of line plots is", len(ax.lines))
 print("Each line plot is of the type", type(ax.lines[0]))
+show()
 ```
 
 ## Line plots (cont)
@@ -436,7 +440,13 @@ print("The color of the last line plot is", ax.lines[-1].get_color())
 We can use setter methods.
 
 ```{pyodide-python}
+fig, ax = subplots(figsize = (8, 3))
+x = linspace(-2*pi, 2*pi, 100)
+ax.plot(x, sin(x), 'r--', label = "sine")
+ax.plot(x, cos(x), 'bo-', label = "cosine")
+ax.lines[1].set_linewidth(2)
 ax.lines[0].set_linewidth(5)
+show()
 ```
 
 We can get and set the `xdata` and `ydata` of a line plot.
@@ -491,6 +501,7 @@ li_sin.set_color('green')
 li_cos.set_linestyle('-.')
 #ax.lines[0].set_linewidth(4)
 ax.legend()
+show()
 ```
 
 ## Some setter methods for line plots
@@ -508,6 +519,7 @@ li_cos.set_color('red')
 li_cos.set_linestyle('-.')
 ax.set_xlabel('x')
 ax.legend()   # we use legend as an axis method, not as a command
+show()
 ```
 
 ## Annotation
@@ -524,6 +536,7 @@ ax.set_ylim([-1.2, 2])
 
 ax.annotate("local max", xy = (pi/2, 1), xytext = (pi, 1.8),
             arrowprops = {'facecolor': 'green', 'shrink': 0.1, 'width': 3})
+show()
 ```
 
 ## Fill the area between curves
@@ -543,6 +556,7 @@ ax1.fill_between(x, y1, y2, color = 'green', alpha = 0.9)
 ax2.plot(x, y1, 'r')
 ax2.plot(x, y2, 'b')
 ax2.fill_between(x, y1, y2, where = y1 > y2, color = 'red', alpha = 0.3)
+show()
 ```
 
 ## RTFM 

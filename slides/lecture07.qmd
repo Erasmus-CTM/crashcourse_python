@@ -5,7 +5,27 @@ filters:
   - pyodide
 resources:
   - MonaLisa.jpg
+  - face.npy
 ---
+
+
+```{=html}
+<script>
+globalThis.ctmWorkConfig = {"projectId":"python-crashcourse","pageId":"lecture-07","title":"Python Crash Course","pageName":"Lecture 7","cells":[{"label":"ctm-lecture-07-cell-001","title":"The imports needed — Code 1"},{"label":"ctm-lecture-07-cell-002","title":"Using 2 rows, 1 column — Code 1"},{"label":"ctm-lecture-07-cell-003","title":"Using 1 row, 2 columns — Code 1"},{"label":"ctm-lecture-07-cell-004","title":"Using 2 rows, 3 columns — Code 1"},{"label":"ctm-lecture-07-cell-005","title":"More about numpy arrays — Code 1"},{"label":"ctm-lecture-07-cell-006","title":"More about numpy arrays — Code 2"},{"label":"ctm-lecture-07-cell-007","title":"Example — Code 1"},{"label":"ctm-lecture-07-cell-008","title":"Slices, examples — Code 1"},{"label":"ctm-lecture-07-cell-009","title":"Some technical terms — Code 1"},{"label":"ctm-lecture-07-cell-010","title":"Example 2 — Code 1"},{"label":"ctm-lecture-07-cell-011","title":"Example 2 — Code 2"},{"label":"ctm-lecture-07-cell-012","title":"Example 2 — Code 3"},{"label":"ctm-lecture-07-cell-013","title":"Reshaping — Code 1"},{"label":"ctm-lecture-07-cell-014","title":"Reshaping — Code 2"},{"label":"ctm-lecture-07-cell-015","title":"Reshaping trick — Code 1"},{"label":"ctm-lecture-07-cell-016","title":"Reshaping trick — Code 2"},{"label":"ctm-lecture-07-cell-017","title":"Changing the diagonal — Code 1"},{"label":"ctm-lecture-07-cell-018","title":"Changing the diagonal — Code 2"},{"label":"ctm-lecture-07-cell-019","title":"Building matrices — Code 1"},{"label":"ctm-lecture-07-cell-020","title":"Methods sum(), max(), min() — Code 1"},{"label":"ctm-lecture-07-cell-021","title":"Boolean arrays — Code 1"},{"label":"ctm-lecture-07-cell-022","title":"Using Boolean arrays — Code 1"},{"label":"ctm-lecture-07-cell-023","title":"Creating Boolean arrays — Code 1"},{"label":"ctm-lecture-07-cell-024","title":"Creating and using Boolean arrays — Code 1"},{"label":"ctm-lecture-07-cell-025","title":"Creating and using Boolean arrays — Code 2"},{"label":"ctm-lecture-07-cell-026","title":"Comparing arrays — Code 1"},{"label":"ctm-lecture-07-cell-027","title":"Array equality — Code 1"},{"label":"ctm-lecture-07-cell-028","title":"Boolean operators for arrays — Code 1"},{"label":"ctm-lecture-07-cell-029","title":"Example — Code 2"},{"label":"ctm-lecture-07-cell-030","title":"Vectorized functions — Code 1"},{"label":"ctm-lecture-07-cell-031","title":"Another vectorised example — Code 1"},{"label":"ctm-lecture-07-cell-032","title":"Images as matrices — Code 1"},{"label":"ctm-lecture-07-cell-033","title":"Arithmetic operations — Code 1"},{"label":"ctm-lecture-07-cell-034","title":"Slices — Code 1"},{"label":"ctm-lecture-07-cell-035","title":"Boolean arrays — Code 2"},{"label":"ctm-lecture-07-cell-036","title":"RGB images — Code 1"},{"label":"ctm-lecture-07-cell-037","title":"Slices — Code 2"},{"label":"ctm-lecture-07-cell-038","title":"Comparison and Boolean operators — Code 1"},{"label":"ctm-lecture-07-cell-039","title":"Other images — Code 1"}]};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for the submission">
+  <div class="ctm-submission-actions">
+    <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+    <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+    <span id="ctm-work-notice" role="status" aria-live="polite">Code and answers are saved in this browser.</span>
+  </div>
+  <p class="ctm-submission-help">Edits are saved on this browser and device. After returning, rerun any code you need. For a PDF submission choose <strong>Save as PDF</strong> in the print dialog. Download the Markdown file for an editable backup.</p>
+</div>
+<script src="../assets/student-work.js" defer></script>
+```
+
 
 ## Lecture 7: More on arrays, more on functions
 
@@ -36,6 +56,7 @@ where the argument is given as three consecutive numbers, e.g. `subplot(211)` (2
 #### The imports needed
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-001
 from numpy import *
 from matplotlib.pyplot import *
 
@@ -44,6 +65,7 @@ from matplotlib.pyplot import *
 ### Using 2 rows, 1 column
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-002
 x = linspace(-2*pi, 2*pi, 100)
 figure(figsize=(8, 4))
 subplot(211) # also possible subplot(2,1,1)                
@@ -57,6 +79,7 @@ legend()
 ## Using 1 row, 2 columns
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-003
 x = linspace(-2*pi, 2*pi, 100)
 figure(figsize=(12, 2))
 subplot(121) # also possible subplot(1,2,1)               
@@ -68,6 +91,7 @@ plot(x, sin(2*x), label="sin(2*x)"); legend()
 ## Using 2 rows, 3 columns
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-004
 x = linspace(-2*pi, 2*pi, 100)
 figure(figsize=(12, 4)) # width and height in inches
 subplot(231)            
@@ -91,13 +115,17 @@ tight_layout()
 
 We can compare the built-in function `range`  with the `numpy` functions `linspace` and `arange`.
 
-```python
-range(start, stop, step)  # only integers, stop not included
-linspace(start, stop, number_of_points)  # stop included
-arange(start, stop, step)                # stop not included
+```{pyodide-python}
+#| label: ctm-lecture-07-cell-005
+from numpy import linspace, arange
+
+print(list(range(0, 10, 2)))  # only integers, stop not included
+print(linspace(0, 10, 6))     # stop included
+print(arange(0, 10, 2))       # stop not included
 ```
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-006
 x1 = arange(0, 10, 2)
 print(x1)
 print(type(x1[0]))
@@ -129,6 +157,7 @@ x_1 + 2x_2 &= 1\\
 $$
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-007
 from numpy import *
 from scipy.linalg import solve
 
@@ -163,6 +192,7 @@ If you omit an index, Numpy assumes you are taking rows only.
 ### Slices, examples
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-008
 M = array([[1,   2,   3,   4  ],
            [10,  20,  30,  40 ],
            [100, 200, 300, 400]])
@@ -180,6 +210,7 @@ print(M[0:2])           # omitting a dimension
 There are three *attributes* `ndim`, `shape` and `size` that can be used on an array.
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-009
 M = array([[1,   2,   3,   4  ],
            [10,  20,  30,  40 ],
            [100, 200, 300, 400]])
@@ -225,10 +256,12 @@ $$
 **5 min, let's go!**
 
 ```{pyodide-python}
-
+#| label: ctm-lecture-07-cell-010
+# Write your code here
 ```
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-011
 M = array([[0, 1, 2, 3],
            [4, 5, 6, 7],
            [8, 9, 10, 11]])
@@ -245,6 +278,7 @@ print(B.ndim)
 ```
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-012
 M = array([[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11]])
 M1 = M[0:2,1:4]
 print(M1)
@@ -262,7 +296,7 @@ You may alter a matrix using slices and direct access.
 M[2, 3] = 2  # don't use M[2][3] = 2
 M[2, :] = some_vector
 M[1:3, :] = some_matrix
-M[1:4; 2:5] = some_matrix
+M[1:4, 2:5] = some_matrix
 ``` 
 The matrices and vectors above **must have the right size** to "fit" in the matrix $M$.
 
@@ -271,11 +305,13 @@ The matrices and vectors above **must have the right size** to "fit" in the matr
 From a given tensor (vector or matrix or higher dimension tensor) one may obtain a new tensor by **reshaping**.
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-013
 A = arange(12)
 print(A)
 ```
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-014
 A1 = A.reshape( (3, 4) )
 print(A1)
 
@@ -286,7 +322,7 @@ A2 = A1.reshape( (2,6))
 print(A2)
 ```
 
-```{pyodide-python}
+```python
 # A2 = A.reshape(2, 3) # error
 ```
 
@@ -295,16 +331,18 @@ print(A2)
 Python can guess one of the dimensions. Give a negative index for the dimension to be guessed.
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-015
 A = arange(12)
 print(A)
 ```
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-016
 A1 = A.reshape(4, -1)
 print(A1)
 ```
 
-```{pyodide-python}
+```python
 # A2 = A.reshape(5, -1) # error
 ```
 
@@ -313,6 +351,7 @@ print(A1)
 For some applications it might be useful to change the diagonal only. This can be done with the **numpy** function **diag_indices**.
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-017
 from numpy import diag_indices
 A = zeros(16)
 B = A.reshape(4,4)
@@ -332,6 +371,7 @@ print(B)
 ```
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-018
 A = arange(16)
 B = A.reshape(4,4)
 
@@ -356,6 +396,7 @@ print(v)
 - `column_stack` to stack vectors in **columns**
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-019
 v0 = array([1, 2])
 v1 = array([3, 4])
 
@@ -371,6 +412,7 @@ print(M2)
 ## Methods `sum()`, `max()`, `min()`
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-020
 A = array([[1, 2, 3, 4],[5, 6, 7, 8]])
 a_sum = A.sum()
 a_max = A.max()
@@ -385,6 +427,7 @@ print("maximum of first row =", row_max)
 # Boolean arrays
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-021
 B1 = array([[True, False],
            [False, True]])
 print(B1,'\n')
@@ -398,6 +441,7 @@ print(B2)
 One may use Boolean arrays to create a `template` for modifying another array:
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-022
 B = array([[True, False], 
            [False, True]])   # the template array
 
@@ -416,6 +460,7 @@ print(M)
 A comparison operator operating on an array, will create a Boolean array.
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-023
 M = array([[2, 3],
            [1, 4]]) 
 B1 = M > 2
@@ -427,6 +472,7 @@ print(B2)
 ## Creating and using Boolean arrays
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-024
 M = array([[2, 3],
            [1, 4]]) 
 B1 = M > 2  # creating a template
@@ -437,6 +483,7 @@ print(M)
 We don't have to create a template variable:
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-025
 M = array([[2, 3],
            [1, 4]]) 
 
@@ -447,6 +494,7 @@ print(M)
 ## Comparing arrays
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-026
 M1 = array([[2, 3],
             [1, 4]]) 
 M2 = array([[0, 5],
@@ -464,6 +512,7 @@ print(C)
 Because array comparisons create Boolean arrays, we need some method for checking equality. We can use the methods `all` or `any`.
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-027
 A = array([[1,2],[3,4]])
 B = array([[1,2],[3,3]])
 
@@ -483,6 +532,7 @@ We cannot use `and`,`or`, `not`, for Boolean arrays. Instead we use following op
 - not: `~A` &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  (the tilde symbol)
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-028
 a = array([True, True, False, False]) 
 b = array([True, False, True, False])
 
@@ -499,6 +549,7 @@ A universal function (or `ufunc`) is a function that operates on arrays in an **
 ### Example
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-029
 x = arange(0, 2*pi, pi/2)
 y = sin(x) # the numpy function sin is a ufunc
 print(x)
@@ -510,6 +561,7 @@ print(y)
 Non-universal functions can be wrapped to behave like universal functions. This is done by the command `vectorize`.
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-030
 # A non-universal function
 def const(x):
     return 1
@@ -527,6 +579,7 @@ plot(x, y2)
 ## Another vectorised example
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-031
 # A non-universal function
 @vectorize
 def heaviside(x): # named after Oliver Heaviside
@@ -544,8 +597,29 @@ plot(x, heaviside(x))    # note: the plot is not correct
 For demonstration purposes, we can use an image of a racoon provided by scipy.
 
 ```{pyodide-python}
-import scipy.misc
-M = scipy.datasets.face(gray = True)  # for starters, use a gray scale
+#| label: ctm-lecture-07-cell-032
+import io
+from pathlib import Path
+import numpy as np
+
+# Load the bundled SciPy image into the browser's Python session.
+if Path("face.npy").exists():
+    _face_rgb = np.load("face.npy", allow_pickle=False)
+else:
+    from pyodide.http import pyfetch
+    _face_response = await pyfetch("face.npy")
+    if not _face_response.ok:
+        raise OSError(f"Could not load face.npy: HTTP {_face_response.status}")
+    _face_rgb = np.load(io.BytesIO(await _face_response.bytes()), allow_pickle=False)
+
+def face(gray=False):
+    image = _face_rgb.copy()
+    if gray:
+        image = (0.21*image[:, :, 0] + 0.71*image[:, :, 1]
+                 + 0.07*image[:, :, 2]).astype(np.uint8)
+    return image
+
+M = face(gray = True)  # for starters, use a gray scale
 print("M:", type(M))
 print("M.shape =", M.shape)
 print("dtype =", M.dtype)
@@ -555,7 +629,8 @@ imshow(M, cmap='gray')   # use a gray scale color map (cmap)
 ## Arithmetic operations
 
 ```{pyodide-python}
-M = scipy.datasets.face(gray = True)
+#| label: ctm-lecture-07-cell-033
+M = face(gray = True)
 M1 = 255-M            # negative image
 M2 = (M/255)**2*255   # quadratic function
 
@@ -571,7 +646,8 @@ imshow(M2, cmap='gray', vmin = 0, vmax = 255)
 ## Slices
 
 ```{pyodide-python}
-M = scipy.datasets.face(gray = True)
+#| label: ctm-lecture-07-cell-034
+M = face(gray = True)
 M1 = M[400:600, :]
 M2 = M[:600, 600: ]
 
@@ -587,8 +663,9 @@ imshow(M2, cmap='gray')
 ## Boolean arrays
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-035
 figure(figsize=(12, 4))
-M = scipy.datasets.face(gray = True)
+M = face(gray = True)
 subplot(131)
 imshow(M, cmap='gray')
 
@@ -604,7 +681,8 @@ imshow(M, cmap='gray')
 ## RGB images
 
 ```{pyodide-python}
-M = scipy.datasets.face()
+#| label: ctm-lecture-07-cell-036
+M = face()
 print("M.shape =", M.shape)
 print("M.ndim =", M.ndim)
 print("dtype =", M.dtype)
@@ -616,7 +694,8 @@ imshow(M)
 ## Slices
 
 ```{pyodide-python}
-M = scipy.datasets.face().copy()  # must make a copy to change it
+#| label: ctm-lecture-07-cell-037
+M = face().copy()  # must make a copy to change it
 
 figure(figsize=(12, 4))
 subplot(131)
@@ -636,7 +715,8 @@ imshow(M)
 ## Comparison and Boolean operators
 
 ```{pyodide-python}
-M = scipy.datasets.face().copy()  # must make a copy to change it
+#| label: ctm-lecture-07-cell-038
+M = face().copy()  # must make a copy to change it
 
 figure(figsize=(8, 4))
 subplot(121)
@@ -661,6 +741,7 @@ Use Python Image Library, PIL.
 > Note: The code below is only necessary in the browser/Pyodide environment, where the image file may not be stored in the local filesystem. In a normal Python interpreter you can use the same code when the file exists locally.
 
 ```{pyodide-python}
+#| label: ctm-lecture-07-cell-039
 import os
 import io
 from js import fetch, Uint8Array
@@ -680,7 +761,7 @@ img = await read_image("MonaLisa.jpg")
 ML = array(img)  # make a numpy array that can be manipulated
 print(ML.shape)
 imshow(ML)
-plt.show()
+show()
 ```
 
 Normal Python reference:
@@ -693,6 +774,21 @@ print(ML.shape)
 ```
 
 ### Exercise: Try this with an image of your choice!
+
+
+```{=html}
+<div class="ctm-note">
+  <label for="ctm-written-answers">My written answers / notes (optional)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="6" placeholder="Include the task or exercise number when answering in writing."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Save or download my work</strong>
+  <div class="ctm-submission-actions">
+    <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+    <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+  </div>
+</div>
+```
 
 <nav class="bottom-page-nav" aria-label="Page navigation">
   <a class="page-nav-link prev" href="lecture06.html">Previous: Lecture 6</a>

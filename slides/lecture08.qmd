@@ -3,6 +3,8 @@ title: "Computational Programming with Python"
 format: html
 filters:
   - pyodide
+resources:
+  - face.npy
 ---
 
 ## Lecture 8: Exceptions and Introduction to OOP
@@ -232,7 +234,6 @@ Finding a root of $f(x) = 0$ where $f(x) = 3x^2 -5$.
 ```{pyodide-python}
 from numpy import *
 from matplotlib.pyplot import *
-%matplotlib inline
 
 x = linspace(-5, 5, )
 plot(x, (lambda x: 3*x**2-5)(x))  #an anonymous function as argument 
@@ -345,7 +346,23 @@ The object `a` is an **instance** of `Nix`.
 
 Example: Hierarchy of **some** built-in exceptions classes:
 
-![exceptions](exceptions.png)
+Selected built-in exceptions (simplified hierarchy):
+
+```text
+BaseException
+├── SystemExit
+├── KeyboardInterrupt
+└── Exception
+    ├── ArithmeticError
+    │   └── ZeroDivisionError
+    ├── LookupError
+    │   ├── IndexError
+    │   └── KeyError
+    ├── TypeError
+    └── ValueError
+```
+
+For the full hierarchy, see the [Python documentation on built-in exceptions](https://docs.python.org/3/library/exceptions.html).
 
 ## Naming conventions
 
@@ -440,7 +457,7 @@ class RationalNumber:
         self.numerator = numerator
         self.denominator = denominator
         
-q = RationalNumber(5, 2)  # Raises a TypeError
+q = RationalNumber(5, 2)  # Both arguments are integers
 ```
 
 ##  Adding methods
@@ -704,10 +721,28 @@ Last lecture, changing the red pixels using slices:
 ```{pyodide-python}
 from numpy import *
 from matplotlib.pyplot import *
-import scipy.misc
-%matplotlib inline
+import io
+from pathlib import Path
+import numpy as np
 
-M = scipy.datasets.face().copy()  # must make a copy to change it
+# Load the bundled SciPy image into the browser's Python session.
+if Path("face.npy").exists():
+    _face_rgb = np.load("face.npy", allow_pickle=False)
+else:
+    from pyodide.http import pyfetch
+    _face_response = await pyfetch("face.npy")
+    if not _face_response.ok:
+        raise OSError(f"Could not load face.npy: HTTP {_face_response.status}")
+    _face_rgb = np.load(io.BytesIO(await _face_response.bytes()), allow_pickle=False)
+
+def face(gray=False):
+    image = _face_rgb.copy()
+    if gray:
+        image = (0.21*image[:, :, 0] + 0.71*image[:, :, 1]
+                 + 0.07*image[:, :, 2]).astype(np.uint8)
+    return image
+
+M = face().copy()  # must make a copy to change it
 M[:, :, 0] = 255  # maximize red for each pixel
 
 imshow(M)
@@ -718,9 +753,7 @@ imshow(M)
 Instead of using slices we could use for loops:
 
 ```{pyodide-python}
-import scipy
-
-M = scipy.datasets.face().copy()
+M = face().copy()
 
 rows, columns, channels = M.shape
 
@@ -762,13 +795,14 @@ set $M_{ij0} = 255, \forall \ i,j$.
 **Let's go, 5 min.**
 
 ```{pyodide-python}
-import scipy 
 import time
 
-M = scipy.datasets.face().copy()
+M = face().copy()
 
 rows, columns, channels = M.shape 
 
+start = time.time()
+# TODO: set the red component to 255.
 
 print(f"Time elapsed: {time.time() - start}")
 
@@ -777,8 +811,7 @@ imshow(M)
 
 ```{pyodide-python}
 import time
-import scipy
-M = scipy.datasets.face().copy()
+M = face().copy()
 
 starttime = time.time() # store time at start point   
 # TODO:  set red component to 255 
@@ -802,8 +835,7 @@ print(f"(For loop, wrong access) Time used: {time.time()-starttime} seconds.")
 
 ```{pyodide-python}
 import time
-import scipy.misc
-M = scipy.datasets.face().copy()
+M = face().copy()
 
 starttime = time.time() # store time at start point   
 

@@ -201,7 +201,7 @@ myfile.close()
 
 ```{pyodide-python}
 names = ["Emma", "Hugo", "Erik", "Josefin", "Mia", "Lukas", "Tim", "Bo"]
-myfile = open('mynames.txt', "w")
+myfile = open('names.txt', "w")
 myfile.write(', '.join(names))
 myfile.close()
 ```
@@ -221,7 +221,7 @@ myfile.close()
 names = ["Emma", "Hugo", "Erik", "Josefin", "Mia", "Lukas", "Tim", "Bo"]
 
 myfile = open('names.txt', 'w')
-myfile.write(" ".join(names))
+myfile.write("\n".join(names))
 myfile.close()
 ```
 
@@ -229,8 +229,14 @@ myfile.close()
 
 > Note: The code below is only necessary in the browser/Pyodide environment, where the local file must already be available in the page filesystem. In a normal Python interpreter you can use the same code when the file exists locally.
 
-```python
+```{pyodide-python}
+myfile = open('mydata.txt', 'w')
+myfile.write('some data\nsome other data\n')
+myfile.close()
+
 myfile = open('mydata.txt', 'r') # create a file for reading
+print(myfile.read())
+myfile.close()
 ```
 
 Normal Python reference:
@@ -282,17 +288,15 @@ print(myfile.readline()) # Line 3
 
 ## File close method
 
-A file has to be closed before it can be reread.
+A file can be reread by closing and reopening it, or by using `seek(0)`.
 
 ```python
 myfile.close() # closes the file object
 ``` 
 
-It is automatically closed when
-- the program ends
-- the enclosing program unit (e.g. function) is left
+A file is automatically closed when its `with` block ends. Otherwise, close it explicitly.
 
-Before a file closes, you won't see any changes in an external editor.
+Writing can be buffered; `flush()` or `close()` makes buffered changes available.
 
 ## Example &hyphen; Reading from a file
 
@@ -323,7 +327,7 @@ Assuming that the names in names.txt has been written as one name per row, we ca
 ```{pyodide-python}
 from random import shuffle
 
-myfile = open('mynames.txt', 'r')
+myfile = open('names.txt', 'r')
 L = myfile.readlines()
 myfile.close()
 
@@ -338,7 +342,7 @@ print(L)
 
 Define a function that takes a filename and a maximum group size as arguments. The function can read the names from the file and then print random groups using the maximum group size. 
 
-```python
+```{pyodide-python}
 def print_groups(filename, max_size):
    ...          
 print_groups("names.txt", 3)
@@ -368,7 +372,7 @@ When reading tabular data, you can use `readline()` or `readlines()`, and then u
 
 When using a spreadsheet (e.g. LibreOffice Calc), you can save the file as a CSV file. In a a CSV file, data on one row is separated by a comma or a semicolon.
 
-![csvFile](http://cmc.education/slides/notebookImages/csvFile.png)
+![csvFile](https://cmc.education/slides/notebookImages/csvFile.png)
 
 ## The `with` statement
 
@@ -404,7 +408,7 @@ file5 = open('file5.dat', 'wb') # writing to binary file
 file6 = open('file5.dat', 'rb') # reading fron binary file
 ```
 
-The modes `'r'`, `'r+'`, `rb`, and `'a'` require that the file exists.
+The modes `'r'`, `'r+'`, and `'rb'` require that the file exists. The mode `'a'` creates the file if it does not exist.
 
 #### File append example
 

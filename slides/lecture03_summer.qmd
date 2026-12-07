@@ -7,6 +7,25 @@ resources:
   - floatz.png
 ---
 
+
+```{=html}
+<script>
+globalThis.ctmWorkConfig = {"projectId":"python-crashcourse","pageId":"lecture-03","title":"Python Crash Course","pageName":"Lecture 3","cells":[{"label":"ctm-lecture-03-cell-001","title":"Basic string formatting — Code 1"},{"label":"ctm-lecture-03-cell-002","title":"Basic string formatting — Code 2"},{"label":"ctm-lecture-03-cell-003","title":"f-strings — Code 1"},{"label":"ctm-lecture-03-cell-004","title":"Old string formatting — Code 1"},{"label":"ctm-lecture-03-cell-005","title":"Old string formatting — Code 2"},{"label":"ctm-lecture-03-cell-006","title":"Old string formatting — Code 3"},{"label":"ctm-lecture-03-cell-007","title":"Formatting numbers using f-strings — Code 1"},{"label":"ctm-lecture-03-cell-008","title":"Alignment and decimals — Code 1"},{"label":"ctm-lecture-03-cell-009","title":"Decimals and scientific notation — Code 1"},{"label":"ctm-lecture-03-cell-010","title":"Dictionaries — Code 1"},{"label":"ctm-lecture-03-cell-011","title":"Dictionaries — Code 2"},{"label":"ctm-lecture-03-cell-012","title":"Adding and deleting — Code 1"},{"label":"ctm-lecture-03-cell-013","title":"Datatypes of keys — Code 1"},{"label":"ctm-lecture-03-cell-014","title":"Looping through dictionaries — Code 1"},{"label":"ctm-lecture-03-cell-015","title":"Looping through dictionaries — Code 2"},{"label":"ctm-lecture-03-cell-016","title":"Looping through dictionaries — Code 3"},{"label":"ctm-lecture-03-cell-017","title":"Definition: — Code 1"},{"label":"ctm-lecture-03-cell-018","title":"Definition: — Code 2"},{"label":"ctm-lecture-03-cell-019","title":"Definition: — Code 3"},{"label":"ctm-lecture-03-cell-020","title":"Operations on Sets — Code 1"},{"label":"ctm-lecture-03-cell-021","title":"No duplicate elements — Code 1"},{"label":"ctm-lecture-03-cell-022","title":"Example — Code 1"},{"label":"ctm-lecture-03-cell-023","title":"Packing and unpacking — Code 1"},{"label":"ctm-lecture-03-cell-024","title":"The swapping trick! — Code 1"},{"label":"ctm-lecture-03-cell-025","title":"but: — Code 1"},{"label":"ctm-lecture-03-cell-026","title":"Floating point numbers -- The number e — Code 1"},{"label":"ctm-lecture-03-cell-027","title":"Floating point numbers -- The number e — Code 2"},{"label":"ctm-lecture-03-cell-028","title":"How to create a Floating Point Number? — Code 1"},{"label":"ctm-lecture-03-cell-029","title":"How to create a Floating Point Number? — Code 2"},{"label":"ctm-lecture-03-cell-030","title":"Comparing floating point numbers — Code 1"},{"label":"ctm-lecture-03-cell-031","title":"Comparing floating point numbers — Code 2"},{"label":"ctm-lecture-03-cell-032","title":"Comparing floating point numbers — Code 3"},{"label":"ctm-lecture-03-cell-033","title":"Comparing floating point numbers — Code 4"},{"label":"ctm-lecture-03-cell-034","title":"Definition (Maching epsilon): — Code 1"},{"label":"ctm-lecture-03-cell-035","title":"What precision do I have at what number — Code 1"},{"label":"ctm-lecture-03-cell-036","title":"What precision do I have at what number — Code 2"},{"label":"ctm-lecture-03-cell-037","title":"What precision do I have at what number — Code 3"},{"label":"ctm-lecture-03-cell-038","title":"Infinite and Not a Number — Code 1"},{"label":"ctm-lecture-03-cell-039","title":"Infinite and Not a Number — Code 2"}]};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for the submission">
+  <div class="ctm-submission-actions">
+    <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+    <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+    <span id="ctm-work-notice" role="status" aria-live="polite">Code and answers are saved in this browser.</span>
+  </div>
+  <p class="ctm-submission-help">Edits are saved on this browser and device. After returning, rerun any code you need. For a PDF submission choose <strong>Save as PDF</strong> in the print dialog. Download the Markdown file for an editable backup.</p>
+</div>
+<script src="../assets/student-work.js" defer></script>
+```
+
+
 ## Lecture 3: String Formatting, other Container Types and Floating Point Numbers
 
 ### Center for Mathematical Sciences, Lund University
@@ -30,6 +49,7 @@ Book p. 43
 - Using keywords:
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-001
 str1 = "I'm a {somethingelse}.".format(somethingelse = "string")
 str2 = "I'm a {something}.".format(something = 10)
 something = 10
@@ -41,6 +61,7 @@ print(str3)
 - Using positional arguments:
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-002
 print("Two strings, {} and {}.".format("a", "b"))
 ```
 
@@ -49,6 +70,7 @@ print("Two strings, {} and {}.".format("a", "b"))
 An elegant alternative in modern Python is the use of `f-strings`.
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-003
 quantity = 33.45
 other_quantity = 2
 text = f"""
@@ -64,6 +86,7 @@ To enable this interpretation of the text enclosed in `{...}` the string has to 
 - for strings
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-004
 course_code = "NUMA01"
 print("This course’s code is %s" % course_code)
 ```
@@ -71,6 +94,7 @@ print("This course’s code is %s" % course_code)
 - for integers
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-005
 nb_students = 16
 print("There are %i students" % nb_students)
 ```
@@ -78,6 +102,7 @@ print("There are %i students" % nb_students)
  - for floats
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-006
 average_grade = 3.4
 print("Average grade: %f" % average_grade)
 ```
@@ -90,6 +115,7 @@ See for example [**C** function printf](https://en.cppreference.com/w/c/io/fprin
 We can right-align numbers at some position which is written after a colon.
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-007
 print("number      square")
 print("------------------")
 for i in range(-2, 3):
@@ -102,6 +128,7 @@ for i in range(-2, 3):
 We can add `.2f`to show two decimals:
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-008
 from numpy import arange
 print("number      square")
 print("------------------")
@@ -114,6 +141,7 @@ for i in arange(0.2, 0.5, 0.1):
 More examples
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-009
 quantity = 33.45
 print(f"five decimals: {quantity:0.5f}")
 print(f"scientific notation with two decimals: {quantity:0.2e}")
@@ -126,11 +154,13 @@ A dictionary is an unordered structure of `key:value` pairs. It is similar to a 
 One indicates dictionaries by curly brackets:
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-010
 homework = {'Alice': True, 'Bob': False}
 homework['Alice']
 ```
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-011
 homework['Bob'] = True
 homework['Bob']
 ```
@@ -138,6 +168,7 @@ homework['Bob']
 ## Adding and deleting
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-012
 homework = {'Alice': True, 'Bob': False, 'Alice': False}
 homework['Caesar'] = True
 print(homework)
@@ -153,6 +184,7 @@ Note: The keys must be **unique**.
 Any **immutable** (unchangable) object can be used as a key, e.g. strings, numbers, Booleans, etc are fine, but **not list**s.
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-013
 my_dict = {1: "alpha", 2: "beta", 3: "gamma", "lang": "Greek", 5: [1,2,3]}
 print(my_dict[1])
 print(my_dict[5])
@@ -169,16 +201,19 @@ A dictionary is an object with the following useful methods: `keys`, `items`, `v
 By default a dictionary is considered as a list of keys:
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-014
 for key in homework:  # or homework.keys()
     print(f"The key {key} has the value {homework[key]}.")
 ```
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-015
 for key, value in homework.items():  # using the items method
     print(f"{key}: {value}")
 ```
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-016
 for value in homework.values():  # using the value method
     print(value)
 ```
@@ -200,6 +235,7 @@ Sets are containers which mimic sets in their mathematical sense:
 A set is a collection of well defined and distinct objects, considered as an object in its own right. (Wikipedia)
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-017
 fruits = set(['apple', 'pear', 'banana', 'banana'])
 print(fruits)
 ```
@@ -207,10 +243,12 @@ print(fruits)
 The most important operation is `in`, meaning $\in$ (is element of):
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-018
 'plum' in fruits
 ```
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-019
 'pear' in fruits
 ```
 
@@ -221,6 +259,7 @@ The most important operation is `in`, meaning $\in$ (is element of):
 - $A/B$, relative complement &hyphen; subtract operation
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-020
 fruitbasket = set(['apple', 'pear', 'banana', 'banana'])
 print(fruitbasket)
 rotten = set(['pear', 'orange'])
@@ -243,6 +282,7 @@ print("goodfruits =", goodfruits)
 This is reflected in Python by
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-021
 s = {'apple', 'apple', 'pear'}
 print(s)
 set(['apple', 'apple', 'pear']) == set(['apple', 'pear'])
@@ -256,6 +296,7 @@ A **tuple** is an **immutable** list. Immutable means that it cannot be modified
 ### Example
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-022
 my_tuple = (1, 2, 3) # our first tuple
 my_tuple = 1, 2, 3   # parentheses not required
 print("The length of my_tuple is", len(my_tuple))  # same as for lists
@@ -273,19 +314,26 @@ print(type(singleton))
 
 One may assign several variables at once by **unpacking** a list or a tuple:
 
-```python
-
+```{pyodide-python}
+#| label: ctm-lecture-03-cell-023
 a, b = 0, 1     # a gets value 0 and b gets value 1
+print(a, b)
 a, b = [0, 1]   # exactly the same
+print(a, b)
 (a, b) = 0, 1   # same
+print(a, b)
 [a, b] = [0, 1] # same
+print(a, b)
 ```
 
 ### The swapping trick!
 
-```python
-
+```{pyodide-python}
+#| label: ctm-lecture-03-cell-024
+a, b = 0, 1
+print("Before:", a, b)
 a, b = b, a
+print("After:", a, b)
 ```
 
 ## A final word on tuples
@@ -302,6 +350,7 @@ a, b = b, a    # the swap trick, equivalent to
 ```
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-025
 t1 = a, b = [0, 1]
 print(type(t1))
 
@@ -340,6 +389,7 @@ The number $e$ can be defined as
 $$e = e^1 = \exp(1) = \lim_{n\to\infty} \Big ( 1 + \frac{1}{n} \Big )^n.$$
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-026
 from numpy import *
 
 e = exp(1)
@@ -351,6 +401,7 @@ print(f"{e:2.16f}")
 ```
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-027
 n = 100000000000000000
 e = (1 + 1/n)**n
 print(f"{e:2.16f}")
@@ -361,6 +412,7 @@ print(f"{e:2.16f}")
 - By typing it:
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-028
 a = 3.012
 b = 30.12e-1
 c = 0.3012e+1
@@ -374,6 +426,7 @@ print(d)
 - As a result from a computation
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-029
 n = 2       # This is an integer
 a = n/n     # This is a float
 m = int(n/n)
@@ -387,6 +440,7 @@ print(m)
 Operations on floating point numbers rarely return the exact result:
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-030
 a = 0.4 - 0.3
 print(f"{a:2.18f}")
 ```
@@ -394,16 +448,19 @@ print(f"{a:2.18f}")
 This fact matters when **comparing** floating point numbers:
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-031
 (0.4 - 0.3) == 0.1
 ```
 
 Never compare floats using `==`. Ask instead if they are `near`:
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-032
 abs((0.4 - 0.3) - 0.1) < 1e-13
 ```
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-033
 from numpy import exp, inf, nan # not a number
 #print(exp(1000.))
 a = inf
@@ -484,6 +541,7 @@ $$
 See also
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-034
 import sys
 sys.float_info.epsilon
 ```
@@ -502,6 +560,7 @@ $$(4-2) 2^{-52} = \frac{2}{4503599627370496} \approx 0.00000000000000044408921$$
 $3.5$ itself is actually exactly representable by a float, but the amount of precision numbers we have at that scale is that value. The smallest number you can add or subtract to a value between $2$ and $4$ is that value. That is the resolution of the values you are working with when working between $2$ and $4$ using a float.
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-035
 prec = (4-2) * 2**-52
 print(f"prec for 3.5 is {prec}")
 ```
@@ -513,10 +572,12 @@ print(f"prec for 3.5 is {prec}")
 **5min, let's go!**
 
 ```{pyodide-python}
-
+#| label: ctm-lecture-03-cell-036
+# Write your code here
 ```
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-037
 prec = (2**14 - 2**13)* 2**-52
 print(f"prec for 13689 is {prec}")
 
@@ -557,6 +618,7 @@ Numbers bigger than the maximal floating point number $\mathrm{fl_{max}}$ genera
 Numbers smaller than the minimal floating point number $\mathrm{fl_{min}}$ generate subnormalized numbers or `not a number`, short `nan`. This leads to unexpected behavior.
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-038
 x = nan
 print(x < 0)
 print(x > 0)
@@ -566,6 +628,7 @@ print(x == x)
 The float `inf` behaves much more as expected:
 
 ```{pyodide-python}
+#| label: ctm-lecture-03-cell-039
 print(0 < inf)
 print(inf <= inf)
 print(inf == inf)
@@ -573,6 +636,21 @@ print(-inf < inf)
 print(inf - inf)
 print(exp(-inf))
 print(exp(1/inf))
+```
+
+
+```{=html}
+<div class="ctm-note">
+  <label for="ctm-written-answers">My written answers / notes (optional)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="6" placeholder="Include the task or exercise number when answering in writing."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Save or download my work</strong>
+  <div class="ctm-submission-actions">
+    <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+    <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+  </div>
+</div>
 ```
 
 <nav class="bottom-page-nav" aria-label="Page navigation">

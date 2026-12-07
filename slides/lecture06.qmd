@@ -237,7 +237,6 @@ print(xs[-1])  # the last point is 10
 
 ```{pyodide-python}
 from matplotlib.pyplot import *
-%matplotlib inline
 plot(xs, sin(xs))
 ```
 
@@ -658,7 +657,7 @@ $A$ is a **transformation matrix** of $f$, $y = f(x) = Ax$
 
 Let $\mathbf{e_1}, \mathbf{e_2}$ be two basis vectors and let $A$ be a transformation matrix that rotates a vector $\mathbf{u} = x\mathbf{e_1} + y\mathbf{e_2}$ by an angle $\alpha $. To find $A$ it suffices to consider the basis vectors.
 
-![rotated basis](http://cmc.education/slides/notebookImages/rotatedBasis.svg)
+![rotated basis](https://cmc.education/slides/notebookImages/rotatedBasis.svg)
 
 Now $ A\mathbf{u} = xA\mathbf{e_1} + yA\mathbf{e_1} = x\mathbf{e_1}' + y\mathbf{e_2}'$
 
@@ -667,7 +666,6 @@ Now $ A\mathbf{u} = xA\mathbf{e_1} + yA\mathbf{e_1} = x\mathbf{e_1}' + y\mathbf{
 ```{pyodide-python}
 from matplotlib.pyplot import *
 from numpy import *
-%matplotlib inline
 alpha = pi/2
 A = array([[cos(alpha), -sin(alpha)],
            [sin(alpha), cos(alpha)]])
@@ -691,11 +689,6 @@ plot(*AP, 'ro')  # unpack to get x and y
 
 ```
 
-<nav class="bottom-page-nav" aria-label="Page navigation">
-  <a class="page-nav-link prev" href="lecture05.html">Previous: Lecture 5</a>
-  <a class="page-nav-link next" href="lecture07.html">Next: Lecture 7</a>
-</nav>
-
 ```{pyodide-python}
 alpha = pi/2
 A = array([[cos(alpha), -sin(alpha)],
@@ -712,3 +705,8 @@ plot(*AM)  # unpack to get a x-list and a y-list
 ```{pyodide-python}
 
 ```
+
+<nav class="bottom-page-nav" aria-label="Page navigation">
+  <a class="page-nav-link prev" href="lecture05.html">Previous: Lecture 5</a>
+  <a class="page-nav-link next" href="lecture07.html">Next: Lecture 7</a>
+</nav>

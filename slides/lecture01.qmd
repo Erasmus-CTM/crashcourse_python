@@ -14,7 +14,7 @@ Lecturer: `Robert Klöfkorn` (Malin Christersson)
 
 ## This lecture
 
-- About this course
+- About these materials
 - About Python
 - Data types and variables
 - Conditional expressions
@@ -33,7 +33,7 @@ Claus Führer, Jan Erik Solem, Olivier Verdier (2nd ed.), 2021
 
 [www.packtpub.com](https://www.packtpub.com)
 
-Available as [__eBook__](https://ebookcentral.proquest.com/lib/lund/detail.action?docID=6703044) in the LU library.
+For Lund University users, this book is available as an [eBook through the university library](https://ebookcentral.proquest.com/lib/lund/detail.action?docID=6703044). Readers at other institutions may consult their own library or the publisher.
 
 ## Why Python?
 
@@ -55,11 +55,11 @@ But for what we want to do here it is very suitable, because
 - suitable for (smaller) computation in terms of speed
 - one of the most popular programing languages right now
 
-It provides all that we want to teach in this course and for what you need during your studies at LU.
+It provides tools for exploring the mathematical and scientific tasks discussed in these materials.
 
-## Why should you take this course very serious?
+## Why programming matters in mathematics and physics
 
-Many courses in the Math and Physics education include programming projects at all stages of the education. 
+Programming projects are common throughout mathematics and physics education. The following examples come from courses at Lund University. 
 In Physics roughly 30% of the total credits are obtained through solving computational tasks. Most of these tasks involve analyzing experimental data gathered during the labs.
 
 - `MATB21`Project: Develop functions to perform (numerical) integration, optimization, and Taylor expansion of various multivariable functions. Test different visualization methods.
@@ -82,17 +82,13 @@ In Physics roughly 30% of the total credits are obtained through solving computa
 
 **And many more...**
 
-### Premisses
+### Working with Python here
 
-- We work with Python version &ge; 3.x
+- We use Python 3. The interactive code boxes run in the browser with **Pyodide**, so there is no need to install Python to use this page.
+- Select **Run Code** to execute an example.
+- If you prefer to run code outside the browser, you can optionally [install Python 3](https://www.python.org/downloads/) and use an editor, IPython or Jupyter notebook.
 
-- We use an `IPython` shell
-
-- We use the work environment `Spyder` (feel free to use any other IDE of your choice)
-
-- We work (later) with the IPython notebook
-
-- We start our programs with
+We start some examples with
 
 ```{pyodide-python}
 from numpy import *
@@ -357,7 +353,7 @@ else:
     print(-x)
 ```
 
-![Example_of_a_block_command.jpg](https://canvas.education.lu.se/files/2715564/download?download_frd=1)
+The indented lines under `if` and `else` form separate code blocks. Only the block corresponding to the condition is executed.
 
 ### One branch
 
@@ -409,14 +405,14 @@ You can iterate in Python by using
 
 a `while` loop
 
-```{pyodide-python}
+```python
 while some_condition:
     # code that is repeated
 ```
 
 or a `for` loop
 
-```{pyodide-python}
+```python
 for some_variable in some_set_of_values:
     # code that is repeated
 ```
@@ -550,18 +546,11 @@ from numpy import *
 print(exp(1j*pi))
 ```
 
-### Configuration of Spyder
+### Running Python outside the browser (optional)
 
-Find the `Preferences`:
+To run programs locally, [install Python 3](https://www.python.org/downloads/) and use an editor or notebook of your choice. Install any additional packages required by your local scripts, such as NumPy or Matplotlib.
 
-`Tools - Preferences` (Windows/Linux)
-
-`Python - Preferences` (Mac)
-
-Choose `Editor` and the tab `Advanced settings`, then click `Edit template for new modules`. 
-A file with the name `template.py` will be opened where you can enter the code for imports that will be included in all new files. 
-
-See instructions on Canvas for more information.
+For the interactive examples on this page, **no local installation is required**: Python runs in the browser through Pyodide.
 
 ## How to run a piece of code 
 
@@ -571,9 +560,7 @@ There are two phases in Python programming:
 For Task 2, one needs to give the code to the Python interpreter
 which reads the code and figures out what to do with it.
 
-Short snippets of code can be written directly in the interpreter
-and executed interactively. We use the interpreter `IPython` which
-has extra features.
+Short snippets of code can be executed in the interactive boxes on this page, or in a locally installed Python interpreter. IPython is an optional enhanced Python interpreter.
 
 For writing a larger program, one generally uses a text editor which
 can highlight code in a good way.

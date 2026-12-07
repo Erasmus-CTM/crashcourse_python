@@ -95,7 +95,7 @@ L6 = ['a', 'b', 'c']
 # L6 = []
 print(L6[-1])
 print(len(L6))
-# L7 = ['d'] + L6 
+L7 = ['d'] + L6 
 print(L7)
 L6.append('d')
 print(L6[-1])
@@ -304,7 +304,7 @@ The interval $[-\infty, a)$ means: take all numbers strictly lower than $a$, cf.
 
 From a list `L`, create the red sublists. **5 min, let's go!**
 
-![lists](http://cmc.education/slides/notebookImages/lists.svg)
+![lists](https://cmc.education/slides/notebookImages/lists.svg)
 
 ```{pyodide-python}
 L = list(range(10))
@@ -478,7 +478,7 @@ a_0 &= c \\
 a_{n+1} &= f(a_n), n \ge 0
 \end{cases}
 
-```{pyodide-python}
+```python
 a = c              # some initial value c
 n = 100            # for some n
 for i in range(n): 
@@ -515,7 +515,7 @@ Choose a directory and click on `New -> Python 3`.
 
 Rename the Notebook at the top. Write some code. Click on <kbd>shift</kbd> + <kbd>enter</kbd> to execute.
 
-<img src="http://cmc.education/slides/notebookImages/notebook1.png" alt="notebook1" align="center" style="border:2px solid #ccc; border-radius: 5px; max-width: 100%; height: auto; display: block; margin: 0 auto;"/>
+<img src="https://cmc.education/slides/notebookImages/notebook1.png" alt="notebook1" align="center" style="border:2px solid #ccc; border-radius: 5px; max-width: 100%; height: auto; display: block; margin: 0 auto;"/>
 
 ## Notebooks &hyphen; code
 
@@ -525,8 +525,6 @@ Imports, variables, functions, etc. that you make in cell, are available in succ
 from numpy import *
 from matplotlib.pyplot import *
 
-# use a magic function for rendering matplotlib plots
-%matplotlib inline  
 x = linspace(0, 4*pi, 100)
 y = sin(x)
 ```
@@ -545,7 +543,7 @@ Using the tools in the toolbar, you can move cells up or down.
 
 To delete a cell use the scissors tool.
 
-<img src="http://cmc.education/slides/notebookImages/notebook2.png" alt="notebook2" align="center" style="border:2px solid #ccc; border-radius: 5px; max-width: 100%; height: auto; display: block; margin: 0 auto;"/>
+<img src="https://cmc.education/slides/notebookImages/notebook2.png" alt="notebook2" align="center" style="border:2px solid #ccc; border-radius: 5px; max-width: 100%; height: auto; display: block; margin: 0 auto;"/>
 
 ## Notebooks &hyphen; text
 
@@ -587,11 +585,11 @@ You make a display style formula by enclosing the code between double dollar sig
 
 $$\int_0^\pi\!\sin(2x)\,dx$$
 
-## Interactive slideshows (like this one)
+## Interactive slideshows in Jupyter (optional)
 
 To make interactive slideshows, you must install RISE (or jupyterlab-rise).
 
-For more information see [anaconda.org/conda-forge/rise](anaconda.org/conda-forge/rise)
+For more information see [anaconda.org/conda-forge/rise](https://anaconda.org/conda-forge/rise)
 
 <nav class="bottom-page-nav" aria-label="Page navigation">
   <a class="page-nav-link prev" href="lecture01.html">Previous: Lecture 1</a>
