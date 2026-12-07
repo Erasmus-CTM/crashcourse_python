@@ -3,13 +3,112 @@ title: "Sheet Two"
 format: html
 filters:
   - pyodide
+engine: markdown
+resources:
+  - ../assets/student-work.js
+  - ../assets/student-work.css
 ---
 
-NUMA01: Computational Programming with Python  
-Malin Christersson, Robert Klöfkorn  
+```{=html}
+<link rel="stylesheet" href="../assets/student-work.css">
+<script>
+globalThis.ctmWorkConfig = {
+  "projectId": "python-crashcourse",
+  "pageId": "sheet-02",
+  "title": "Python Crashcourse",
+  "pageName": "Exercise Sheet 2",
+  "cells": [
+    {
+      "label": "ctm-sheet-02-cell-001",
+      "title": "Task 2 — code box 1"
+    },
+    {
+      "label": "ctm-sheet-02-cell-002",
+      "title": "Task 3 — code box 2"
+    },
+    {
+      "label": "ctm-sheet-02-cell-003",
+      "title": "Task 4 — code box 3"
+    },
+    {
+      "label": "ctm-sheet-02-cell-004",
+      "title": "Task 4 — code box 4"
+    },
+    {
+      "label": "ctm-sheet-02-cell-005",
+      "title": "Task 5 — code box 5"
+    },
+    {
+      "label": "ctm-sheet-02-cell-006",
+      "title": "Task 6 — code box 6"
+    },
+    {
+      "label": "ctm-sheet-02-cell-007",
+      "title": "Task 7 — code box 7"
+    },
+    {
+      "label": "ctm-sheet-02-cell-008",
+      "title": "Task 8 — code box 8"
+    },
+    {
+      "label": "ctm-sheet-02-cell-009",
+      "title": "Task 8 — code box 9"
+    },
+    {
+      "label": "ctm-sheet-02-cell-010",
+      "title": "Task 9 — code box 10"
+    },
+    {
+      "label": "ctm-sheet-02-cell-011",
+      "title": "Task 10 — code box 11"
+    },
+    {
+      "label": "ctm-sheet-02-cell-012",
+      "title": "Task 11 — code box 12"
+    },
+    {
+      "label": "ctm-sheet-02-cell-013",
+      "title": "Task 12 — code box 13"
+    },
+    {
+      "label": "ctm-sheet-02-cell-014",
+      "title": "Task 14.1 – Build the list $u$ — code box 14"
+    },
+    {
+      "label": "ctm-sheet-02-cell-015",
+      "title": "Task 14.2 – Build `td`, plot $t_d$ versus `u`, and plot the error — code box 15"
+    },
+    {
+      "label": "ctm-sheet-02-cell-016",
+      "title": "Task 14.2 – Build `td`, plot $t_d$ versus `u`, and plot the error — code box 16"
+    }
+  ]
+};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for your work">
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+  <span id="ctm-work-notice" role="status" aria-live="polite">Code and written answers are saved in this browser.</span>
+  <p class="ctm-submission-help">Use Print / Save as PDF to open your browser's print dialog, then choose Save as PDF. Download the editable Markdown copy for a backup. Neither action uploads your work.</p>
+</div>
+```
+
+::: {.callout-note}
+## Saving your work
+
+Your edits to the Python boxes and the written-answer box at the bottom of this page are saved automatically **in this browser on this device**. Return using the same website address and browser to continue. Python variables and outputs are not saved: rerun the cells you need after returning or refreshing. A green **Executed** mark means the code ran without a Python exception; it does not check your answer.
+:::
+
+
+*Originally used in NUMA01: Computational Programming with Python at Lund University.*  
+**Original material:** Malin Christersson, Robert Klöfkorn  
 
 The purpose of this training assignment is to work with lists and `for` loops.  
-You should start working on these exercises during the scheduled computer lab hours and complete them on your own at home.
+You can work through the interactive exercises at your own pace, in a browser or with a local Python 3 installation.
 
 This assignment has 14 tasks.
 
@@ -21,17 +120,14 @@ Solutions: [Sheet 2 Solutions](sheet_2_solutions.qmd)
 
 ### Task 1
 
-Read the debugging documentation for Spyder:  
-<https://docs.spyder-ide.org/5/panes/debugging.html>  
-
-While you are there, check for other interesting topics that you want to know about your editor.  
-If you are using a different editor, then find out how to do debugging in your editor.
+Explore how to inspect intermediate values when debugging Python. On this page, you can add `print()` statements to examine variables while a program runs. For step-by-step debugging with breakpoints, use any Python 3 editor with a debugger installed locally (optional).
 
 ### Task 2
 
-Implement the following `for` loop and inspect each iteration with the debugger.
+Run the following `for` loop and inspect its iterations. In the browser, add a `print()` statement to examine selected values of `i` and `x`; with a local debugger, you can step through the iterations.
 
 ```{pyodide-python}
+#| label: ctm-sheet-02-cell-001
 #| read-only: false
 x = 0.5  # x_0
 for i in range(200):
@@ -50,6 +146,7 @@ Note: For $x_0 < 1$ the above iteration is called a fixed point iteration, becau
 Recall the `if` statement from the lecture and check whether the expression $x^2 + 0.25x - 5$ is zero for $x = 2.3$.
 
 ```{pyodide-python}
+#| label: ctm-sheet-02-cell-002
 #| read-only: false
 x = 2.3
 
@@ -63,6 +160,7 @@ x = 2.3
 Try out this code segment from the lecture and test the listed commands.
 
 ```{pyodide-python}
+#| label: ctm-sheet-02-cell-003
 #| read-only: false
 L = [1, 2]
 L3 = 3 * L
@@ -73,6 +171,7 @@ print("L3:", L3)
 Now test:
 
 ```{pyodide-python}
+#| label: ctm-sheet-02-cell-004
 #| read-only: false
 # Test index access on L3
 L = [1, 2]
@@ -90,6 +189,7 @@ print("L3[-1] =", L3[-1])
 What does the following command do?
 
 ```{pyodide-python}
+#| label: ctm-sheet-02-cell-005
 #| read-only: false
 L = [1, 2]
 L3 = 3 * L
@@ -106,6 +206,7 @@ Add a comment in the code (or write in text) explaining what happens.
 Concatenate `L3` and `L4` to a new list `L5`.
 
 ```{pyodide-python}
+#| label: ctm-sheet-02-cell-006
 #| read-only: false
 L = [1, 2]
 L3 = 3 * L
@@ -121,6 +222,7 @@ L4 = [k**2 for k in L3]
 Use the command `range` and a list comprehension to generate a list with 100 equidistantly spaced values between (and including) 0 and 1.
 
 ```{pyodide-python}
+#| label: ctm-sheet-02-cell-007
 #| read-only: false
 # TODO:
 # Use range and a list comprehension to create a list x_vals
@@ -136,6 +238,7 @@ n = 100
 What does this code do?
 
 ```{pyodide-python}
+#| label: ctm-sheet-02-cell-008
 #| read-only: false
 s = 0
 for i in range(0, 500):
@@ -146,6 +249,7 @@ print(s)
 and this one:
 
 ```{pyodide-python}
+#| label: ctm-sheet-02-cell-009
 #| read-only: false
 ss = [0]
 for i in range(1, 500):
@@ -168,6 +272,7 @@ Again, like in Task 7, set up a list with the name `xplot` which contains 100 eq
 Pay attention to the `append`-method for lists. You might need to generate an empty list first.
 
 ```{pyodide-python}
+#| label: ctm-sheet-02-cell-010
 #| read-only: false
 # TODO:
 # Build xplot with 100 equidistant values between 0 and 1 using a for-loop.
@@ -190,6 +295,7 @@ print("Number of elements in xplot:", len(xplot))
 Set up a list `yplot` which contains the values $\arctan(x)$ for all the `x` in `xplot`.
 
 ```{pyodide-python}
+#| label: ctm-sheet-02-cell-011
 #| read-only: false
 import math
 
@@ -211,6 +317,7 @@ Make a plot of `yplot` versus `xplot`.
 Use the command `plot`. Depending on your environment, you might also need to run `show()` to show the plot.
 
 ```{pyodide-python}
+#| label: ctm-sheet-02-cell-012
 #| read-only: false
 # Simple plot of yplot versus xplot.
 
@@ -233,6 +340,7 @@ plt.show()
 Compute $\sum_{i=1}^{200} \frac{1}{\sqrt{i}}$.
 
 ```{pyodide-python}
+#| label: ctm-sheet-02-cell-013
 #| read-only: false
 # Compute the sum from i = 1 to 200 of 1/sqrt(i)
 
@@ -272,6 +380,7 @@ with $n = 0, \dots, 1000$, $h = \frac{1}{1000}$ and $a = -0.5$.
    Build up the complete list from the recursion formula.
 
 ```{pyodide-python}
+#| label: ctm-sheet-02-cell-014
 #| read-only: false
 import math
 
@@ -319,6 +428,7 @@ Set axis labels and a title (investigate the commands `xlabel`, `ylabel` and `ti
 Hint: when you need multiple independent plots, create a new figure for each using `fig, ax = plt.subplots()` and then call `ax.plot(...)`, `ax.set_xlabel(...)`, etc.
 
 ```{pyodide-python}
+#| label: ctm-sheet-02-cell-015
 #| read-only: false
 import math
 import matplotlib.pyplot as plt
@@ -355,6 +465,7 @@ plt.show()
 If you have time, plot both the approximation and the exact solution in the same figure and compare the result. The approximation is quite good, so you might want to plot the difference between the approximation and the exact solution instead.
 
 ```{pyodide-python}
+#| label: ctm-sheet-02-cell-016
 #| read-only: false
 import math
 import matplotlib.pyplot as plt
@@ -379,6 +490,24 @@ plt.show()
 The mathematical background to this problem will be taught in later courses when you become familiar with differential equations.
 
 Good luck!
+
+
+## Written answers and notes
+
+```{=html}
+<div class="ctm-written-answers">
+  <label for="ctm-written-answers">Written answers / notes (optional — include the task or example number)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="8" placeholder="Write your explanations, calculations, or notes here."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Keep a copy of your work</strong>
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+</div>
+<script src="../assets/student-work.js" defer></script>
+```
 
 <nav class="bottom-page-nav" aria-label="Page navigation">
   <span class="page-nav-link prev is-disabled">Previous</span>

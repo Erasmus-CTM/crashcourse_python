@@ -1,3 +1,5 @@
+globalThis.ctmInteractiveCells = globalThis.ctmInteractiveCells || [];
+
 /**
  * Factory function to create different types of cells based on options.
  * @param {Object} cellData - JSON object containing code, id, and options.
@@ -111,6 +113,7 @@ class InteractiveCell extends BaseCell {
         this.editor = null;
         this.setupElement();
         this.setupMonacoEditor();
+        globalThis.ctmInteractiveCells.push(this);
     }
 
     /**
@@ -155,6 +158,18 @@ class InteractiveCell extends BaseCell {
 
         // Append buttons to the leftButtonsDiv
         leftButtonsDiv.appendChild(runCodeButton);
+        const runStatus = document.createElement("span");
+        runStatus.id = `qpyodide-run-status-${this.id}`;
+        runStatus.className = "qpyodide-run-status";
+        runStatus.setAttribute("role", "status");
+        runStatus.setAttribute("aria-live", "polite");
+        leftButtonsDiv.appendChild(runStatus);
+        const saveStatus = document.createElement('span');
+        saveStatus.id = `qpyodide-save-status-${this.id}`;
+        saveStatus.className = 'qpyodide-save-status';
+        saveStatus.setAttribute('role', 'status');
+        saveStatus.setAttribute('aria-live', 'polite');
+        leftButtonsDiv.appendChild(saveStatus);
 
         // Create Reset button
         var resetButton = document.createElement('button');
@@ -224,6 +239,10 @@ class InteractiveCell extends BaseCell {
 
         // Retrieve the previously created document elements
         this.runButton = document.getElementById(`qpyodide-button-run-${this.id}`);
+        this.runStatus = document.getElementById(
+            `qpyodide-run-status-${this.id}`
+        );
+        this.saveStatus = document.getElementById(`qpyodide-save-status-${this.id}`);
         this.resetButton = document.getElementById(`qpyodide-button-reset-${this.id}`);
         this.copyButton = document.getElementById(`qpyodide-button-copy-${this.id}`);
         this.editorDiv = document.getElementById(`qpyodide-editor-${this.id}`);
@@ -248,9 +267,14 @@ class InteractiveCell extends BaseCell {
                     fontSize: '17.5pt',              // Bootstrap is 1 rem
                     renderLineHighlight: "none",     // Disable current line highlighting
                     hideCursorInOverviewRuler: true,  // Remove cursor indictor in right hand side scroll bar
-                    readOnly: thiz.options['read-only'] ?? false
+                    readOnly: thiz.options['read-only'] === true || thiz.options['read-only'] === 'true'
                 }
             );
+
+            thiz.editor.onDidChangeModelContent(() => {
+                thiz.runStatus.textContent = "";
+                thiz.runStatus.className = "qpyodide-run-status";
+            });
         
             // Store the official counter ID to be used in keyboard shortcuts
             thiz.editor.__qpyodideCounter = thiz.id;
@@ -272,6 +296,53 @@ class InteractiveCell extends BaseCell {
             const model = thiz.editor.getModel();
             // Set EOL for the model
             model.setEOL(monaco.editor.EndOfLineSequence.LF);
+
+            // Saving is opt-in: other course pages retain their existing behaviour.
+            const workConfig = globalThis.ctmWorkConfig;
+            if (workConfig?.projectId && workConfig?.pageId) {
+                const label = thiz.options.label || `cell-${thiz.id}`;
+                thiz.ctmWorkKey = `ctm-work-v1:${workConfig.projectId}:code:${workConfig.pageId}:${label}`;
+                thiz.ctmAutosaveTimer = null;
+                thiz.ctmFlushSave = () => {
+                    if (!thiz.editor) return;
+                    if (thiz.ctmAutosaveTimer !== null) {
+                        clearTimeout(thiz.ctmAutosaveTimer);
+                        thiz.ctmAutosaveTimer = null;
+                    }
+                    try {
+                        localStorage.setItem(thiz.ctmWorkKey, thiz.editor.getValue());
+                        thiz.saveStatus.textContent = '✓ Saved locally';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-saved';
+                    } catch (_error) {
+                        thiz.saveStatus.textContent = 'Not saved: download your work';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-error';
+                    }
+                };
+                try {
+                    const saved = localStorage.getItem(thiz.ctmWorkKey);
+                    if (saved !== null) {
+                        thiz.editor.setValue(saved);
+                        thiz.saveStatus.textContent = '✓ Restored locally';
+                        thiz.saveStatus.className = 'qpyodide-save-status is-saved';
+                    } else {
+                        thiz.ctmFlushSave();
+                    }
+                } catch (_error) {
+                    thiz.saveStatus.textContent = 'Not saved: download your work';
+                    thiz.saveStatus.className = 'qpyodide-save-status is-error';
+                }
+                // Attach after restoring, so restoration does not masquerade as editing.
+                thiz.editor.onDidChangeModelContent(() => {
+                    thiz.saveStatus.textContent = 'Saving…';
+                    thiz.saveStatus.className = 'qpyodide-save-status';
+                    if (thiz.ctmAutosaveTimer !== null) clearTimeout(thiz.ctmAutosaveTimer);
+                    thiz.ctmAutosaveTimer = setTimeout(thiz.ctmFlushSave, 300);
+                });
+                window.addEventListener('pagehide', thiz.ctmFlushSave);
+                document.addEventListener('visibilitychange', () => {
+                    if (document.visibilityState === 'hidden') thiz.ctmFlushSave();
+                });
+            }
         
             // Dynamically modify the height of the editor window if new lines are added.
             let ignoreEvent = false;
@@ -374,7 +445,9 @@ class InteractiveCell extends BaseCell {
         
         // Add a click event listener to the copy button
         thiz.resetButton.onclick = function () {
+            if (thiz.ctmFlushSave && !window.confirm('Reset this code box? This replaces its locally saved work with the original code.')) return;
             thiz.editor.setValue(thiz.editor.__qpyodideinitialCode);
+            if (thiz.ctmFlushSave) thiz.ctmFlushSave();
         };
     }
 
@@ -404,9 +477,12 @@ class InteractiveCell extends BaseCell {
     async runCode(code) {
         
         // Check if we have an execution lock
-        if (this.executeLock) return; 
+        if (this.executionLock) return; 
         
         this.disableInteractiveCells();
+
+        this.runStatus.textContent = "⏳ Running...";
+        this.runStatus.className = "qpyodide-run-status";
 
         // Force wait procedure
         await mainPyodide;
@@ -420,18 +496,26 @@ class InteractiveCell extends BaseCell {
 
         console.log("Running code!");
         // Obtain results from the base class
+        let succeeded = true;
         try {
             // Always check to see if the user adds new packages
-            await mainPyodide.loadPackagesFromImports(code);
+        await mainPyodide.loadPackagesFromImports(code);
 
-            // Process result
-            const output = await mainPyodide.runPythonAsync(code);
+        // Start each execution without an earlier Matplotlib figure
+        await mainPyodide.runPythonAsync(`
+        import matplotlib.pyplot as plt
+        plt.close("all")
+        `);
+
+        // Process result
+        const output = await mainPyodide.runPythonAsync(code);
 
             // Add output
             qpyodideAddToOutputArray(output, "stdout");
         } catch (err) {
             // Add error message
             qpyodideAddToOutputArray(err, "stderr");
+            succeeded = false;
             // TODO: There has to be a way to remove the Pyodide portion of the errors... 
         }
 
@@ -446,7 +530,7 @@ class InteractiveCell extends BaseCell {
         if (/\S/.test(result)) {
             // Display results as HTML elements to retain output styling
             const div = document.createElement("div");
-            div.innerHTML = result;
+            div.textContent = result;
             pre.appendChild(div);
         } else {
             // If nothing is present, hide the element.
@@ -469,7 +553,11 @@ class InteractiveCell extends BaseCell {
 
             this.outputGraphDiv.appendChild(graphFigure);
         }
+        this.runStatus.textContent = succeeded ? "✓ Executed" : "✕ Error";
 
+        this.runStatus.className = succeeded
+            ? "qpyodide-run-status is-success"
+            : "qpyodide-run-status is-error";
         // Re-enable execution
         this.enableInteractiveCells();
     }

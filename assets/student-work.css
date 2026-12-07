@@ -1,0 +1,84 @@
+/* CTM project controls, reused for the crashcourse. */
+.ctm-submission-tools {
+  padding: .9rem 1rem;
+  border: 1px solid var(--bs-border-color, #bbb);
+  border-radius: .45rem;
+  margin: 1.15rem 0 1.5rem;
+}
+.ctm-submission-tools label, .ctm-written-answers label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: .35rem;
+}
+#ctm-student-name, textarea.ctm-note-field {
+  box-sizing: border-box;
+  display: block;
+  padding: .45rem .6rem;
+  border-radius: .35rem;
+  border: 1px solid var(--bs-border-color, #bbb);
+  background: var(--bs-body-bg, white);
+  color: var(--bs-body-color, #222);
+}
+#ctm-student-name { width: min(100%, 28rem); }
+textarea.ctm-note-field { width: 100%; min-height: 9rem; resize: vertical; }
+.ctm-submission-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+  margin: .65rem 0;
+}
+.ctm-submission-help {
+  font-size: .88rem;
+  color: var(--bs-secondary-color, #666);
+  margin: .7rem 0 0;
+}
+#ctm-work-notice, .qpyodide-save-status {
+  color: var(--bs-secondary-color, #666);
+  font-size: .87rem;
+}
+.qpyodide-save-status { margin-left: .65rem; }
+.qpyodide-save-status.is-saved { color: #176b38; }
+.qpyodide-save-status.is-error { color: #a51f32; }
+.qpyodide-editor-toolbar-left-buttons { flex-wrap: wrap; }
+.ctm-print-report { display: none; }
+
+@media print {
+  @page { margin: 16mm; }
+  /* Only the export button activates this report; ordinary browser printing
+     must never hide the whole teaching page when no report was created. */
+  body.ctm-printing > *:not(.ctm-print-report) { display: none !important; }
+  body.ctm-printing > .ctm-print-report {
+    display: block !important;
+    position: static !important;
+    max-width: 100% !important;
+    color: #141414 !important;
+    background: white !important;
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+  .ctm-print-report h1 { font-size: 19pt; margin: 0 0 .4cm; }
+  .ctm-print-report h2 { font-size: 15pt; margin: .55cm 0 .2cm; }
+  .ctm-print-report h3 { font-size: 11pt; margin: .35cm 0 .15cm; }
+  .ctm-print-help { font-size: 9pt; color: #555; }
+  .ctm-print-task { break-before: auto; margin: .7cm 0 .4cm; }
+  .ctm-print-code, .ctm-print-output, .ctm-print-answer {
+    border: 1px solid #ddd;
+    padding: .3cm;
+    margin: .1cm 0 .35cm;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    break-inside: auto;
+  }
+  .ctm-print-code, .ctm-print-output { font: 9pt/1.35 Consolas, monospace; }
+  .ctm-print-plot {
+    display: block;
+    max-width: 100%;
+    max-height: 155mm;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    break-inside: avoid;
+    margin: .3cm 0;
+  }
+}

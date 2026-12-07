@@ -3,10 +3,77 @@ title: "Sheet Five"
 format: html
 filters:
   - pyodide
+engine: markdown
+resources:
+  - ../assets/student-work.js
+  - ../assets/student-work.css
 ---
 
-NUMA01: Computational Programming with Python  
-Malin Christersson, Robert Klofkorn  
+```{=html}
+<link rel="stylesheet" href="../assets/student-work.css">
+<script>
+globalThis.ctmWorkConfig = {
+  "projectId": "python-crashcourse",
+  "pageId": "sheet-05",
+  "title": "Python Crashcourse",
+  "pageName": "Exercise Sheet 5",
+  "cells": [
+    {
+      "label": "ctm-sheet-05-cell-001",
+      "title": "Task 1 — code box 1"
+    },
+    {
+      "label": "ctm-sheet-05-cell-002",
+      "title": "Task 2 — code box 2"
+    },
+    {
+      "label": "ctm-sheet-05-cell-003",
+      "title": "Task 3 — code box 3"
+    },
+    {
+      "label": "ctm-sheet-05-cell-004",
+      "title": "Task 4 — code box 4"
+    },
+    {
+      "label": "ctm-sheet-05-cell-005",
+      "title": "Task 5 - Integrals — code box 5"
+    },
+    {
+      "label": "ctm-sheet-05-cell-006",
+      "title": "Task 6 - Integrals and plots — code box 6"
+    },
+    {
+      "label": "ctm-sheet-05-cell-007",
+      "title": "Task 7 - Zeros of a function — code box 7"
+    },
+    {
+      "label": "ctm-sheet-05-cell-008",
+      "title": "Task 8 - Zeros of a parameter dependent function — code box 8"
+    }
+  ]
+};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for your work">
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+  <span id="ctm-work-notice" role="status" aria-live="polite">Code and written answers are saved in this browser.</span>
+  <p class="ctm-submission-help">Use Print / Save as PDF to open your browser's print dialog, then choose Save as PDF. Download the editable Markdown copy for a backup. Neither action uploads your work.</p>
+</div>
+```
+
+::: {.callout-note}
+## Saving your work
+
+Your edits to the Python boxes and the written-answer box at the bottom of this page are saved automatically **in this browser on this device**. Return using the same website address and browser to continue. Python variables and outputs are not saved: rerun the cells you need after returning or refreshing. A green **Executed** mark means the code ran without a Python exception; it does not check your answer.
+:::
+
+
+*Originally used in NUMA01: Computational Programming with Python at Lund University.*  
+**Original material:** Malin Christersson, Robert Klöfkorn  
 
 This assignment has 8 tasks.
 
@@ -28,6 +95,7 @@ p(x) = a x^3 + b x^2 + c x + d.
 $$
 
 ```{pyodide-python}
+#| label: ctm-sheet-05-cell-001
 #| read-only: false
 # TODO: implement the polynomial p(x) = a x^3 + b x^2 + c x + d.
 ```
@@ -38,6 +106,7 @@ Rewrite your polynomial from the previous task such that the coefficients are
 represented by a list (of length 4).
 
 ```{pyodide-python}
+#| label: ctm-sheet-05-cell-002
 #| read-only: false
 # TODO: implement the polynomial using a list of coefficients.
 ```
@@ -48,6 +117,7 @@ Discuss with your colleagues how to use packing/unpacking techniques to use
 a list as input for the polynomial from the first task.
 
 ```{pyodide-python}
+#| label: ctm-sheet-05-cell-003
 #| read-only: false
 # TODO: discuss and test packing/unpacking with your polynomial function.
 ```
@@ -58,6 +128,7 @@ Rewrite your polynomial such that arbitrary polynomials can be represented, i.e.
 lists of coefficients of arbitrary length.
 
 ```{pyodide-python}
+#| label: ctm-sheet-05-cell-004
 #| read-only: false
 # TODO: implement a general polynomial for an arbitrary coefficient list.
 ```
@@ -86,6 +157,7 @@ The method to integrate a function $f$ over an interval $[a, b]$ is `quad(f, a, 
 It returns a tuple with the approximated solution and the estimated error.
 
 ```{pyodide-python}
+#| label: ctm-sheet-05-cell-005
 #| read-only: false
 # TODO: compute the integral using quad and report the result and error.
 ```
@@ -97,6 +169,7 @@ $[0, 2\pi]$ and plot the results versus $\omega$.
 Label the axes and add a title to the plot.
 
 ```{pyodide-python}
+#| label: ctm-sheet-05-cell-006
 #| read-only: false
 # TODO: compute the integral for many omega values and plot the results.
 ```
@@ -108,6 +181,7 @@ $p(x) = x^2 + x - 3$. Use your implemented polynomial with the appropriate
 coefficients.
 
 ```{pyodide-python}
+#| label: ctm-sheet-05-cell-007
 #| read-only: false
 # TODO: use fsolve to compute the positive root of x^2 + x - 3.
 ```
@@ -124,8 +198,27 @@ for $a \in [1, 5]$ versus $a$.
 Do the zeros depend linearly on $a$?
 
 ```{pyodide-python}
+#| label: ctm-sheet-05-cell-008
 #| read-only: false
 # TODO: compute and plot positive roots versus a in [1, 5].
+```
+
+
+## Written answers and notes
+
+```{=html}
+<div class="ctm-written-answers">
+  <label for="ctm-written-answers">Written answers / notes (optional — include the task or example number)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="8" placeholder="Write your explanations, calculations, or notes here."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Keep a copy of your work</strong>
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+</div>
+<script src="../assets/student-work.js" defer></script>
 ```
 
 <nav class="bottom-page-nav" aria-label="Page navigation">

@@ -3,10 +3,65 @@ title: "Sheet Four"
 format: html
 filters:
   - pyodide
+engine: markdown
+resources:
+  - ../assets/student-work.js
+  - ../assets/student-work.css
 ---
 
-NUMA01: Computational Programming with Python  
-Malin Christersson, Robert Klöfkorn  
+```{=html}
+<link rel="stylesheet" href="../assets/student-work.css">
+<script>
+globalThis.ctmWorkConfig = {
+  "projectId": "python-crashcourse",
+  "pageId": "sheet-04",
+  "title": "Python Crashcourse",
+  "pageName": "Exercise Sheet 4",
+  "cells": [
+    {
+      "label": "ctm-sheet-04-cell-001",
+      "title": "Task 1 — code box 1"
+    },
+    {
+      "label": "ctm-sheet-04-cell-002",
+      "title": "Task 2 — code box 2"
+    },
+    {
+      "label": "ctm-sheet-04-cell-003",
+      "title": "Task 3 – Complex valued functions — code box 3"
+    },
+    {
+      "label": "ctm-sheet-04-cell-004",
+      "title": "Task 5 – Newton's Method — code box 4"
+    },
+    {
+      "label": "ctm-sheet-04-cell-005",
+      "title": "Extra Task 6 — code box 5"
+    }
+  ]
+};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for your work">
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+  <span id="ctm-work-notice" role="status" aria-live="polite">Code and written answers are saved in this browser.</span>
+  <p class="ctm-submission-help">Use Print / Save as PDF to open your browser's print dialog, then choose Save as PDF. Download the editable Markdown copy for a backup. Neither action uploads your work.</p>
+</div>
+```
+
+::: {.callout-note}
+## Saving your work
+
+Your edits to the Python boxes and the written-answer box at the bottom of this page are saved automatically **in this browser on this device**. Return using the same website address and browser to continue. Python variables and outputs are not saved: rerun the cells you need after returning or refreshing. A green **Executed** mark means the code ran without a Python exception; it does not check your answer.
+:::
+
+
+*Originally used in NUMA01: Computational Programming with Python at Lund University.*  
+**Original material:** Malin Christersson, Robert Klöfkorn  
 
 The purpose of this training assignment is to experiment more with plotting and functions.  
 This assignment has 6 tasks.
@@ -22,6 +77,7 @@ Solutions: [Sheet 4 Solutions](sheet_4_solutions.qmd)
 Implement the following code.
 
 ```{pyodide-python}
+#| label: ctm-sheet-04-cell-001
 #| read-only: false
 from numpy import *
 import matplotlib.pyplot as plt
@@ -45,6 +101,7 @@ plt.show()
 Read Chapter 6, section *Formatting* to learn how to change the plotting style and add a legend.
 
 ```{pyodide-python}
+#| label: ctm-sheet-04-cell-002
 #| read-only: false
 # TODO: experiment with plotting styles and legends.
 ```
@@ -59,7 +116,10 @@ The complex valued function $f(\varphi, r) = r e^{i \varphi}$ describes a circle
 
 Then let $r$ vary from 0.1 to 1.0 and plot the corresponding concentric circles. You should see several circles centered at the origin.
 
+![Example of the expected concentric-circles plot from the original assignment.](original_files/concentric-circles-original.png){fig-alt="Ten concentric circles centred at the origin in the complex plane" width="440"}
+
 ```{pyodide-python}
+#| label: ctm-sheet-04-cell-003
 #| read-only: false
 # TODO: implement f(phi, r) and plot concentric circles for varying r.
 ```
@@ -84,6 +144,7 @@ Start from a value $x_0$ and stop when $|x_{n+1} - x_n| < \text{TOL}$ or after a
 Write a function `newton` that takes `f`, `fp` (the derivative), `x0` (start value), and `tol` (tolerance). It should return the last value and a flag `conv` indicating whether convergence was observed. Try the method with a function `myfunc` of your choice and its derivative `myfuncp`.
 
 ```{pyodide-python}
+#| label: ctm-sheet-04-cell-004
 #| read-only: false
 # TODO: implement Newton's method and test it with your own function.
 ```
@@ -93,8 +154,27 @@ Write a function `newton` that takes `f`, `fp` (the derivative), `x0` (start val
 Compare the number of iterations needed to find a root within tolerance $1\times 10^{-8}$ for Newton's method and for the bisection method from Exercise 3. Store the values $|x_{n+1} - x_n|$ for each iteration $n$ for both methods and plot iteration number versus $|x_{n+1} - x_n|$. Discuss what you observe.
 
 ```{pyodide-python}
+#| label: ctm-sheet-04-cell-005
 #| read-only: false
 # TODO: compare Newton vs. bisection iteration errors and plot the results.
+```
+
+
+## Written answers and notes
+
+```{=html}
+<div class="ctm-written-answers">
+  <label for="ctm-written-answers">Written answers / notes (optional — include the task or example number)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="8" placeholder="Write your explanations, calculations, or notes here."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Keep a copy of your work</strong>
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+</div>
+<script src="../assets/student-work.js" defer></script>
 ```
 
 <nav class="bottom-page-nav" aria-label="Page navigation">

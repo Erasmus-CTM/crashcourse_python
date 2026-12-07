@@ -3,10 +3,61 @@ title: "Sheet Twelve"
 format: html
 filters:
   - pyodide
+engine: markdown
+resources:
+  - ../assets/student-work.js
+  - ../assets/student-work.css
 ---
 
-NUMA01: Computational Programming with Python  
-Malin Christersson, Robert Klofkorn  
+```{=html}
+<link rel="stylesheet" href="../assets/student-work.css">
+<script>
+globalThis.ctmWorkConfig = {
+  "projectId": "python-crashcourse",
+  "pageId": "sheet-12",
+  "title": "Python Crashcourse",
+  "pageName": "Exercise Sheet 12",
+  "cells": [
+    {
+      "label": "ctm-sheet-12-cell-001",
+      "title": "Task 1 — code box 1"
+    },
+    {
+      "label": "ctm-sheet-12-cell-002",
+      "title": "Task 2 — code box 2"
+    },
+    {
+      "label": "ctm-sheet-12-cell-003",
+      "title": "Task 3 — code box 3"
+    },
+    {
+      "label": "ctm-sheet-12-cell-004",
+      "title": "Task 4 — code box 4"
+    }
+  ]
+};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for your work">
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+  <span id="ctm-work-notice" role="status" aria-live="polite">Code and written answers are saved in this browser.</span>
+  <p class="ctm-submission-help">Use Print / Save as PDF to open your browser's print dialog, then choose Save as PDF. Download the editable Markdown copy for a backup. Neither action uploads your work.</p>
+</div>
+```
+
+::: {.callout-note}
+## Saving your work
+
+Your edits to the Python boxes and the written-answer box at the bottom of this page are saved automatically **in this browser on this device**. Return using the same website address and browser to continue. Python variables and outputs are not saved: rerun the cells you need after returning or refreshing. A green **Executed** mark means the code ran without a Python exception; it does not check your answer.
+:::
+
+
+*Originally used in NUMA01: Computational Programming with Python at Lund University.*  
+**Original material:** Malin Christersson, Robert Klöfkorn  
 
 This exercise demonstrates the use of matplotlib's GUI and continues Training Exercise 11.  
 This assignment has 4 tasks.
@@ -24,6 +75,7 @@ Obtain the code for the Axes Demo and run it. While there also look at other
 examples you find interesting.
 
 ```{pyodide-python}
+#| label: ctm-sheet-12-cell-001
 #| read-only: false
 # TODO: obtain and run the Axes Demo example.
 ```
@@ -35,6 +87,7 @@ Plotting and run it. Compare with the 3D plotting examples that you find on the
 matplotlib documentation page.
 
 ```{pyodide-python}
+#| label: ctm-sheet-12-cell-002
 #| read-only: false
 # TODO: obtain and run a 3D plotting example from the book.
 ```
@@ -53,6 +106,7 @@ when $x_0$ and $\omega$ are given. Plot these two functions over the interval
 $[0, 2\pi]$ in the way you plotted them in Training Assignment 11, Task 2 and 3.
 
 ```{pyodide-python}
+#| label: ctm-sheet-12-cell-003
 #| read-only: false
 # TODO: plot sin(omega x) and its Taylor polynomial for given x0 and omega.
 ```
@@ -66,8 +120,27 @@ all necessary text to make your program a good demonstration tool for Taylor's
 theorem.
 
 ```{pyodide-python}
+#| label: ctm-sheet-12-cell-004
 #| read-only: false
 # TODO: build a GUI to vary x0 and omega interactively.
+```
+
+
+## Written answers and notes
+
+```{=html}
+<div class="ctm-written-answers">
+  <label for="ctm-written-answers">Written answers / notes (optional — include the task or example number)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="8" placeholder="Write your explanations, calculations, or notes here."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Keep a copy of your work</strong>
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+</div>
+<script src="../assets/student-work.js" defer></script>
 ```
 
 <nav class="bottom-page-nav" aria-label="Page navigation">

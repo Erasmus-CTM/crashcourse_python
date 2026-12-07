@@ -3,10 +3,57 @@ title: "Sheet Seven"
 format: html
 filters:
   - pyodide
+engine: markdown
+resources:
+  - ../assets/student-work.js
+  - ../assets/student-work.css
 ---
 
-NUMA01: Computational Programming with Python  
-Claus Fuhrer, Malin Christersson, Robert Klofkorn  
+```{=html}
+<link rel="stylesheet" href="../assets/student-work.css">
+<script>
+globalThis.ctmWorkConfig = {
+  "projectId": "python-crashcourse",
+  "pageId": "sheet-07",
+  "title": "Python Crashcourse",
+  "pageName": "Exercise Sheet 7",
+  "cells": [
+    {
+      "label": "ctm-sheet-07-cell-001",
+      "title": "Task 1 — code box 1"
+    },
+    {
+      "label": "ctm-sheet-07-cell-002",
+      "title": "Task 2 — code box 2"
+    },
+    {
+      "label": "ctm-sheet-07-cell-003",
+      "title": "Task 3 — code box 3"
+    }
+  ]
+};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for your work">
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+  <span id="ctm-work-notice" role="status" aria-live="polite">Code and written answers are saved in this browser.</span>
+  <p class="ctm-submission-help">Use Print / Save as PDF to open your browser's print dialog, then choose Save as PDF. Download the editable Markdown copy for a backup. Neither action uploads your work.</p>
+</div>
+```
+
+::: {.callout-note}
+## Saving your work
+
+Your edits to the Python boxes and the written-answer box at the bottom of this page are saved automatically **in this browser on this device**. Return using the same website address and browser to continue. Python variables and outputs are not saved: rerun the cells you need after returning or refreshing. A green **Executed** mark means the code ran without a Python exception; it does not check your answer.
+:::
+
+
+*Originally used in NUMA01: Computational Programming with Python at Lund University.*  
+**Original material:** Claus Führer, Malin Christersson, Robert Klöfkorn  
 
 This assignment has 3 tasks.
 
@@ -26,6 +73,7 @@ matrices are real and that their eigenvectors are orthogonal. Try to verify this
 theorem by using square random matrices of dimensions not less than 5.
 
 ```{pyodide-python}
+#| label: ctm-sheet-07-cell-001
 #| read-only: false
 # TODO: verify the theorem for random symmetric matrices of size >= 5.
 ```
@@ -53,6 +101,7 @@ Do this task by using the NumPy command `diag` and alternatively by using
 for-loops. Write a function that takes a vector and returns such a matrix.
 
 ```{pyodide-python}
+#| label: ctm-sheet-07-cell-002
 #| read-only: false
 # TODO: build the matrix using np.diag and for-loops.
 ```
@@ -69,8 +118,27 @@ as input to get a matrix $D$. Compute the matrix $\sin(D)$. Multiply this matrix
 with the one-vector (a vector filled with 1's) and plot the result versus $u$.
 
 ```{pyodide-python}
+#| label: ctm-sheet-07-cell-003
 #| read-only: false
 # TODO: compute sin(D) * ones and plot the result versus u.
+```
+
+
+## Written answers and notes
+
+```{=html}
+<div class="ctm-written-answers">
+  <label for="ctm-written-answers">Written answers / notes (optional — include the task or example number)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="8" placeholder="Write your explanations, calculations, or notes here."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Keep a copy of your work</strong>
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+</div>
+<script src="../assets/student-work.js" defer></script>
 ```
 
 <nav class="bottom-page-nav" aria-label="Page navigation">

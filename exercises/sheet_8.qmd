@@ -3,10 +3,81 @@ title: "Sheet Eight"
 format: html
 filters:
   - pyodide
+engine: markdown
+resources:
+  - ../assets/student-work.js
+  - ../assets/student-work.css
 ---
 
-NUMA01: Computational Programming with Python  
-Malin Christersson, Robert Klofkorn  
+```{=html}
+<link rel="stylesheet" href="../assets/student-work.css">
+<script>
+globalThis.ctmWorkConfig = {
+  "projectId": "python-crashcourse",
+  "pageId": "sheet-08",
+  "title": "Python Crashcourse",
+  "pageName": "Exercise Sheet 8",
+  "cells": [
+    {
+      "label": "ctm-sheet-08-cell-001",
+      "title": "Task 2 — code box 1"
+    },
+    {
+      "label": "ctm-sheet-08-cell-002",
+      "title": "Task 3 — code box 2"
+    },
+    {
+      "label": "ctm-sheet-08-cell-003",
+      "title": "Task 4 — code box 3"
+    },
+    {
+      "label": "ctm-sheet-08-cell-004",
+      "title": "Task 5 — code box 4"
+    },
+    {
+      "label": "ctm-sheet-08-cell-005",
+      "title": "Task 6 — code box 5"
+    },
+    {
+      "label": "ctm-sheet-08-cell-006",
+      "title": "Task 7 — code box 6"
+    },
+    {
+      "label": "ctm-sheet-08-cell-007",
+      "title": "Task 8 — code box 7"
+    },
+    {
+      "label": "ctm-sheet-08-cell-008",
+      "title": "Task 9 — code box 8"
+    },
+    {
+      "label": "ctm-sheet-08-cell-009",
+      "title": "Task 10 — code box 9"
+    }
+  ]
+};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for your work">
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+  <span id="ctm-work-notice" role="status" aria-live="polite">Code and written answers are saved in this browser.</span>
+  <p class="ctm-submission-help">Use Print / Save as PDF to open your browser's print dialog, then choose Save as PDF. Download the editable Markdown copy for a backup. Neither action uploads your work.</p>
+</div>
+```
+
+::: {.callout-note}
+## Saving your work
+
+Your edits to the Python boxes and the written-answer box at the bottom of this page are saved automatically **in this browser on this device**. Return using the same website address and browser to continue. Python variables and outputs are not saved: rerun the cells you need after returning or refreshing. A green **Executed** mark means the code ran without a Python exception; it does not check your answer.
+:::
+
+
+*Originally used in NUMA01: Computational Programming with Python at Lund University.*  
+**Original material:** Malin Christersson, Robert Klöfkorn  
 
 In this exercise we define some classes to start to become familiar with the
 principle syntax and methods.  
@@ -28,6 +99,7 @@ Obtain the `RationalNumber` example for the lecture and add a method for
 subtraction. Use the operator `__sub__`.
 
 ```{pyodide-python}
+#| label: ctm-sheet-08-cell-001
 #| read-only: false
 # TODO: obtain the RationalNumber example and add __sub__.
 ```
@@ -41,6 +113,7 @@ subtraction. Use the operator `__sub__`.
 Define a class `ComplexNumber` and write an appropriate `__init__` method.
 
 ```{pyodide-python}
+#| label: ctm-sheet-08-cell-002
 #| read-only: false
 # TODO: define ComplexNumber and its __init__ method.
 ```
@@ -51,6 +124,7 @@ Write a method which returns the complex number's real part, and one which
 returns the imaginary part.
 
 ```{pyodide-python}
+#| label: ctm-sheet-08-cell-003
 #| read-only: false
 # TODO: add methods that return the real and imaginary parts.
 ```
@@ -60,6 +134,7 @@ returns the imaginary part.
 Write methods `is_imaginary` and `is_real`. They should return Boolean answers.
 
 ```{pyodide-python}
+#| label: ctm-sheet-08-cell-004
 #| read-only: false
 # TODO: add is_real and is_imaginary methods.
 ```
@@ -70,6 +145,7 @@ Write a representation method which represents a complex number in the
 mathematical notation $a + i b$.
 
 ```{pyodide-python}
+#| label: ctm-sheet-08-cell-005
 #| read-only: false
 # TODO: add a __repr__ method returning "a + i b".
 ```
@@ -79,6 +155,7 @@ mathematical notation $a + i b$.
 Write a method which returns the complex number's argument and absolute value.
 
 ```{pyodide-python}
+#| label: ctm-sheet-08-cell-006
 #| read-only: false
 # TODO: add methods for argument and modulus.
 ```
@@ -88,6 +165,7 @@ Write a method which returns the complex number's argument and absolute value.
 Write a method which checks if two complex numbers are equal.
 
 ```{pyodide-python}
+#| label: ctm-sheet-08-cell-007
 #| read-only: false
 # TODO: add an equality check for ComplexNumber.
 ```
@@ -101,6 +179,7 @@ appropriate, make sure that the result is independent of the order of the
 arguments.
 
 ```{pyodide-python}
+#| label: ctm-sheet-08-cell-008
 #| read-only: false
 # TODO: add arithmetic methods for ComplexNumber.
 ```
@@ -111,8 +190,27 @@ Test your implementation by comparing to the Python native complex
 implementation.
 
 ```{pyodide-python}
+#| label: ctm-sheet-08-cell-009
 #| read-only: false
 # TODO: test your ComplexNumber implementation against Python's complex type.
+```
+
+
+## Written answers and notes
+
+```{=html}
+<div class="ctm-written-answers">
+  <label for="ctm-written-answers">Written answers / notes (optional — include the task or example number)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="8" placeholder="Write your explanations, calculations, or notes here."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Keep a copy of your work</strong>
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+</div>
+<script src="../assets/student-work.js" defer></script>
 ```
 
 <nav class="bottom-page-nav" aria-label="Page navigation">

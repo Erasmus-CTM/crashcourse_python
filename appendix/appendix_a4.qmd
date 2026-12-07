@@ -5,6 +5,25 @@ filters:
   - pyodide
 ---
 
+
+```{=html}
+<script>
+globalThis.ctmWorkConfig = {"projectId":"python-crashcourse","pageId":"appendix-a4","title":"Python Crash Course","pageName":"Appendix A.4","cells":[{"label":"ctm-appendix-a4-cell-001","title":"Example E.47 (Defining functions in Python) — Code 1"},{"label":"ctm-appendix-a4-cell-002","title":"Exercise E.48 — Code 1"},{"label":"ctm-appendix-a4-cell-003","title":"Exercise E.48 — Code 2"},{"label":"ctm-appendix-a4-cell-004","title":"Exercise E.49 — Code 1"},{"label":"ctm-appendix-a4-cell-005","title":"Example E.50 — Code 1"},{"label":"ctm-appendix-a4-cell-006","title":"Example E.51 — Code 1"},{"label":"ctm-appendix-a4-cell-007","title":"Example E.52 — Code 1"},{"label":"ctm-appendix-a4-cell-008","title":"Example E.53 (Plotting with datatype list) — Code 1"},{"label":"ctm-appendix-a4-cell-009","title":"Exercise E.54 — Code 1"},{"label":"ctm-appendix-a4-cell-010","title":"Exercise E.55 — Code 1"},{"label":"ctm-appendix-a4-cell-011","title":"Example E.56 (Features of numpy arrays) — Code 1"},{"label":"ctm-appendix-a4-cell-012","title":"Example E.57 — Code 1"},{"label":"ctm-appendix-a4-cell-013","title":"Example E.61 — Code 1"}]};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for the submission">
+  <div class="ctm-submission-actions">
+    <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+    <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+    <span id="ctm-work-notice" role="status" aria-live="polite">Code and answers are saved in this browser.</span>
+  </div>
+  <p class="ctm-submission-help">Edits are saved on this browser and device. After returning, rerun any code you need. For a PDF submission choose <strong>Save as PDF</strong> in the print dialog. Download the Markdown file for an editable backup.</p>
+</div>
+<script src="../assets/student-work.js" defer></script>
+```
+
+
 ## Functions in Python
 
 ### How to define a function in Python
@@ -13,6 +32,7 @@ filters:
 In the following code we define $f(x) = x^2 - 5x + 4$ in Python and compute $f(3)$.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a4-cell-001
 #| read-only: false
 def f(x):
     y = x**2 - 5 * x + 4
@@ -38,11 +58,13 @@ Remark: It is not really necessary to program the absolute value function by han
 since it already exists in Python as `abs(x)`.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a4-cell-002
 #| read-only: false
 # TODO: implement absolute value with if.
 ```
 
 ```{pyodide-python}
+#| label: ctm-appendix-a4-cell-003
 #| read-only: false
 # TODO: implement absolute value without if.
 ```
@@ -54,6 +76,7 @@ their product as output. This is analogous to the built-in function `sum()` whic
 returns the sum.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a4-cell-004
 #| read-only: false
 # TODO: implement a product function.
 ```
@@ -67,6 +90,7 @@ function. This is a common source of bugs.
 The following code makes no sense and will crash.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a4-cell-005
 #| read-only: false
 x = 3
 
@@ -81,6 +105,7 @@ print(y)
 The following code also crashes.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a4-cell-006
 #| read-only: false
 x = 3
 
@@ -99,6 +124,7 @@ returns, local variables are deleted.
 Thanks to local namespaces, we can be sure that the following code works:
 
 ```{pyodide-python}
+#| label: ctm-appendix-a4-cell-007
 #| read-only: false
 a = [1, 2, 3]
 b = [4, 5, 6]
@@ -112,6 +138,7 @@ print(b)
 The following code plots $f(x) = x^2 + 2x + 3$ over the interval $[0, 1]$.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a4-cell-008
 #| read-only: false
 import matplotlib.pyplot as plt
 
@@ -131,11 +158,12 @@ use `plt.plot(X, Y, "bo")` you will get blue dots instead of a line.
 
 **Exercise E.54**
 
-Plot the functions you implemented in Exercise E.48 on $[1/2, 2]$.
+Plot the functions you implemented in Exercise E.48 on $[-2, 2]$.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a4-cell-009
 #| read-only: false
-# TODO: plot your absolute value functions on [1/2, 2].
+# TODO: plot your absolute value functions on [-2, 2].
 ```
 
 **Exercise E.55**
@@ -143,10 +171,11 @@ Plot the functions you implemented in Exercise E.48 on $[1/2, 2]$.
 Consider the following code:
 
 ```{pyodide-python}
+#| label: ctm-appendix-a4-cell-010
 #| read-only: false
 import matplotlib.pyplot as plt
 
-N = 10**4
+N = 30
 
 def a(k):
     return 1 / 2**k
@@ -158,6 +187,7 @@ n_values = [n for n in range(0, N)]
 Y = [S(a, n) for n in n_values]
 
 plt.plot(n_values, Y, "bo")
+plt.show()
 ```
 
 1. Explain in mathematical terms what this code does.
@@ -173,6 +203,7 @@ to do fast, element-wise operations.
 **Example E.56 (Features of numpy arrays)**
 
 ```{pyodide-python}
+#| label: ctm-appendix-a4-cell-011
 #| read-only: false
 import numpy as np
 
@@ -219,6 +250,7 @@ Notes:
 The following code gives exactly the same output as Example E.53.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a4-cell-012
 #| read-only: false
 import matplotlib.pyplot as plt
 import numpy as np
@@ -286,6 +318,7 @@ More info: <https://docs.scipy.org/doc/numpy-1.13.0/reference/routines.math.html
 **Example E.61**
 
 ```{pyodide-python}
+#| label: ctm-appendix-a4-cell-013
 #| read-only: false
 import numpy as np
 
@@ -296,6 +329,21 @@ print(y)
 There are other packages with even more functions, such as `math` and `scipy`. In
 particular, `numpy` makes the `math` package mostly obsolete when working with
 numpy arrays.
+
+
+```{=html}
+<div class="ctm-note">
+  <label for="ctm-written-answers">My written answers / notes (optional)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="6" placeholder="Include the task or exercise number when answering in writing."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Save or download my work</strong>
+  <div class="ctm-submission-actions">
+    <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+    <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+  </div>
+</div>
+```
 
 <nav class="bottom-page-nav" aria-label="Page navigation">
   <a class="page-nav-link prev" href="appendix_a3.html">Previous: A.3 Control Statements</a>

@@ -3,10 +3,89 @@ title: "Sheet Eleven"
 format: html
 filters:
   - pyodide
+engine: markdown
+resources:
+  - ../assets/student-work.js
+  - ../assets/student-work.css
 ---
 
-NUMA01: Computational Programming with Python  
-Malin Christersson, Robert Klofkorn  
+```{=html}
+<link rel="stylesheet" href="../assets/student-work.css">
+<script>
+globalThis.ctmWorkConfig = {
+  "projectId": "python-crashcourse",
+  "pageId": "sheet-11",
+  "title": "Python Crashcourse",
+  "pageName": "Exercise Sheet 11",
+  "cells": [
+    {
+      "label": "ctm-sheet-11-cell-001",
+      "title": "Task 1 — code box 1"
+    },
+    {
+      "label": "ctm-sheet-11-cell-002",
+      "title": "Task 2 — code box 2"
+    },
+    {
+      "label": "ctm-sheet-11-cell-003",
+      "title": "Task 3 — code box 3"
+    },
+    {
+      "label": "ctm-sheet-11-cell-004",
+      "title": "Task 4 — code box 4"
+    },
+    {
+      "label": "ctm-sheet-11-cell-005",
+      "title": "Task 5 — code box 5"
+    },
+    {
+      "label": "ctm-sheet-11-cell-006",
+      "title": "Task 6 — code box 6"
+    },
+    {
+      "label": "ctm-sheet-11-cell-007",
+      "title": "Task 7 — code box 7"
+    },
+    {
+      "label": "ctm-sheet-11-cell-008",
+      "title": "Task 8 — code box 8"
+    },
+    {
+      "label": "ctm-sheet-11-cell-009",
+      "title": "Task 9 — code box 9"
+    },
+    {
+      "label": "ctm-sheet-11-cell-010",
+      "title": "Task 10 — code box 10"
+    },
+    {
+      "label": "ctm-sheet-11-cell-011",
+      "title": "Task 11 — code box 11"
+    }
+  ]
+};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for your work">
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+  <span id="ctm-work-notice" role="status" aria-live="polite">Code and written answers are saved in this browser.</span>
+  <p class="ctm-submission-help">Use Print / Save as PDF to open your browser's print dialog, then choose Save as PDF. Download the editable Markdown copy for a backup. Neither action uploads your work.</p>
+</div>
+```
+
+::: {.callout-note}
+## Saving your work
+
+Your edits to the Python boxes and the written-answer box at the bottom of this page are saved automatically **in this browser on this device**. Return using the same website address and browser to continue. Python variables and outputs are not saved: rerun the cells you need after returning or refreshing. A green **Executed** mark means the code ran without a Python exception; it does not check your answer.
+:::
+
+
+*Originally used in NUMA01: Computational Programming with Python at Lund University.*  
+**Original material:** Malin Christersson, Robert Klöfkorn  
 
 The purpose of this training exercise is to work with object oriented techniques in plotting.  
 This assignment has 11 tasks.
@@ -23,6 +102,7 @@ Obtain the mandelbrot function code from the course book Chapter 6 - Plotting
 and create the same plot as in the book. While there glance through the chapter.
 
 ```{pyodide-python}
+#| label: ctm-sheet-11-cell-001
 #| read-only: false
 # TODO: obtain the mandelbrot example and reproduce the plot.
 ```
@@ -32,6 +112,7 @@ and create the same plot as in the book. While there glance through the chapter.
 Change the color map for the plot. Potential color maps can be obtained by
 
 ```{pyodide-python}
+#| label: ctm-sheet-11-cell-002
 #| read-only: false
 from matplotlib import colormaps
 print(colormaps)
@@ -49,6 +130,7 @@ of a polynomial.
 Choose a polynomial of degree 3 and plot it together with its first derivative.
 
 ```{pyodide-python}
+#| label: ctm-sheet-11-cell-003
 #| read-only: false
 # TODO: choose a cubic polynomial and plot it with its derivative.
 ```
@@ -58,6 +140,7 @@ Choose a polynomial of degree 3 and plot it together with its first derivative.
 Plot a tangent segment to this curve at its inflection point(s).
 
 ```{pyodide-python}
+#| label: ctm-sheet-11-cell-004
 #| read-only: false
 # TODO: add a tangent segment at the inflection point(s).
 ```
@@ -67,6 +150,7 @@ Plot a tangent segment to this curve at its inflection point(s).
 Do the same for its extremal values.
 
 ```{pyodide-python}
+#| label: ctm-sheet-11-cell-005
 #| read-only: false
 # TODO: add tangents at the extrema.
 ```
@@ -76,6 +160,7 @@ Do the same for its extremal values.
 Make the tangents a small, black, dotted line.
 
 ```{pyodide-python}
+#| label: ctm-sheet-11-cell-006
 #| read-only: false
 # TODO: set the tangent line style to dotted black.
 ```
@@ -85,6 +170,7 @@ Make the tangents a small, black, dotted line.
 Make the polynomial curve thicker than its derivative.
 
 ```{pyodide-python}
+#| label: ctm-sheet-11-cell-007
 #| read-only: false
 # TODO: adjust line widths.
 ```
@@ -94,6 +180,7 @@ Make the polynomial curve thicker than its derivative.
 Add annotations.
 
 ```{pyodide-python}
+#| label: ctm-sheet-11-cell-008
 #| read-only: false
 # TODO: add annotations to highlight key points.
 ```
@@ -103,6 +190,7 @@ Add annotations.
 Put only the x and y coordinate of these points as tick labels.
 
 ```{pyodide-python}
+#| label: ctm-sheet-11-cell-009
 #| read-only: false
 # TODO: set custom tick labels.
 ```
@@ -112,6 +200,7 @@ Put only the x and y coordinate of these points as tick labels.
 Give the figure a title.
 
 ```{pyodide-python}
+#| label: ctm-sheet-11-cell-010
 #| read-only: false
 # TODO: add a title.
 ```
@@ -121,8 +210,27 @@ Give the figure a title.
 Save it as a png file.
 
 ```{pyodide-python}
+#| label: ctm-sheet-11-cell-011
 #| read-only: false
 # TODO: save the figure as a PNG file.
+```
+
+
+## Written answers and notes
+
+```{=html}
+<div class="ctm-written-answers">
+  <label for="ctm-written-answers">Written answers / notes (optional — include the task or example number)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="8" placeholder="Write your explanations, calculations, or notes here."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Keep a copy of your work</strong>
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+</div>
+<script src="../assets/student-work.js" defer></script>
 ```
 
 <nav class="bottom-page-nav" aria-label="Page navigation">

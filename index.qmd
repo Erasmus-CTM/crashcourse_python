@@ -6,25 +6,25 @@ This material is a collection of resources for learning Python programming. **No
 
 You can pick the material depending on your interests and goals. The crashcourse is a collection of tools aimed at mathematicians or math students to help them get started with Python programming as a tool to understand and solve mathematical problems. The lecture slides and exercises are from a course on computational programming with Python given at Lund University, and they cover a wide range of topics from basic programming concepts to more advanced topics like linear algebra, object-oriented programming, and data analysis with Pandas.
 
+**New to Python?** We recommend starting with Appendix A.1 and working through the introductory material before exploring the lecture slides and exercises.
 
+If you already have programming experience, feel free to choose the topics most relevant to you.
 
 ## Materials offered: 
 
+
 ### Crashcourse
-Crashcourse in python based on the **Jan-Fredrik Olsen**'s book "Don't Panic".
+Introductory Python material adapted from the appendix of *Don't Panic* by **Jan-Fredrik Olsen**. The material covers fundamental programming concepts, with examples and exercises in a mathematical context.
 
 - [A.1 Introduction](appendix/appendix_a1.qmd)
 - [A.2 Sequences and Sums](appendix/appendix_a2.qmd)
 - [A.3 Control Statements](appendix/appendix_a3.qmd)
 - [A.4 Functions](appendix/appendix_a4.qmd)
 - [A.5 Number Representation](appendix/appendix_a5.qmd)
-- [A.6 Answers](appendix/appendix_a6.qmd)
-- [A.All Combined](appendix/appendix_all.qmd)
+- [A.6 Answers to the Appendix Exercises](appendix/appendix_a6.qmd)
 
 ### Lecture Slides
 Lecture slides used in the course **Computational Programming with Python** given by **Dr. Robert Klöfkorn** at Lund University. 
-
-
 
 - [Lecture 1: First steps - A bit of everything](slides/lecture01.qmd)
 - [Lecture 2: Lists and elementary plotting](slides/lecture02_summer.qmd)
@@ -40,7 +40,6 @@ Lecture slides used in the course **Computational Programming with Python** give
 - [Lecture 12: Revision: Interactive plots](slides/lecture12.qmd)
 - [Lecture 13: Time complexity, testing and decorators](slides/lecture13.qmd)
 - [Lecture 14: Brief Introduction to Pandas](slides/lecture14.qmd)
-
 
 ### Exercises
 Exercise sheets used in the course **Computational Programming with Python** given by **Dr. Robert Klöfkorn** at Lund University. 

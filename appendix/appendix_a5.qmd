@@ -6,6 +6,25 @@ filters:
 ---
 
 
+```{=html}
+<script>
+globalThis.ctmWorkConfig = {"projectId":"python-crashcourse","pageId":"appendix-a5","title":"Python Crash Course","pageName":"Appendix A.5","cells":[{"label":"ctm-appendix-a5-cell-001","title":"Example E.62 — Code 1"},{"label":"ctm-appendix-a5-cell-002","title":"Exercise E.63 — Code 1"},{"label":"ctm-appendix-a5-cell-003","title":"How integers are represented in Python — Code 1"},{"label":"ctm-appendix-a5-cell-004","title":"Exercise E.73 — Code 1"}]};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for the submission">
+  <div class="ctm-submission-actions">
+    <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+    <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+    <span id="ctm-work-notice" role="status" aria-live="polite">Code and answers are saved in this browser.</span>
+  </div>
+  <p class="ctm-submission-help">Edits are saved on this browser and device. After returning, rerun any code you need. For a PDF submission choose <strong>Save as PDF</strong> in the print dialog. Download the Markdown file for an editable backup.</p>
+</div>
+<script src="../assets/student-work.js" defer></script>
+```
+
+
+
 
 ## How numbers are represented in Python
 
@@ -21,6 +40,7 @@ Let $S_n$ denote the $n$th partial sum. The point is that $2 - S_n = 1/2^n$, so
 $S_n \ne 2$. But if we ask Python to compute, say, $S_{100}$, it returns `2`.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a5-cell-001
 #| read-only: false
 S = 0.0
 for k in range(0, 101):
@@ -35,6 +55,7 @@ Does Python really mean that $S_{100} = 2$, or is there something else going on?
 One way to double check is to ask Python to compute $1 / (2 - S_{100})$.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a5-cell-002
 #| read-only: false
 S = 0.0
 for k in range(0, 101):
@@ -48,6 +69,7 @@ print(1 / (2 - S))
 If we run
 
 ```{pyodide-python}
+#| label: ctm-appendix-a5-cell-003
 #| read-only: false
 my_number = 8
 ```
@@ -118,6 +140,7 @@ Put `a = 325660000`, `b = 0.000032566` and use Python to compute `100*(a+b)`,
 round-off errors?
 
 ```{pyodide-python}
+#| label: ctm-appendix-a5-cell-004
 #| read-only: false
 a = 325660000
 b = 0.000032566
@@ -190,6 +213,21 @@ point numbers.
 When using Python to compute and visualize data, we must consider whether results
 are real or caused by round-off error. This is especially important for functions
 with large or small scales.
+
+
+```{=html}
+<div class="ctm-note">
+  <label for="ctm-written-answers">My written answers / notes (optional)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="6" placeholder="Include the task or exercise number when answering in writing."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Save or download my work</strong>
+  <div class="ctm-submission-actions">
+    <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+    <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+  </div>
+</div>
+```
 
 <nav class="bottom-page-nav" aria-label="Page navigation">
   <a class="page-nav-link prev" href="appendix_a4.html">Previous: A.4 Functions</a>

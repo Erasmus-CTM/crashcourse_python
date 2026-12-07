@@ -4,6 +4,25 @@ format: html
 filters:
   - pyodide
 ---
+
+
+```{=html}
+<script>
+globalThis.ctmWorkConfig = {"projectId":"python-crashcourse","pageId":"appendix-a2","title":"Python Crash Course","pageName":"Appendix A.2","cells":[{"label":"ctm-appendix-a2-cell-001","title":"Example E.17 (Computing sequences using a for-loop) — Code 1"},{"label":"ctm-appendix-a2-cell-002","title":"Example E.17 (Computing sequences using a for-loop) — Code 2"},{"label":"ctm-appendix-a2-cell-003","title":"Example E.18 (Computing sequences using a list) — Code 1"},{"label":"ctm-appendix-a2-cell-004","title":"Example E.18 (Computing sequences using a list) — Code 2"},{"label":"ctm-appendix-a2-cell-005","title":"Exercise E.20 — Code 1"},{"label":"ctm-appendix-a2-cell-006","title":"Exercise E.20 — Code 2"},{"label":"ctm-appendix-a2-cell-007","title":"Example E.21 (Computing sums using a for-loop) — Code 1"},{"label":"ctm-appendix-a2-cell-008","title":"Example E.21 (Computing sums using a for-loop) — Code 2"},{"label":"ctm-appendix-a2-cell-009","title":"Example E.22 (Computing a sum using lists) — Code 1"},{"label":"ctm-appendix-a2-cell-010","title":"Example E.22 (Computing a sum using lists) — Code 2"},{"label":"ctm-appendix-a2-cell-011","title":"Example E.22 (Computing a sum using lists) — Code 3"},{"label":"ctm-appendix-a2-cell-012","title":"Exercise E.23 — Code 1"},{"label":"ctm-appendix-a2-cell-013","title":"Example E.24 — Code 1"},{"label":"ctm-appendix-a2-cell-014","title":"Example E.25 — Code 1"},{"label":"ctm-appendix-a2-cell-015","title":"Example E.28 — Code 1"},{"label":"ctm-appendix-a2-cell-016","title":"Example E.29 — Code 1"},{"label":"ctm-appendix-a2-cell-017","title":"Example E.31 — Code 1"},{"label":"ctm-appendix-a2-cell-018","title":"Exercise E.33 — Code 1"},{"label":"ctm-appendix-a2-cell-019","title":"Exercise E.33 — Code 2"},{"label":"ctm-appendix-a2-cell-020","title":"Exercise E.36 — Code 1"}]};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for the submission">
+  <div class="ctm-submission-actions">
+    <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+    <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+    <span id="ctm-work-notice" role="status" aria-live="polite">Code and answers are saved in this browser.</span>
+  </div>
+  <p class="ctm-submission-help">Edits are saved on this browser and device. After returning, rerun any code you need. For a PDF submission choose <strong>Save as PDF</strong> in the print dialog. Download the Markdown file for an editable backup.</p>
+</div>
+<script src="../assets/student-work.js" defer></script>
+```
+
  
 
 ## How to compute and visualize sequences and sums
@@ -17,6 +36,7 @@ $$\left(\frac{1}{2^k}\right)_{k=0}^\infty = \left(1, \frac{1}{2}, \frac{1}{4}, \
 The following two codes do exactly the same thing when run.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a2-cell-001
 #| read-only: false
 print(1 / 2**0)
 print(1 / 2**1)
@@ -24,6 +44,7 @@ print(1 / 2**2)
 ```
 
 ```{pyodide-python}
+#| label: ctm-appendix-a2-cell-002
 #| read-only: false
 for k in range(0, 3):
     print(1 / 2**k)
@@ -36,12 +57,14 @@ both computing and storing a sequence of numbers in a single line of code.
 The following two codes do exactly the same thing when run.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a2-cell-003
 #| read-only: false
 a = [1 / 2**0, 1 / 2**1, 1 / 2**2]
 print(a)
 ```
 
 ```{pyodide-python}
+#| label: ctm-appendix-a2-cell-004
 #| read-only: false
 a = [1 / 2**k for k in range(0, 3)]
 print(a)
@@ -58,6 +81,7 @@ first, we do not store the values of the sequence anywhere. Here are two suggest
 for how to fix this:
 
 ```{pyodide-python}
+#| label: ctm-appendix-a2-cell-005
 #| read-only: false
 a = 0
 for k in range(0, 3):
@@ -67,6 +91,7 @@ for k in range(0, 3):
 ```
 
 ```{pyodide-python}
+#| label: ctm-appendix-a2-cell-006
 #| read-only: false
 a = []
 for k in range(0, 3):
@@ -89,6 +114,7 @@ $$\sum_{k=0}^{\infty} \frac{1}{2^k} = 1 + \frac{1}{2} + \frac{1}{4} + \cdots.$$
 The following two codes both compute the sum $1 + 1/2 + 1/4 + 1/8$.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a2-cell-007
 #| read-only: false
 a = 0
 a = a + 1 / 2**0
@@ -97,6 +123,7 @@ a = a + 1 / 2**2
 ```
 
 ```{pyodide-python}
+#| label: ctm-appendix-a2-cell-008
 #| read-only: false
 a = 0
 for k in range(0, 3):
@@ -107,12 +134,14 @@ for k in range(0, 3):
 The following two codes do exactly the same thing when run.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a2-cell-009
 #| read-only: false
 a = [1 / 2**0, 1 / 2**1, 1 / 2**2]
 b = sum(a)
 ```
 
 ```{pyodide-python}
+#| label: ctm-appendix-a2-cell-010
 #| read-only: false
 a = [1 / 2**k for k in range(0, 3)]
 b = sum(a)
@@ -121,6 +150,7 @@ b = sum(a)
 Using this technique, we can compute the sum in just one line:
 
 ```{pyodide-python}
+#| label: ctm-appendix-a2-cell-011
 #| read-only: false
 b = sum([1 / 2**k for k in range(0, 3)])
 ```
@@ -133,6 +163,7 @@ b = sum([1 / 2**k for k in range(0, 3)])
    What result do you get?
 
 ```{pyodide-python}
+#| label: ctm-appendix-a2-cell-012
 #| read-only: false
 # TODO: compute a partial sum for a large N and print the result.
 N = 10**6
@@ -150,6 +181,7 @@ The following code is perhaps the simplest way to visualize a sequence in Python
 Here, we visualize the sequence $(1/2^k)_{k=0}^9$.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a2-cell-013
 #| read-only: false
 import matplotlib.pyplot as plt
 
@@ -172,6 +204,7 @@ $$\sum_{k=0}^\infty \frac{1}{2^k}.$$
 The following code computes and visualizes the partial sums.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a2-cell-014
 #| read-only: false
 import matplotlib.pyplot as plt
 
@@ -216,6 +249,7 @@ figure as a jpg file. Only a limited number of file formats are supported.
 We now use lists to create and plot the sequence $(1/2^n)_{n=0}^9$.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a2-cell-015
 #| read-only: false
 import matplotlib.pyplot as plt
 
@@ -237,6 +271,7 @@ We now use lists to compute and plot partial sums of
 $$\sum_{k=0}^\infty \frac{1}{2^k}.$$
 
 ```{pyodide-python}
+#| label: ctm-appendix-a2-cell-016
 #| read-only: false
 import matplotlib.pyplot as plt
 
@@ -268,6 +303,7 @@ $a_1 = 1$.
 The following code can be used to compute Fibonacci numbers.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a2-cell-017
 #| read-only: false
 a = [1, 1]
 
@@ -290,6 +326,7 @@ Use the method of the above examples to create a list containing a few partial s
 of the infinite series $\sum_{k=0}^\infty 1/2^k$.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a2-cell-018
 #| read-only: false
 # TODO: build a list of partial sums for 1/2**k.
 ```
@@ -305,6 +342,7 @@ use list comprehensions sparingly.
 You can measure how long it takes for a program to run. Here is how:
 
 ```{pyodide-python}
+#| label: ctm-appendix-a2-cell-019
 #| read-only: false
 import time
 
@@ -321,6 +359,7 @@ print(time_elapsed)
 Consider the code:
 
 ```{pyodide-python}
+#| label: ctm-appendix-a2-cell-020
 #| read-only: false
 S = 0
 for n in range(1, 100000):
@@ -339,6 +378,21 @@ print(S)
 Python is useful but fairly slow. Built-in commands are usually implemented in
 faster languages (such as C++), so if speed is important, use built-in functions
 as much as possible.
+
+
+```{=html}
+<div class="ctm-note">
+  <label for="ctm-written-answers">My written answers / notes (optional)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="6" placeholder="Include the task or exercise number when answering in writing."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Save or download my work</strong>
+  <div class="ctm-submission-actions">
+    <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+    <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+  </div>
+</div>
+```
 
 <nav class="bottom-page-nav" aria-label="Page navigation">
   <a class="page-nav-link prev" href="appendix_a1.html">Previous: A.1 Introduction</a>

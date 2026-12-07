@@ -6,6 +6,6 @@ The crashcourse material is based on the appendix of the book "Don't Panic" by [
 
 The lecture slides and exercises are from a course on computational programming with Python given at Lund University by [Dr. Robert Klöfkorn](https://www.lunduniversity.lu.se/lucat/user/af9e73815a73e9a86cd2dbc8ff789254). 
 
-This material was collected and transformed into this online format within the ["Erasmus Computational Thinking"](https://github.com/Erasmus-CTM) project by [Paul Arnold](https://github.com/P4ul-A).
+This material was collected and adapted into an interactive online format as part of the Erasmus+ project [Computational Thinking makes sense of Mathematics (CTM)](https://github.com/Erasmus-CTM) by [Paul Arnold](https://github.com/P4ul-A), with further editing and review by [Freja Wikstrand](https://linkedin.com/in/freja-wikstrand).
 
 All sourcecode is available on GitHub: [https://github.com/Erasmus-CTM/crashcourse_python](https://github.com/Erasmus-CTM/crashcourse_python). 

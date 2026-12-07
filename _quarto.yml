@@ -4,6 +4,8 @@ project:
   resources:
     - slides/original_files
     - exercises/original_files
+    - assets/student-work.js
+    - assets/student-work.css
 
 website:
   title: "Python Crashcourse"
@@ -25,8 +27,6 @@ website:
             text: A.5 Number Representation
           - href: appendix/appendix_a6.qmd
             text: A.6 Answers
-          - href: appendix/appendix_all.qmd
-            text: A.All Combined
       - text: Lecture Slides
         menu:
           - href: slides/lecture01.qmd
@@ -88,5 +88,7 @@ format:
     theme:
       - cosmo
       - brand
-    css: styles.css
+    css:
+      - styles.css
+      - assets/student-work.css
     toc: true

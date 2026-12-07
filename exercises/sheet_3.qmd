@@ -3,10 +3,73 @@ title: "Sheet Three"
 format: html
 filters:
   - pyodide
+engine: markdown
+resources:
+  - ../assets/student-work.js
+  - ../assets/student-work.css
 ---
 
-NUMA01: Computational Programming with Python  
-Malin Christersson, Robert Klöfkorn  
+```{=html}
+<link rel="stylesheet" href="../assets/student-work.css">
+<script>
+globalThis.ctmWorkConfig = {
+  "projectId": "python-crashcourse",
+  "pageId": "sheet-03",
+  "title": "Python Crashcourse",
+  "pageName": "Exercise Sheet 3",
+  "cells": [
+    {
+      "label": "ctm-sheet-03-cell-001",
+      "title": "Task 1 — code box 1"
+    },
+    {
+      "label": "ctm-sheet-03-cell-002",
+      "title": "Task 2 — code box 2"
+    },
+    {
+      "label": "ctm-sheet-03-cell-003",
+      "title": "Task 4 — code box 3"
+    },
+    {
+      "label": "ctm-sheet-03-cell-004",
+      "title": "Task 5 — code box 4"
+    },
+    {
+      "label": "ctm-sheet-03-cell-005",
+      "title": "Task 6 — code box 5"
+    },
+    {
+      "label": "ctm-sheet-03-cell-006",
+      "title": "Task 7 — code box 6"
+    },
+    {
+      "label": "ctm-sheet-03-cell-007",
+      "title": "Task 8 — code box 7"
+    }
+  ]
+};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for your work">
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+  <span id="ctm-work-notice" role="status" aria-live="polite">Code and written answers are saved in this browser.</span>
+  <p class="ctm-submission-help">Use Print / Save as PDF to open your browser's print dialog, then choose Save as PDF. Download the editable Markdown copy for a backup. Neither action uploads your work.</p>
+</div>
+```
+
+::: {.callout-note}
+## Saving your work
+
+Your edits to the Python boxes and the written-answer box at the bottom of this page are saved automatically **in this browser on this device**. Return using the same website address and browser to continue. Python variables and outputs are not saved: rerun the cells you need after returning or refreshing. A green **Executed** mark means the code ran without a Python exception; it does not check your answer.
+:::
+
+
+*Originally used in NUMA01: Computational Programming with Python at Lund University.*  
+**Original material:** Malin Christersson, Robert Klöfkorn  
 
 The purpose of this training assignment is to repeat list comprehensions, practice slicing, work more with functions, and investigate sets in Python.  
 You should not run the code before you have written down what it will do when executed.  
@@ -23,6 +86,7 @@ Solutions: [Sheet 3 Solutions](sheet_3_solutions.qmd)
 Assume we have stored the following values in a list:
 
 ```{pyodide-python}
+#| label: ctm-sheet-03-cell-001
 #| read-only: false
 L = [0, 1, 2, 1, 0, -1, -2, -1, 0]
 
@@ -51,6 +115,7 @@ print("After replacing indices 2:5 with -5:", L_copy)
 What parts of the following code generate an error, and why?
 
 ```{pyodide-python}
+#| label: ctm-sheet-03-cell-002
 #| read-only: false
 d = dict()
 print("Accessing missing key:", d["nokey"])
@@ -100,6 +165,7 @@ $$
 Use slicing for this task. Solve it two ways: (1) with `for`-loops and (2) using only list comprehension and slicing.
 
 ```{pyodide-python}
+#| label: ctm-sheet-03-cell-003
 #| read-only: false
 # Build the full distance table.
 distance = [
@@ -128,6 +194,7 @@ Let $A$ and $B$ be sets. The set $(A \setminus B) \cup (B \setminus A)$ is calle
 Write a function that performs this operation. Compare your results to `A.symmetric_difference(B)`.
 
 ```{pyodide-python}
+#| label: ctm-sheet-03-cell-004
 #| read-only: false
 def symmetric_difference(A, B):
     """Return the symmetric difference of A and B without using the built-in method."""
@@ -144,11 +211,12 @@ print("Built-in symmetric difference:", A.symmetric_difference(B))
 
 ### Task 6
 
-Study other operations on sets. You find a complete list by using tab-completion in Spyder/IPython after typing `A.` where `A` is a previously defined set in Python.
+Study other operations on sets. You can list the available attributes and methods of a previously defined set `A` using `dir(A)` in the browser-based Python box. If working in a local IPython editor, tab completion after `A.` is another way to explore them.
 
 In particular, study the methods `update` and `intersection_update`. Explain the difference between the commands `intersection` and `intersection_update`.
 
 ```{pyodide-python}
+#| label: ctm-sheet-03-cell-005
 #| read-only: false
 A = {1, 2, 3}
 B = {3, 4, 5}
@@ -172,6 +240,7 @@ print("A after intersection_update (modified in place):", A)
 Test in Python (with a couple of examples) the statement that the empty set is a subset of any set.
 
 ```{pyodide-python}
+#| label: ctm-sheet-03-cell-006
 #| read-only: false
 empty = set()
 
@@ -219,6 +288,7 @@ Test the method with the function \(\arctan(x)\) and with the polynomial
 \([-1.5, -0.4]\).
 
 ```{pyodide-python}
+#| label: ctm-sheet-03-cell-007
 #| read-only: false
 import math
 
@@ -243,6 +313,24 @@ print("Roots for atan in [-0.5, 0.6]:", root1)
 print("Roots for atan in [-1.5, -0.4]:", root2)
 print("Roots for 3x^2 - 5 in [-0.5, 0.6]:", root3)
 print("Roots for 3x^2 - 5 in [-1.5, -0.4]:", root4)
+```
+
+
+## Written answers and notes
+
+```{=html}
+<div class="ctm-written-answers">
+  <label for="ctm-written-answers">Written answers / notes (optional — include the task or example number)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="8" placeholder="Write your explanations, calculations, or notes here."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Keep a copy of your work</strong>
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+</div>
+<script src="../assets/student-work.js" defer></script>
 ```
 
 <nav class="bottom-page-nav" aria-label="Page navigation">

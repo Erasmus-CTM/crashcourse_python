@@ -69,6 +69,8 @@ print("a - b =", a - b)
 
 ```{pyodide-python}
 #| read-only: false
+import math
+
 class ComplexNumber:
     def __init__(self, real=0.0, imag=0.0):
         self.real = real
@@ -87,18 +89,20 @@ class ComplexNumber:
         return self.real == 0.0
 
     def __repr__(self):
-        return f"{self.real} + i {self.imag}"
+        sign = "-" if self.imag < 0 else "+"
+        return f"{self.real} {sign} i {abs(self.imag)}"
 
     def argument(self):
         return math.atan2(self.imag, self.real)
 
     def modulus(self):
-        return math.sqrt(self.real**2 + self.imag**2)
+        return math.hypot(self.real, self.imag)
 
     def __eq__(self, other):
-        if not isinstance(other, ComplexNumber):
-            return False
-        return math.isclose(self.real, other.real) and math.isclose(self.imag, other.imag)
+        other = self._as_complex(other)
+        if other is NotImplemented:
+            return NotImplemented
+        return self.real == other.real and self.imag == other.imag
 
     def _as_complex(self, other):
         if isinstance(other, ComplexNumber):
@@ -157,15 +161,47 @@ class ComplexNumber:
         return other.__truediv__(self)
 
     def __pow__(self, power):
-        if not isinstance(power, int):
-            raise TypeError("Only integer powers are supported.")
-        result = ComplexNumber(1.0, 0.0)
-        base = ComplexNumber(self.real, self.imag)
-        for _ in range(abs(power)):
-            result = result * base
-        if power < 0:
-            result = ComplexNumber(1.0, 0.0) / result
-        return result
+        power = self._as_complex(power)
+        if power is NotImplemented:
+            return NotImplemented
+
+        # Match Python's convention for zero raised to a power.
+        if self.real == 0 and self.imag == 0:
+            if power.imag != 0 or power.real < 0:
+                raise ZeroDivisionError("Zero cannot be raised to this power.")
+            if power.real == 0:
+                return ComplexNumber(1.0, 0.0)
+            return ComplexNumber(0.0, 0.0)
+
+        # Integer powers can be computed by repeated squaring.
+        if power.imag == 0 and float(power.real).is_integer():
+            exponent = int(power.real)
+            result = ComplexNumber(1.0, 0.0)
+            base = ComplexNumber(self.real, self.imag)
+            n = abs(exponent)
+            while n:
+                if n % 2:
+                    result = result * base
+                base = base * base
+                n //= 2
+            if exponent < 0:
+                result = ComplexNumber(1.0, 0.0) / result
+            return result
+
+        # For other powers, use z**w = exp(w * log(z)).
+        # argument() selects the principal value, as Python's complex type does.
+        log_radius = math.log(self.modulus())
+        theta = self.argument()
+        magnitude = math.exp(power.real * log_radius - power.imag * theta)
+        angle = power.imag * log_radius + power.real * theta
+        return ComplexNumber(magnitude * math.cos(angle),
+                             magnitude * math.sin(angle))
+
+    def __rpow__(self, other):
+        other = self._as_complex(other)
+        if other is NotImplemented:
+            return NotImplemented
+        return other.__pow__(self)
 ```
 
 #### Testing
@@ -193,6 +229,34 @@ print("built-in a - b =", ca - cb)
 print("built-in a * b =", ca * cb)
 print("built-in a / b =", ca / cb)
 print("built-in a ** 2 =", ca ** 2)
+
+# Test real and complex operands in both orders, including non-integer powers.
+import cmath
+import operator
+
+def native(value):
+    if isinstance(value, ComplexNumber):
+        return complex(value.real, value.imag)
+    return complex(value)
+
+checks = 0
+for left, right in [(a, b), (a, 3), (3, a), (a, -2.5), (-2.5, a)]:
+    for operation in (operator.add, operator.sub, operator.mul, operator.truediv):
+        obtained = native(operation(left, right))
+        expected = operation(native(left), native(right))
+        assert cmath.isclose(obtained, expected, rel_tol=1e-12, abs_tol=1e-12)
+        checks += 1
+
+for base, power in [(a, 2), (a, -2), (a, 0.5), (a, b), (2, a),
+                    (ComplexNumber(0, 0), 0), (ComplexNumber(0, 0), 2)]:
+    obtained = native(base ** power)
+    expected = native(base) ** native(power)
+    assert cmath.isclose(obtained, expected, rel_tol=1e-12, abs_tol=1e-12)
+    checks += 1
+
+assert ComplexNumber(2, 0) == 2
+assert ComplexNumber(2, 1) != ComplexNumber(2, 1.001)
+print(f"All {checks} arithmetic comparisons passed.")
 ```
 
 <nav class="bottom-page-nav" aria-label="Page navigation">

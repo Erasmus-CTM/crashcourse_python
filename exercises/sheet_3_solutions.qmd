@@ -5,6 +5,37 @@ filters:
   - pyodide
 ---
 
+### Task 1
+
+For the original list `L = [0, 1, 2, 1, 0, -1, -2, -1, 0]`:
+
+| Expression | Result |
+| --- | --- |
+| `L[0]` | `0` |
+| `L[-1]` | `0` |
+| `L[:-1]` | `[0, 1, 2, 1, 0, -1, -2, -1]` |
+| `L + L[1:-1] + L` | `[0, 1, 2, 1, 0, -1, -2, -1, 0, 1, 2, 1, 0, -1, -2, -1, 0, 1, 2, 1, 0, -1, -2, -1, 0]` |
+
+The exercise page makes a fresh copy before each slice assignment:
+
+| Assignment to a fresh copy of `L` | Resulting list |
+| --- | --- |
+| `L_copy[2:2] = [-3]` | `[0, 1, -3, 2, 1, 0, -1, -2, -1, 0]` |
+| `L_copy[3:4] = []` | `[0, 1, 2, 0, -1, -2, -1, 0]` |
+| `L_copy[2:5] = [-5]` | `[0, 1, -5, -1, -2, -1, 0]` |
+
+If the three assignments in the original PDF are instead executed successively on the same list, the final list is `[0, 1, -5, -1, -2, -1, 0]`, but the intermediate lists differ.
+
+### Task 2
+
+Accessing `d["nokey"]` raises `KeyError` because that key has not been added. After `d["key"] = 3`, accessing `d["key"]` returns 3; after `del d["key"]`, accessing it raises `KeyError` again.
+
+The tuple `(1, 2)` can be a dictionary key because its elements are hashable. The list `[1, 2]` cannot be a dictionary key and raises `TypeError: unhashable type: 'list'`. An uncaught exception stops the cell at that line, so each error must be investigated separately to reach the later examples.
+
+### Task 3
+
+This heading introduces the programming exercises; there is no separate problem to solve.
+
 ### Task 4
 
 ```{pyodide-python}
@@ -16,18 +47,13 @@ distance = [
     [40, 60, 70, 0],
 ]
 
-# 1) Build reddistance using nested loops.
+# 1) Build reddistance using a for-loop and slicing.
 reddistance_loops = []
 for i in range(1, len(distance)):
-    row = []
-    for j in range(i):
-        row.append(distance[i][j])
-    reddistance_loops.append(row)
+    reddistance_loops.append(distance[i][:i])
 
-# 2) Build reddistance using slicing (still with a simple loop).
-reddistance_comp = []
-for i in range(1, len(distance)):
-    reddistance_comp.append(distance[i][:i])
+# 2) Build reddistance using only list comprehension and slicing.
+reddistance_comp = [distance[i][:i] for i in range(1, len(distance))]
 
 print("distance:", distance)
 print("reddistance_loops:", reddistance_loops)
@@ -59,7 +85,24 @@ print("Custom:", symmetric_difference(A, B))
 print("Built-in:", A.symmetric_difference(B))
 ```
 
-### Task 7 & 8
+### Task 6
+
+`A.update(B)` adds every element of `B` to `A`, changing `A` in place. `A.intersection(B)` returns a new set containing their common elements and leaves `A` unchanged. `A.intersection_update(B)` changes `A` itself to contain only those common elements. Both methods that change `A` in place return `None`.
+
+For `A = {1, 2, 3}` and `B = {3, 4, 5}`, `A.intersection(B)` is `{3}`. If `A.intersection_update(B)` is called on the original `A`, then `A` becomes `{3}`.
+
+### Task 7
+
+```{pyodide-python}
+#| read-only: false
+empty = set()
+for A in [set(), {1}, {1, 2, 3}, {"a", "b"}]:
+    print(f"Empty set is a subset of {A}: {empty.issubset(A)}")
+```
+
+All four results are `True`. A subset must have every one of its elements in the other set; the empty set has no elements that could violate this condition.
+
+### Task 8
 
 ```{pyodide-python}
 #| read-only: false
@@ -67,35 +110,43 @@ import math
 
 def bisection(f, a, b, tol=1e-6, max_iter=200):
     """Bisection method for a sign-changing interval [a, b]."""
+    if a >= b or tol <= 0 or max_iter < 1:
+        raise ValueError("Use a < b, a positive tolerance, and at least one iteration.")
     fa = f(a)
     fb = f(b)
+    if fa == 0:
+        return a
+    if fb == 0:
+        return b
     if fa * fb > 0:
         raise ValueError("f(a) and f(b) must have opposite signs.")
 
     for _ in range(max_iter):
         mid = 0.5 * (a + b)
         fm = f(mid)
-        if abs(b - a) < tol:
+        if fm == 0 or b - a < tol:
             return mid
-        if fa * fm <= 0:
-            b, fb = mid, fm
+        if fa * fm < 0:
+            b = mid
         else:
             a, fa = mid, fm
-    return mid
+    raise RuntimeError("Bisection did not reach the tolerance within max_iter.")
+
 
 def f_poly(x):
     return 3 * x**2 - 5
 
-root1 = bisection(math.atan, -0.5, 0.6, tol=1e-8)
-root2 = bisection(math.atan, -1.5, -0.4, tol=1e-8)
-root3 = bisection(f_poly, -0.5, 0.6, tol=1e-8)
-root4 = bisection(f_poly, -1.5, -0.4, tol=1e-8)
 
-print("atan root in [-0.5, 0.6]:", root1)
-print("atan root in [-1.5, -0.4]:", root2)
-print("3x^2 - 5 in [-0.5, 0.6]:", root3)
-print("3x^2 - 5 in [-1.5, -0.4]:", root4)
+for name, f in [("atan", math.atan), ("3x^2 - 5", f_poly)]:
+    for a, b in [(-0.5, 0.6), (-1.5, -0.4)]:
+        try:
+            root = bisection(f, a, b, tol=1e-8)
+            print(f"{name} in [{a}, {b}]: root approximately {root}")
+        except ValueError as error:
+            print(f"{name} in [{a}, {b}]: {error}")
 ```
+
+The `atan` test on `[-0.5, 0.6]` converges to 0. Its test on `[-1.5, -0.4]` has no sign change and is rejected. The polynomial has no sign change on `[-0.5, 0.6]`, while its negative root $-\sqrt{5/3} \approx -1.29099445$ lies in `[-1.5, -0.4]`. These two rejected intervals are part of the exercise; catching each error allows all four tests to run.
 
 <nav class="bottom-page-nav" aria-label="Page navigation">
   <a class="page-nav-link prev" href="sheet_2_solutions.html">Previous: Sheet 2 Solutions</a>

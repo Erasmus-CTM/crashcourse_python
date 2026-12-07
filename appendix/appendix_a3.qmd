@@ -5,6 +5,25 @@ filters:
   - pyodide
 ---
 
+
+```{=html}
+<script>
+globalThis.ctmWorkConfig = {"projectId":"python-crashcourse","pageId":"appendix-a3","title":"Python Crash Course","pageName":"Appendix A.3","cells":[{"label":"ctm-appendix-a3-cell-001","title":"Example E.38 (Partial sums with a while-loop) — Code 1"},{"label":"ctm-appendix-a3-cell-002","title":"Exercise E.40 — Code 1"},{"label":"ctm-appendix-a3-cell-003","title":"Example E.41 (if-statements in Python) — Code 1"},{"label":"ctm-appendix-a3-cell-004","title":"Example E.42 — Code 1"},{"label":"ctm-appendix-a3-cell-005","title":"Exercise E.43 — Code 1"},{"label":"ctm-appendix-a3-cell-006","title":"Example E.44 — Code 1"},{"label":"ctm-appendix-a3-cell-007","title":"Exercise E.46 — Code 1"},{"label":"ctm-appendix-a3-cell-008","title":"Exercise E.46 — Code 2"},{"label":"ctm-appendix-a3-cell-009","title":"Exercise E.46 — Code 3"}]};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for the submission">
+  <div class="ctm-submission-actions">
+    <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+    <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+    <span id="ctm-work-notice" role="status" aria-live="polite">Code and answers are saved in this browser.</span>
+  </div>
+  <p class="ctm-submission-help">Edits are saved on this browser and device. After returning, rerun any code you need. For a PDF submission choose <strong>Save as PDF</strong> in the print dialog. Download the Markdown file for an editable backup.</p>
+</div>
+<script src="../assets/student-work.js" defer></script>
+```
+
+
 ## Some additional control statements in Python
 
 ### While-loops
@@ -18,6 +37,7 @@ The following code computes the sum
 $$\sum_{n=1}^{10} \frac{1}{n} = 1 + \frac{1}{2} + \frac{1}{3} + \cdots + \frac{1}{10}.$$
 
 ```{pyodide-python}
+#| label: ctm-appendix-a3-cell-001
 #| read-only: false
 S = 0
 n = 1
@@ -45,6 +65,7 @@ $$S_n = \sum_{k=0}^n \frac{1}{2^k}$$
 to be closer to `2` than `1/10000`.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a3-cell-002
 #| read-only: false
 # TODO: find the smallest n such that 2 - S_n < 1/10000.
 ```
@@ -57,6 +78,7 @@ programming.
 **Example E.41 (if-statements in Python)**
 
 ```{pyodide-python}
+#| label: ctm-appendix-a3-cell-003
 #| read-only: false
 a = 10
 
@@ -72,6 +94,7 @@ If you want to add more conditions, you can use `elif` and combine conditions us
 **Example E.42**
 
 ```{pyodide-python}
+#| label: ctm-appendix-a3-cell-004
 #| read-only: false
 a = 10
 
@@ -89,6 +112,7 @@ Use an if-type statement to modify the code from Example E.31 (Fibonacci numbers
 so that `1th`, `2th`, and `3th` are replaced by `1st`, `2nd`, and `3rd`.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a3-cell-005
 #| read-only: false
 # TODO: implement the suffix fix inside a loop that prints Fibonacci numbers.
 ```
@@ -102,6 +126,7 @@ on the first unindented line below it.
 The following code does exactly the same as the one in Example E.38.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a3-cell-006
 #| read-only: false
 S = 0
 for n in range(1, 1000):
@@ -120,8 +145,9 @@ If you have nested loops, `break` only stops the inner-most loop.
 Consider the list:
 
 ```{pyodide-python}
+#| label: ctm-appendix-a3-cell-007
 #| read-only: false
-my_list = [n / (1 + n**2) for n in range(0, 10**6)]
+my_list = [n / (1 + n**2) for n in range(1, 10**6)]
 ```
 
 1. Write a code that combines a for-loop with the break command to check when the
@@ -129,13 +155,30 @@ my_list = [n / (1 + n**2) for n in range(0, 10**6)]
 2. Do the same as in (1), but with a while-loop and no break command.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a3-cell-008
 #| read-only: false
 # TODO: implement part (a) with break.
 ```
 
 ```{pyodide-python}
+#| label: ctm-appendix-a3-cell-009
 #| read-only: false
 # TODO: implement part (b) with a while-loop.
+```
+
+
+```{=html}
+<div class="ctm-note">
+  <label for="ctm-written-answers">My written answers / notes (optional)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="6" placeholder="Include the task or exercise number when answering in writing."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Save or download my work</strong>
+  <div class="ctm-submission-actions">
+    <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+    <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+  </div>
+</div>
 ```
 
 <nav class="bottom-page-nav" aria-label="Page navigation">

@@ -1,6 +1,8 @@
 ---
 title: "Sheet Twelve Solutions"
 format: html
+resources:
+  - ../slides/lecture12-browser-support.py
 filters:
   - pyodide
 ---
@@ -49,10 +51,32 @@ plt.show()
 
 ### Task 2
 
+The original task asks you to choose a 3D example from Chapter 6 of the book;
+there is no single prescribed answer. The book example is not included here.
+This independent surface-plot example is available for comparison with your
+chosen book example and the Matplotlib gallery.
+
 ```{pyodide-python}
 #| read-only: false
-# TODO: obtain and run a 3D plotting example from the book.
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-3.0, 3.0, 80)
+y = np.linspace(-3.0, 3.0, 80)
+X, Y = np.meshgrid(x, y)
+Z = np.sin(np.sqrt(X**2 + Y**2))
+
+fig = plt.figure()
+ax = fig.add_subplot(111, projection="3d")
+surface = ax.plot_surface(X, Y, Z, cmap="viridis")
+ax.set(xlabel="x", ylabel="y", zlabel="z", title="z = sin(sqrt(x² + y²))")
+fig.colorbar(surface, ax=ax, shrink=0.6, label="z")
+plt.show()
 ```
+
+Both this example and a typical book surface plot create a grid, evaluate a
+function on it, and plot the resulting surface. The plotted function, view angle,
+colour map, and choice of surface or wireframe can differ.
 
 
 ### Task 3
@@ -80,57 +104,82 @@ yt = taylor_sin(x, x0, omega)
 fig, ax = plt.subplots()
 ax.plot(x, y, label="sin(omega x)", linewidth=2)
 ax.plot(x, yt, label="Taylor polynomial", linestyle="--")
+ax.set(xlabel="x", ylabel="y", xlim=(0.0, 2.0 * np.pi),
+       title=f"Second-degree Taylor polynomial: x0={x0:g}, omega={omega:g}")
+ax.plot([x0], [np.sin(omega * x0)], "o", label="Expansion point")
 ax.legend()
 plt.show()
 ```
 
 ### Task 4
 
+The two sliders change the expansion point and frequency. The axes rescale so
+the updated Taylor polynomial remains visible.
+
 ```{pyodide-python}
 #| read-only: false
-# Interactive plot does not work in this environment, 
-# copy the code to your local machine to run it.
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.widgets import Slider
 
-def taylor_sin(x, x0, omega):
-    f0 = np.sin(omega * x0)
-    f1 = omega * np.cos(omega * x0)
-    f2 = -omega**2 * np.sin(omega * x0)
-    dx = x - x0
-    return f0 + f1 * dx + 0.5 * f2 * dx**2
+# Enable mouse and touch events for the browser plotting backend.
+import sys
+if sys.platform == "emscripten":
+    from pyodide.http import pyfetch
+    response = await pyfetch("../slides/lecture12-browser-support.py")
+    if not response.ok:
+        raise OSError(f"Could not load browser support: HTTP {response.status}")
+    browser_support = {}
+    exec(await response.string(), browser_support)
+    browser_support["install_browser_mouse_events"]()
 
-x = np.linspace(0.0, 2.0 * np.pi, 400)
-x0_init = 0.5
-omega_init = 2.0
+def taylor_demo():
+    def taylor_sin(x, x0, omega):
+        f0 = np.sin(omega * x0)
+        f1 = omega * np.cos(omega * x0)
+        f2 = -omega**2 * np.sin(omega * x0)
+        dx = x - x0
+        return f0 + f1 * dx + 0.5 * f2 * dx**2
 
-fig, ax = plt.subplots()
-fig.subplots_adjust(bottom=0.25)
+    x = np.linspace(0.0, 2.0 * np.pi, 400)
+    x0_init = 0.5
+    omega_init = 2.0
 
-line_f, = ax.plot(x, np.sin(omega_init * x), label="sin(omega x)", linewidth=2)
-line_t, = ax.plot(x, taylor_sin(x, x0_init, omega_init), label="Taylor", linestyle="--")
-ax.legend()
-ax.set_xlabel("x")
-ax.set_ylabel("y")
+    fig, ax = plt.subplots()
+    fig.subplots_adjust(bottom=0.25)
+    line_f, = ax.plot(x, np.sin(omega_init * x), label="sin(omega x)", linewidth=2)
+    line_t, = ax.plot(x, taylor_sin(x, x0_init, omega_init),
+                     label="Second-degree Taylor polynomial", linestyle="--")
+    point, = ax.plot([x0_init], [np.sin(omega_init * x0_init)], "o",
+                    label="Expansion point")
+    ax.legend()
+    ax.set(xlabel="x", ylabel="y", xlim=(0.0, 2.0 * np.pi))
 
-ax_x0 = fig.add_axes([0.2, 0.1, 0.65, 0.03])
-ax_omega = fig.add_axes([0.2, 0.05, 0.65, 0.03])
+    ax_x0 = fig.add_axes([0.2, 0.1, 0.65, 0.03])
+    ax_omega = fig.add_axes([0.2, 0.05, 0.65, 0.03])
+    slider_x0 = Slider(ax_x0, "x0", 0.0, 2.0 * np.pi, valinit=x0_init)
+    slider_omega = Slider(ax_omega, "omega", 0.0, 6.0, valinit=omega_init)
 
-slider_x0 = Slider(ax_x0, "x0", 0.0, 2.0 * np.pi, valinit=x0_init)
-slider_omega = Slider(ax_omega, "omega", 0.1, 6.0, valinit=omega_init)
+    def update(_):
+        x0 = slider_x0.val
+        omega = slider_omega.val
+        line_f.set_ydata(np.sin(omega * x))
+        line_t.set_ydata(taylor_sin(x, x0, omega))
+        point.set_data([x0], [np.sin(omega * x0)])
+        ax.set_title(f"Second-degree Taylor polynomial: x0={x0:.2f}, omega={omega:.2f}")
+        ax.relim()
+        ax.autoscale_view(scalex=False, scaley=True)
+        fig.canvas.draw_idle()
 
-def update(_):
-    x0 = slider_x0.val
-    omega = slider_omega.val
-    line_f.set_ydata(np.sin(omega * x))
-    line_t.set_ydata(taylor_sin(x, x0, omega))
-    fig.canvas.draw_idle()
+    slider_x0.on_changed(update)
+    slider_omega.on_changed(update)
+    # Keep the widgets alive while this figure is displayed.
+    fig._ctm_widgets = (slider_x0, slider_omega)
+    update(None)
+    plt.show()
+    return fig
 
-slider_x0.on_changed(update)
-slider_omega.on_changed(update)
-
-plt.show()
+fig = taylor_demo()
 ```
 
 <nav class="bottom-page-nav" aria-label="Page navigation">

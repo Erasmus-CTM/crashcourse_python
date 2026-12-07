@@ -3,25 +3,150 @@ title: "A.1 Introduction"
 format: html
 filters:
   - pyodide
+engine: markdown
+resources:
+  - ../assets/student-work.js
+  - ../assets/student-work.css
 ---
+
+```{=html}
+<link rel="stylesheet" href="../assets/student-work.css">
+<script>
+globalThis.ctmWorkConfig = {
+  "projectId": "python-crashcourse",
+  "pageId": "appendix-a1",
+  "title": "Python Crashcourse",
+  "pageName": "A.1 Introduction",
+  "cells": [
+    {
+      "label": "ctm-appendix-a1-cell-001",
+      "title": "Exercise E.1 — code box 1"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-002",
+      "title": "Example E.2 — code box 2"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-003",
+      "title": "Example E.3 — code box 3"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-004",
+      "title": "Exercise E.4 — code box 4"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-005",
+      "title": "Example E.5 — code box 5"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-006",
+      "title": "Example E.7 — code box 6"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-007",
+      "title": "Exercise E.8 — code box 7"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-008",
+      "title": "Exercise E.8 — code box 8"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-009",
+      "title": "Exercise E.8 — code box 9"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-010",
+      "title": "Exercise E.8 — code box 10"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-011",
+      "title": "Exercise E.8 — code box 11"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-012",
+      "title": "Exercise E.8 — code box 12"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-013",
+      "title": "Exercise E.9 — code box 13"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-014",
+      "title": "Exercise E.9 — code box 14"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-015",
+      "title": "Example E.10 (For-loop) — code box 15"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-016",
+      "title": "Example E.10 (For-loop) — code box 16"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-017",
+      "title": "Exercise E.11 — code box 17"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-018",
+      "title": "Exercise E.11 — code box 18"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-019",
+      "title": "Exercise E.12 — code box 19"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-020",
+      "title": "Exercise E.12 — code box 20"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-021",
+      "title": "Example E.13 — code box 21"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-022",
+      "title": "Exercise E.14 — code box 22"
+    },
+    {
+      "label": "ctm-appendix-a1-cell-023",
+      "title": "Example E.16 — code box 23"
+    }
+  ]
+};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for your work">
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+  <span id="ctm-work-notice" role="status" aria-live="polite">Code and written answers are saved in this browser.</span>
+  <p class="ctm-submission-help">Use Print / Save as PDF to open your browser's print dialog, then choose Save as PDF. Download the editable Markdown copy for a backup. Neither action uploads your work.</p>
+</div>
+```
+
+::: {.callout-note}
+## Saving your work
+
+Your edits to the Python boxes and the written-answer box at the bottom of this page are saved automatically **in this browser on this device**. Return using the same website address and browser to continue. Python variables and outputs are not saved: rerun the cells you need after returning or refreshing. A green **Executed** mark means the code ran without a Python exception; it does not check your answer.
+:::
+
 
 ## Introduction
 
-### How to install Python 3 and write your first program
+### Running your first Python program
 
-Go to <https://www.spyder-ide.org> and download and install the latest version of Spyder.  
-Once installed, launch the program.
+The interactive code boxes on this page run **Python 3 in your browser using Pyodide**. No separate installation is needed: select **Run Code** to execute a box.
 
-::: {.callout-note}
-Figure omitted in this web version.
-:::
+If you prefer to work outside the browser, you can optionally [install Python 3](https://www.python.org/downloads/) and use a Python editor or notebook of your choice.
 
 **Exercise E.1**
 
-Type `print("Hello world")` in the editor window and press the green play button.  
+Run `print("Hello world")` using the code box below and select **Run Code**.  
 What output do you get? Also try `print("2+2=", 2+2)`.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a1-cell-001
 #| read-only: false
 print("Hello world")
 print("2+2=", 2 + 2)
@@ -36,9 +161,10 @@ computed. A comma is used to separate different types of input to `print`.
 
 We now consider how to do basic arithmetic in Python.
 
-**Example E.2** Enter the following code into the Spyder editor.
+**Example E.2** Run the following code in the interactive Python box.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a1-cell-002
 #| read-only: false
 a = 2
 b = 4
@@ -46,15 +172,16 @@ c = a + b
 print("a+b=", c)
 ```
 
-When you press the green play button you get the output `a+b=6`.
+When you select **Run Code**, you get the output `a+b=6`.
 
 Here, `a`, `b`, and `c` are variables. Technically speaking, a variable is a space in
 the memory of the computer which can store one piece of information, such as a
 number.
 
-**Example E.3** Enter the following code into the Spyder editor.
+**Example E.3** Run the following code in the interactive Python box.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a1-cell-003
 #| read-only: false
 a = 2
 b = 4
@@ -63,7 +190,7 @@ a = 10
 print("a+b=", c)
 ```
 
-When you press the green play button you still get the output `a+b=6`.
+When you select **Run Code**, you still get the output `a+b=6`.
 
 Line-by-line explanation of Example E.2:
 
@@ -86,17 +213,18 @@ a code is run:
 Explore the various ways to do arithmetic operations in Python by running the
 following commands for suitable values of `a` and `b`:
 
-`a + b`, `a * b`, `a - b`, `a - -b`, `a / b`, `a // b`, `a % b`.
+`a + b`, `a - b`, `a * b`, `a ** b`, `a / b`, `a // b`, `a % b`.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a1-cell-004
 #| read-only: false
 a = 7
 b = 3
 
 print("a + b =", a + b)
-print("a * b =", a * b)
 print("a - b =", a - b)
-print("a - -b =", a - -b)
+print("a * b =", a * b)
+print("a ** b =", a ** b)
 print("a / b =", a / b)
 print("a // b =", a // b)
 print("a % b =", a % b)
@@ -111,6 +239,7 @@ you are allowed to give a variable.
 `a`, `b`, `x`, or `y`. Here is an example:
 
 ```{pyodide-python}
+#| label: ctm-appendix-a1-cell-005
 #| read-only: false
 ponies = 2
 cookies = 4
@@ -159,6 +288,7 @@ sensitive with respect to whether or not we skip a line. The following code runs
 fine:
 
 ```{pyodide-python}
+#| label: ctm-appendix-a1-cell-006
 #| read-only: false
 a = 2; b = 4  # Two commands on the same line.
 c = (a + b) - 3  # Here we use soft parentheses.
@@ -184,6 +314,7 @@ Will the following codes run? If not, why? If yes, what is the output?
 **(a)**
 
 ```{pyodide-python}
+#| label: ctm-appendix-a1-cell-007
 #| read-only: false
 a = 2
 b = 4
@@ -194,6 +325,7 @@ print(a + b)
 **(b)**
 
 ```{pyodide-python}
+#| label: ctm-appendix-a1-cell-008
 #| read-only: false
 a = 2
 b = 4
@@ -204,6 +336,7 @@ print(a)
 **(c)**
 
 ```{pyodide-python}
+#| label: ctm-appendix-a1-cell-009
 #| read-only: false
 a = 2
 b = 4
@@ -214,6 +347,7 @@ print(b)
 **(d)**
 
 ```{pyodide-python}
+#| label: ctm-appendix-a1-cell-010
 #| read-only: false
 a = 2
 b = 4
@@ -224,6 +358,7 @@ print(c)
 **(e)**
 
 ```{pyodide-python}
+#| label: ctm-appendix-a1-cell-011
 #| read-only: false
 a = 2; b = 4; a = a + b
 
@@ -233,6 +368,7 @@ print(b)
 **(f)**
 
 ```{pyodide-python}
+#| label: ctm-appendix-a1-cell-012
 #| read-only: false
 Ponies = 2
 Cookies = 4
@@ -247,6 +383,7 @@ Consider the following codes. Can you express mathematically what they compute?
 **(a)**
 
 ```{pyodide-python}
+#| label: ctm-appendix-a1-cell-013
 #| read-only: false
 a = 1
 a = a + 1/2
@@ -260,6 +397,7 @@ print(a)
 **(b)**
 
 ```{pyodide-python}
+#| label: ctm-appendix-a1-cell-014
 #| read-only: false
 a = 1
 a = 1/(1 + a)
@@ -281,6 +419,7 @@ repeated multiple times. We now explain one way this can be done using a `for` l
 run.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a1-cell-015
 #| read-only: false
 a = 0
 print(a)
@@ -294,6 +433,7 @@ print("the end!")
 ```
 
 ```{pyodide-python}
+#| label: ctm-appendix-a1-cell-016
 #| read-only: false
 for n in range(0, 4):
     a = n
@@ -316,6 +456,7 @@ Will these codes run? If so, what are their outputs?
 **(a)**
 
 ```{pyodide-python}
+#| label: ctm-appendix-a1-cell-017
 #| read-only: false
 for n in range(0, 4):
     print(n)
@@ -326,6 +467,7 @@ print("hello")
 **(b)**
 
 ```{pyodide-python}
+#| label: ctm-appendix-a1-cell-018
 #| read-only: false
 for n in range(0, 4):
     print(n)
@@ -338,6 +480,7 @@ print("hello")
 Rewrite the code in Exercise E.9 using `for` loops.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a1-cell-019
 #| read-only: false
 # (a) Rebuild the sum 1 + 1/2 + 1/4 + 1/8 + 1/16 using a for-loop.
 a = 1
@@ -348,6 +491,7 @@ print("Result for (a):", a)
 ```
 
 ```{pyodide-python}
+#| label: ctm-appendix-a1-cell-020
 #| read-only: false
 # (b) Rebuild the repeated fraction using a for-loop.
 a = 1
@@ -366,6 +510,7 @@ will treat a number differently depending on whether or not it is an integer.
 **Example E.13**
 
 ```{pyodide-python}
+#| label: ctm-appendix-a1-cell-021
 #| read-only: false
 a = 2  # Here we store the value 2 as an integer.
 print(type(a))  # Prints: <class 'int'>
@@ -377,6 +522,7 @@ print(type(a))  # Prints: <class 'int'>
 2. Check the type of the variable defined by `c = 4/2`.
 
 ```{pyodide-python}
+#| label: ctm-appendix-a1-cell-022
 #| read-only: false
 b = 3/2
 c = 4/2
@@ -400,6 +546,7 @@ One way of storing sequences in Python is by using lists.
 **Example E.16**
 
 ```{pyodide-python}
+#| label: ctm-appendix-a1-cell-023
 #| read-only: false
 a = [0, 1, 2, 3, 4, 5]  # list of integers
 b = ["cheese", 88]  # list of a string and an ice cream
@@ -440,6 +587,24 @@ The code is more or less explained by the comments, but we note:
 2. Writing `a[3] = 10` changes an entry in the list.
 3. `len`, `sum`, `max`, and `min` work only if the list contains numbers.
 4. Lists are easy to modify with `append`, `pop`, concatenation, and slicing.
+
+
+## Written answers and notes
+
+```{=html}
+<div class="ctm-written-answers">
+  <label for="ctm-written-answers">Written answers / notes (optional — include the task or example number)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="8" placeholder="Write your explanations, calculations, or notes here."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Keep a copy of your work</strong>
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+</div>
+<script src="../assets/student-work.js" defer></script>
+```
 
 <nav class="bottom-page-nav" aria-label="Page navigation">
   <span class="page-nav-link prev is-disabled">Previous</span>

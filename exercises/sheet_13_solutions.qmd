@@ -7,14 +7,19 @@ filters:
 
 ### Task 1
 
+The pattern concatenates the difference and the sum, for example
+$6 - 4 = 2$ and $6 + 4 = 10$, giving `210`.
+This implementation accepts non-negative Python integers with $b \leq a$;
+Boolean values are not accepted. Returning an integer removes leading zeros,
+so equal inputs such as `crazzyPlus(4, 4)` give `8`.
+
 ```{pyodide-python}
 #| read-only: false
 def crazzyPlus(a, b):
     """
-    Crazy addition without carrying.
-    Each digit pair is added and the sums are concatenated.
+    Concatenate the decimal representations of a-b and a+b.
     """
-    if not isinstance(a, int) or not isinstance(b, int):
+    if type(a) is not int or type(b) is not int:
         raise ValueError("Inputs must be integers.")
     if a < 0 or b < 0:
         raise ValueError("Inputs must be non-negative.")
@@ -31,7 +36,19 @@ def crazzyPlus(a, b):
 print(crazzyPlus(6, 4))  # 210
 ```
 
+### Task 2
+
+For integers of a fixed maximum size, this function performs a fixed number of
+operations, so its time complexity is $O(1)$ in the usual fixed-width model.
+Python integers can grow arbitrarily large: if their decimal length is $d$,
+the intermediate strings need $O(d)$ space, and concatenating them needs
+$O(d)$ time. The full runtime also includes integer arithmetic and conversions
+between decimal strings and integers, so it must not be called constant-time
+when the number of digits is allowed to grow.
+
 ### Task 3
+
+Run Task 1 first to define the function being tested.
 
 ```{pyodide-python}
 #| read-only: false
@@ -39,32 +56,60 @@ import unittest
 
 class TestCrazzyPlus(unittest.TestCase):
     def test_basic(self):
-        self.assertEqual(crazzyPlus(9, 2), 711)
-        self.assertEqual(crazzyPlus(8, 5), 313)
-        self.assertEqual(crazzyPlus(5, 2), 37)
+        cases = [(6, 4, 210), (9, 2, 711), (8, 5, 313), (5, 2, 37),
+                 (7, 6, 113), (9, 8, 117), (10, 6, 416), (15, 3, 1218)]
+        for a, b, expected in cases:
+            with self.subTest(a=a, b=b):
+                self.assertEqual(crazzyPlus(a, b), expected)
+
+    def test_boundary(self):
+        self.assertEqual(crazzyPlus(0, 0), 0)
+        self.assertEqual(crazzyPlus(4, 4), 8)
+        self.assertEqual(crazzyPlus(4, 0), 44)
 
     def test_invalid(self):
-        with self.assertRaises(ValueError):
-            crazzyPlus(-1, 2)
-        with self.assertRaises(ValueError):
-            crazzyPlus(1.5, 2)
-        with self.assertRaises(ValueError):
-            crazzyPlus(3, 5)
+        for a, b in [(-1, 2), (2, -1), (1.5, 2), (2, 1.5), (3, 5),
+                     ("6", 4), (6, "4"), (True, 0), (6, False)]:
+            with self.subTest(a=a, b=b):
+                with self.assertRaises(ValueError):
+                    crazzyPlus(a, b)
 
 suite = unittest.TestLoader().loadTestsFromTestCase(TestCrazzyPlus)
 unittest.TextTestRunner().run(suite)
 ```
 
+### Task 4
+
+Run Task 1 first. Repeating each calculation reduces the effect of timer noise;
+the reported value is the best of three batches, divided by the calls per batch.
+
+```{pyodide-python}
+#| read-only: false
+import timeit
+
+for a, b in [(6, 4), (15, 3), (123456, 7890)]:
+    calls = 1000
+    batches = timeit.repeat(lambda: crazzyPlus(a, b), number=calls, repeat=3)
+    print(f"crazzyPlus({a}, {b}): {min(batches) / calls * 1e6:.3f} microseconds/call")
+```
+
+The browser cells use Python's `timeit` module. If you choose to explore line
+profiling in a local IPython environment, the `%lprun` examples in Lecture 13
+provide the optional profiling step.
+
 ### Task 5
+
+A set records the present values. Among $N$ input integers, at least one of
+$1, \ldots, N+1$ must be missing, so the search checks at most $N+1$ candidates.
+With expected constant-time set operations on fixed-size integers, the algorithm
+has expected $O(N)$ time complexity and $O(N)$ additional space.
 
 ```{pyodide-python}
 #| read-only: false
 def smallest_missing_positive(values):
     """Return the smallest missing positive integer."""
-    present = set()
-    for v in values:
-        if isinstance(v, int) and v > 0:
-            present.add(v)
+    # The exercise supplies positive integers; this also accepts NumPy integers.
+    present = set(values)
 
     candidate = 1
     while candidate in present:
@@ -75,17 +120,49 @@ nums = [3, 4, 7, 1, 2, 9]
 print("Missing:", smallest_missing_positive(nums))
 ```
 
+The following check includes a missing number at the beginning, an internal gap,
+and the case where every number from 1 to $N$ is present. The timing uses the
+last case so that the candidate search also grows with $N$.
+
+```{pyodide-python}
+#| read-only: false
+import timeit
+import numpy as np
+
+assert smallest_missing_positive([]) == 1
+assert smallest_missing_positive([2, 3]) == 1
+assert smallest_missing_positive([1, 2, 4, 4]) == 3
+assert smallest_missing_positive(np.array([1, 2, 3])) == 4
+
+print("N     milliseconds/run     microseconds/item")
+for N in (1000, 2000, 4000, 8000):
+    values = list(range(1, N + 1))
+    assert smallest_missing_positive(values) == N + 1
+    seconds = min(timeit.repeat(lambda: smallest_missing_positive(values),
+                                number=10, repeat=3)) / 10
+    print(f"{N:<5} {seconds * 1000:>14.3f} {seconds / N * 1e6:>20.3f}")
+```
+
+A roughly stable time per item is consistent with linear growth. Timings are
+noisy and support, rather than prove, the complexity argument.
+
 ### Task 6
+
+Depth-first search marks each land cell when it enters the stack, so each cell
+is processed at most once. Each processed cell has only eight neighbours.
+Together with the scan of the whole grid, this gives $O(nm)$ time and $O(nm)$
+additional space for the visited array and stack.
 
 ```{pyodide-python}
 #| read-only: false
 def count_islands(grid):
     """Count islands in a grid using 8-direction connectivity."""
-    if not grid:
-        return 0
-
     rows = len(grid)
+    if rows == 0:
+        return 0
     cols = len(grid[0])
+    if any(len(row) != cols for row in grid):
+        raise ValueError("The grid must be rectangular.")
     visited = []
     for _ in range(rows):
         visited.append([False] * cols)
@@ -130,6 +207,36 @@ example = [
 
 print("Islands:", count_islands(example))
 ```
+
+The supplied matrix has three islands. Diagonally touching land cells belong to
+the same island. The final loop generates random binary matrices and compares
+time per cell as the matrix area grows.
+
+```{pyodide-python}
+#| read-only: false
+import numpy as np
+import timeit
+
+assert count_islands(example) == 3
+assert count_islands(np.array(example)) == 3
+assert count_islands([[1, 0], [0, 1]]) == 1
+assert count_islands([[0, 0], [0, 0]]) == 0
+assert count_islands([[1, 1], [1, 1]]) == 1
+assert count_islands([]) == 0
+
+rng = np.random.default_rng(42)
+print("n x m       milliseconds/run     microseconds/cell")
+for n in (32, 64, 128):
+    m = n
+    grid = rng.integers(0, 2, size=(n, m)).tolist()
+    seconds = min(timeit.repeat(lambda: count_islands(grid),
+                                number=3, repeat=3)) / 3
+    print(f"{n:3} x {m:<3} {seconds * 1000:>16.3f} {seconds / (n*m) * 1e6:>20.3f}")
+```
+
+Doubling both dimensions multiplies the area by four; approximately constant
+time per cell is consistent with $O(nm)$ scaling. The counting argument above
+establishes the complexity, while the timing provides an experimental check.
 
 <nav class="bottom-page-nav" aria-label="Page navigation">
   <a class="page-nav-link prev" href="sheet_12_solutions.html">Previous: Sheet 12 Solutions</a>

@@ -5,6 +5,10 @@ filters:
   - pyodide
 ---
 
+### Tasks 1 and 2
+
+The given parametric plot traces the unit circle because $\cos^2(x) + \sin^2(x) = 1$. Calling `ax.set_aspect("equal")` makes equal distances on the two axes appear equal on the page. Plotting styles can be changed with arguments such as `color`, `linestyle`, and `linewidth`; a `label` is displayed when `ax.legend()` is called, as in Task 3 below.
+
 ### Task 3
 
 ```{pyodide-python}
@@ -38,18 +42,26 @@ ax.legend()
 plt.show()
 ```
 
+### Task 4
+
+Euler's formula gives $e^{i\varphi} = \cos(\varphi) + i\sin(\varphi)$. Consequently, the real and imaginary parts in Task 3 are $r\cos(\varphi)$ and $r\sin(\varphi)$, which trace a circle of radius $r$ centred at the origin.
+
 ### Task 5
 
 ```{pyodide-python}
 #| read-only: false
 def newton(f, fp, x0, tol=1e-8, max_iter=400):
     """Newton's method returning (root, converged)."""
+    if tol <= 0 or max_iter < 1:
+        raise ValueError("Use a positive tolerance and at least one iteration.")
     x = x0
     for _ in range(max_iter):
         fx = f(x)
+        if fx == 0:
+            return x, True
         fpx = fp(x)
         if fpx == 0:
-            raise ZeroDivisionError("Derivative is zero.")
+            return x, False
         x_next = x - fx / fpx
         if abs(x_next - x) < tol:
             return x_next, True
@@ -74,38 +86,55 @@ print("Converged:", converged)
 import matplotlib.pyplot as plt
 
 def bisection_track(f, a, b, tol=1e-8, max_iter=200):
-    """Bisection method that records |x_{n+1} - x_n|."""
+    """Bisection method that records consecutive midpoint distances."""
+    if a >= b or tol <= 0 or max_iter < 1:
+        raise ValueError("Use a < b, a positive tolerance, and at least one iteration.")
     fa = f(a)
     fb = f(b)
+    if fa == 0:
+        return a, []
+    if fb == 0:
+        return b, []
     if fa * fb > 0:
         raise ValueError("f(a) and f(b) must have opposite signs.")
 
+    x = 0.5 * (a + b)  # Initial estimate x_0.
     errors = []
     for _ in range(max_iter):
-        mid = 0.5 * (a + b)
-        errors.append(abs(b - a))
-        fm = f(mid)
-        if errors[-1] < tol:
-            return mid, errors
-        if fa * fm <= 0:
-            b, fb = mid, fm
+        fx = f(x)
+        if fx == 0 or b - a < tol:
+            return x, errors
+        if fa * fx < 0:
+            b = x
         else:
-            a, fa = mid, fm
-    return mid, errors
+            a, fa = x, fx
+        x_next = 0.5 * (a + b)
+        errors.append(abs(x_next - x))
+        x = x_next
+    if f(x) == 0 or b - a < tol:
+        return x, errors
+    raise RuntimeError("Bisection did not reach the tolerance within max_iter.")
 
-def newton_track(f, fp, x0, tol=1e-8, max_iter=200):
+
+def newton_track(f, fp, x0, tol=1e-8, max_iter=400):
     """Newton's method that records |x_{n+1} - x_n|."""
+    if tol <= 0 or max_iter < 1:
+        raise ValueError("Use a positive tolerance and at least one iteration.")
     x = x0
     errors = []
     for _ in range(max_iter):
         fx = f(x)
+        if fx == 0:
+            return x, errors
         fpx = fp(x)
+        if fpx == 0:
+            raise ZeroDivisionError("Derivative is zero before convergence.")
         x_next = x - fx / fpx
         errors.append(abs(x_next - x))
         if errors[-1] < tol:
             return x_next, errors
         x = x_next
-    return x, errors
+    raise RuntimeError("Newton's method did not reach the tolerance within max_iter.")
 
 def f_example(x):
     return x**3 - 2 * x - 5
@@ -113,8 +142,11 @@ def f_example(x):
 def fp_example(x):
     return 3 * x**2 - 2
 
-_, newton_errors = newton_track(f_example, fp_example, x0=2.0)
-_, bisection_errors = bisection_track(f_example, 1.0, 3.0)
+newton_root, newton_errors = newton_track(f_example, fp_example, x0=2.0)
+bisection_root, bisection_errors = bisection_track(f_example, 1.0, 3.0)
+
+print("Newton root:", newton_root, "iterations:", len(newton_errors))
+print("Bisection root:", bisection_root, "iterations:", len(bisection_errors))
 
 fig, ax = plt.subplots()
 ax.semilogy(range(1, len(newton_errors) + 1), newton_errors, label="Newton")
@@ -125,6 +157,10 @@ ax.set_title("Newton vs. Bisection convergence")
 ax.legend()
 plt.show()
 ```
+
+Both methods start with the estimate $x_0 = 2$ in this example. The plotted values are the distances between consecutive estimates, not the bisection interval widths or the exact errors in the root. Bisection stops when its interval width is below the tolerance, as on Sheet 3; Newton stops when its step is below the tolerance, as in Task 5. The iteration counts measure updates after the initial estimate.
+
+Bisection halves the interval at each step, so the plotted distances decrease at a constant ratio. Near this simple root, Newton's method converges much faster. Its speed depends on the function and the starting value; bisection guarantees a root remains bracketed for a continuous function with opposite signs at the endpoints.
 
 <nav class="bottom-page-nav" aria-label="Page navigation">
   <a class="page-nav-link prev" href="sheet_3_solutions.html">Previous: Sheet 3 Solutions</a>

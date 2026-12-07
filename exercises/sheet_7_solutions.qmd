@@ -7,6 +7,10 @@ filters:
 
 ### Task 1
 
+Eigenvectors belonging to distinct eigenvalues of a real symmetric matrix are
+orthogonal. If an eigenvalue is repeated, an orthonormal basis can be chosen
+within its eigenspace. `eigh` returns such an orthonormal set.
+
 ```{pyodide-python}
 #| read-only: false
 import numpy as np
@@ -22,10 +26,12 @@ eigvals, eigvecs = np.linalg.eigh(A)
 max_imag = np.max(np.abs(eigvals.imag))
 orthogonality = eigvecs.T @ eigvecs
 identity = np.eye(n)
-max_off = np.max(np.abs(orthogonality - identity))
+max_orthogonality_error = np.max(np.abs(orthogonality - identity))
+max_eigenpair_error = np.max(np.abs(A @ eigvecs - eigvecs * eigvals))
 
 print("Max imaginary part:", max_imag)
-print("Max off-diagonal:", max_off)
+print("Max orthonormality error:", max_orthogonality_error)
+print("Max eigenpair residual:", max_eigenpair_error)
 ```
 
 ### Task 2
@@ -60,6 +66,9 @@ print(build_matrix_loops(u))
 ```
 
 ### Task 3
+
+Here `np.sin(D)` applies sine to each entry of the array, and `@` performs the
+matrix–vector multiplication.
 
 ```{pyodide-python}
 #| read-only: false

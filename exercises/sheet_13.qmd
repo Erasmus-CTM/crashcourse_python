@@ -3,10 +3,69 @@ title: "Sheet Thirteen"
 format: html
 filters:
   - pyodide
+engine: markdown
+resources:
+  - ../assets/student-work.js
+  - ../assets/student-work.css
 ---
 
-NUMA01: Computational Programming with Python  
-Malin Christersson, Robert Klofkorn  
+```{=html}
+<link rel="stylesheet" href="../assets/student-work.css">
+<script>
+globalThis.ctmWorkConfig = {
+  "projectId": "python-crashcourse",
+  "pageId": "sheet-13",
+  "title": "Python Crashcourse",
+  "pageName": "Exercise Sheet 13",
+  "cells": [
+    {
+      "label": "ctm-sheet-13-cell-001",
+      "title": "Task 1 — code box 1"
+    },
+    {
+      "label": "ctm-sheet-13-cell-002",
+      "title": "Task 2 — code box 2"
+    },
+    {
+      "label": "ctm-sheet-13-cell-003",
+      "title": "Task 3 — code box 3"
+    },
+    {
+      "label": "ctm-sheet-13-cell-004",
+      "title": "Task 4 — code box 4"
+    },
+    {
+      "label": "ctm-sheet-13-cell-005",
+      "title": "Extra Task 5 (in case you want an extra challenge) — code box 5"
+    },
+    {
+      "label": "ctm-sheet-13-cell-006",
+      "title": "Extra Task 6 (in case you want an extra challenge) — code box 6"
+    }
+  ]
+};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for your work">
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+  <span id="ctm-work-notice" role="status" aria-live="polite">Code and written answers are saved in this browser.</span>
+  <p class="ctm-submission-help">Use Print / Save as PDF to open your browser's print dialog, then choose Save as PDF. Download the editable Markdown copy for a backup. Neither action uploads your work.</p>
+</div>
+```
+
+::: {.callout-note}
+## Saving your work
+
+Your edits to the Python boxes and the written-answer box at the bottom of this page are saved automatically **in this browser on this device**. Return using the same website address and browser to continue. Python variables and outputs are not saved: rerun the cells you need after returning or refreshing. A green **Executed** mark means the code ran without a Python exception; it does not check your answer.
+:::
+
+
+*Originally used in NUMA01: Computational Programming with Python at Lund University.*  
+**Original material:** Malin Christersson, Robert Klöfkorn  
 
 In this exercise we work with tests, both unit tests and pytest.  
 This assignment has 6 tasks.
@@ -20,11 +79,15 @@ Solutions: [Sheet 13 Solutions](sheet_13_solutions.qmd)
 ### Task 1
 
 Implement a function `crazzyPlus(a, b)` which sums two integers in a way as
-described in the figure a friend found in a newspaper a while ago. Decide for
-which range of arguments `a, b` you want to design your function. Raise a
+described in the figure a friend found in a newspaper a while ago.
+
+![The original unusual-addition puzzle from the supplied assignment PDF, including examples such as 6 + 4 = 210 and 9 + 2 = 711.](original_files/crazzyPlus-original-figure.png){fig-alt="Examples of unusual addition such as 6 plus 4 equals 210 and 9 plus 2 equals 711, presented as a puzzle" width="360"}
+
+Decide for which range of arguments `a, b` you want to design your function. Raise a
 `ValueError` if your function is called with wrong arguments.
 
 ```{pyodide-python}
+#| label: ctm-sheet-13-cell-001
 #| read-only: false
 # TODO: implement crazzyPlus(a, b) and validate inputs.
 ```
@@ -34,6 +97,7 @@ which range of arguments `a, b` you want to design your function. Raise a
 What is the time complexity of the algorithm that you designed?
 
 ```{pyodide-python}
+#| label: ctm-sheet-13-cell-002
 #| read-only: false
 # TODO: analyze and note the time complexity of your algorithm.
 ```
@@ -47,19 +111,23 @@ You should test:
 - That the exception is raised, when wrong arguments are used.
 
 ```{pyodide-python}
+#| label: ctm-sheet-13-cell-003
 #| read-only: false
 # TODO: write tests for crazzyPlus using unittest or pytest.
 ```
 
 ### Task 4
 
-Use the command `%timeit` and `%%timeit` to obtain some timings about the code
-that you wrote. Profile your program using the `%lprun` command in the IPython
-shell. Consult the lecture slides for explanation about `%lprun`.
+Obtain timings for the code you wrote. In the browser-based Python boxes, use the standard Python [`timeit` module](https://docs.python.org/3/library/timeit.html). If you are working in a local IPython environment, you can also use `%timeit`, `%%timeit` and `%lprun` (see the lecture slides) for timing and profiling.
 
 ```{pyodide-python}
+#| label: ctm-sheet-13-cell-004
 #| read-only: false
-# TODO: time and profile your implementation.
+import timeit
+
+# TODO: Time your implementation (for example with timeit.timeit)
+# after defining crazzyPlus. Try different valid input values.
+# For detailed line profiling, use an optional local Python environment.
 ```
 
 ### Extra Task 5 (in case you want an extra challenge)
@@ -69,6 +137,7 @@ Find the smallest positive number missing from the array. The expected time
 complexity is $O(N)$. Check that your implementation fulfills this.
 
 ```{pyodide-python}
+#| label: ctm-sheet-13-cell-005
 #| read-only: false
 # TODO: implement and test an O(N) solution.
 ```
@@ -80,12 +149,46 @@ Create an $n \times m$ matrix randomly filled with the values 0 or 1. Imagine th
 either surrounded by water or at the boundary of the matrix and is formed by
 connecting adjacent lands horizontally or vertically or diagonally, i.e., in all
 8 directions. Write a code that can find all islands given in a domain (matrix).
+For example, the following domain has 3 islands:
+
+$$
+\begin{pmatrix}
+0&0&0&0&0&0&0&0\\
+0&1&1&0&0&0&0&0\\
+0&1&1&1&0&0&0&1\\
+0&0&1&0&0&0&1&0\\
+0&1&1&1&0&1&1&0\\
+0&0&0&0&0&0&0&0\\
+0&1&1&1&0&0&0&0\\
+0&0&1&0&0&0&0&0
+\end{pmatrix}
+$$
+
 The expected time complexity is $O(n m)$. Experimentally check that your
 implementation fulfills this.
 
 ```{pyodide-python}
+#| label: ctm-sheet-13-cell-006
 #| read-only: false
 # TODO: implement an O(n*m) island counter.
+```
+
+
+## Written answers and notes
+
+```{=html}
+<div class="ctm-written-answers">
+  <label for="ctm-written-answers">Written answers / notes (optional — include the task or example number)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="8" placeholder="Write your explanations, calculations, or notes here."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Keep a copy of your work</strong>
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+</div>
+<script src="../assets/student-work.js" defer></script>
 ```
 
 <nav class="bottom-page-nav" aria-label="Page navigation">

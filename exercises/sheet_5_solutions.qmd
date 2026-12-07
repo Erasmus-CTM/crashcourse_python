@@ -52,8 +52,7 @@ print(value)
 ```{pyodide-python}
 #| read-only: false
 def poly_general(x, coeffs):
-    """Evaluate a polynomial using Horner's method. 
-    https://en.wikipedia.org/wiki/Horner_method"""
+    """Horner's method; coefficients run from highest power to constant term."""
     result = 0.0
     for coeff in coeffs:
         result = result * x + coeff
@@ -150,6 +149,14 @@ ax.set_ylabel("Positive root")
 ax.set_title("Positive roots of a x^2 + x - 3")
 plt.show()
 ```
+
+The positive root is
+
+$$
+x(a) = \frac{-1 + \sqrt{1 + 12a}}{2a} = \frac{6}{1 + \sqrt{1 + 12a}}.
+$$
+
+It decreases as $a$ increases, but it is not a linear function of $a$. The curve in the plot is consistent with this formula.
 
 <nav class="bottom-page-nav" aria-label="Page navigation">
   <a class="page-nav-link prev" href="sheet_4_solutions.html">Previous: Sheet 4 Solutions</a>

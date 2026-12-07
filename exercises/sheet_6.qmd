@@ -3,10 +3,73 @@ title: "Sheet Six"
 format: html
 filters:
   - pyodide
+engine: markdown
+resources:
+  - ../assets/student-work.js
+  - ../assets/student-work.css
 ---
 
-NUMA01: Computational Programming with Python  
-Malin Christersson, Robert Klofkorn  
+```{=html}
+<link rel="stylesheet" href="../assets/student-work.css">
+<script>
+globalThis.ctmWorkConfig = {
+  "projectId": "python-crashcourse",
+  "pageId": "sheet-06",
+  "title": "Python Crashcourse",
+  "pageName": "Exercise Sheet 6",
+  "cells": [
+    {
+      "label": "ctm-sheet-06-cell-001",
+      "title": "Task 2 — code box 1"
+    },
+    {
+      "label": "ctm-sheet-06-cell-002",
+      "title": "Task 3 — code box 2"
+    },
+    {
+      "label": "ctm-sheet-06-cell-003",
+      "title": "Task 4 — code box 3"
+    },
+    {
+      "label": "ctm-sheet-06-cell-004",
+      "title": "Task 5 — code box 4"
+    },
+    {
+      "label": "ctm-sheet-06-cell-005",
+      "title": "Task 6 — code box 5"
+    },
+    {
+      "label": "ctm-sheet-06-cell-006",
+      "title": "Extra Task 7 (in case you want an extra challenge) — code box 6"
+    },
+    {
+      "label": "ctm-sheet-06-cell-007",
+      "title": "Extra Task 8 (in case you want an extra challenge) — code box 7"
+    }
+  ]
+};
+</script>
+<div class="ctm-submission-tools">
+  <label for="ctm-student-name">Student or group name (optional)</label>
+  <input id="ctm-student-name" type="text" autocomplete="name" placeholder="Name(s) for your work">
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+  <span id="ctm-work-notice" role="status" aria-live="polite">Code and written answers are saved in this browser.</span>
+  <p class="ctm-submission-help">Use Print / Save as PDF to open your browser's print dialog, then choose Save as PDF. Download the editable Markdown copy for a backup. Neither action uploads your work.</p>
+</div>
+```
+
+::: {.callout-note}
+## Saving your work
+
+Your edits to the Python boxes and the written-answer box at the bottom of this page are saved automatically **in this browser on this device**. Return using the same website address and browser to continue. Python variables and outputs are not saved: rerun the cells you need after returning or refreshing. A green **Executed** mark means the code ran without a Python exception; it does not check your answer.
+:::
+
+
+*Originally used in NUMA01: Computational Programming with Python at Lund University.*  
+**Original material:** Malin Christersson, Robert Klöfkorn  
 
 This exercise trains knowledge about vectors and arrays, i.e. the basics from
 Chapter 4 and 5 in the course book.  
@@ -27,6 +90,7 @@ Read Chapter 4 of the course book.
 Implement the following code.
 
 ```{pyodide-python}
+#| label: ctm-sheet-06-cell-001
 #| read-only: false
 from numpy import *
 
@@ -55,6 +119,7 @@ is symmetric. The function should return `1` for a symmetric matrix, `-1` for a
 skew-symmetric matrix and `0` otherwise. Test your function.
 
 ```{pyodide-python}
+#| label: ctm-sheet-06-cell-002
 #| read-only: false
 # TODO: implement and test a symmetry check for a square matrix.
 ```
@@ -68,6 +133,7 @@ vectors are orthogonal. If they are orthogonal it should return `True`, otherwis
 Do not forget to provide your function with a docstring.
 
 ```{pyodide-python}
+#| label: ctm-sheet-06-cell-003
 #| read-only: false
 # TODO: implement and test an orthogonality check for two vectors.
 ```
@@ -87,6 +153,7 @@ cannot then call your own function `norm` too. If this is inconvenient, use
 `from numpy.linalg import norm as npnorm` to give NumPy's norm function a new name.
 
 ```{pyodide-python}
+#| label: ctm-sheet-06-cell-004
 #| read-only: false
 # TODO: implement two normalization variants (manual norm and numpy.linalg.norm).
 ```
@@ -108,6 +175,7 @@ $$
 where $\alpha$ can be any angle.
 
 ```{pyodide-python}
+#| label: ctm-sheet-06-cell-005
 #| read-only: false
 # TODO: verify experimentally that R^{-1} = R^T for rotation matrices.
 ```
@@ -121,6 +189,7 @@ Compute its eigenvalues. (Use the function `eig` from the module `numpy.linalg`.
 You might also want to check the function `diag` for this task.
 
 ```{pyodide-python}
+#| label: ctm-sheet-06-cell-006
 #| read-only: false
 # TODO: build the tridiagonal matrix and compute its eigenvalues.
 ```
@@ -133,8 +202,27 @@ subdiagonal instead have the value $-1$. How are the eigenvalues affected by
 this change?
 
 ```{pyodide-python}
+#| label: ctm-sheet-06-cell-007
 #| read-only: false
 # TODO: modify the subdiagonal to -1 and compare eigenvalues.
+```
+
+
+## Written answers and notes
+
+```{=html}
+<div class="ctm-written-answers">
+  <label for="ctm-written-answers">Written answers / notes (optional — include the task or example number)</label>
+  <textarea id="ctm-written-answers" class="ctm-note-field" rows="8" placeholder="Write your explanations, calculations, or notes here."></textarea>
+</div>
+<div class="ctm-submission-tools ctm-submission-tools-bottom">
+  <strong>Keep a copy of your work</strong>
+<div class="ctm-submission-actions">
+  <button class="btn btn-primary ctm-save-pdf" type="button">Print / Save as PDF</button>
+  <button class="btn btn-outline-primary ctm-download-md" type="button">Download editable copy (.md)</button>
+</div>
+</div>
+<script src="../assets/student-work.js" defer></script>
 ```
 
 <nav class="bottom-page-nav" aria-label="Page navigation">
